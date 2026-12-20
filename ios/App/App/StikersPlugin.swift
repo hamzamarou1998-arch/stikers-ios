@@ -155,38 +155,44 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         return Data(b)
     }
 
-    // Filler sticker (payload only, never stored): green/white S logo,
-    // matching pack type so a 1-2 sticker pack reaches WhatsApp's min 3.
-    // Final Android logo redrawn: mint bg, white sticker border, green
-    // rounded square smiley, dark-green sound arcs on the right.
+    // Filler sticker (payload only, never stored): final Android logo —
+    // gold speaker sticker with white border on black. Waves animate arcs.
     private func fillerImage(waves: Int) -> UIImage {
         let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1; fmt.opaque = true
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 512), format: fmt)
         return renderer.image { ctx in
-            UIColor(red: 0.93, green: 0.99, blue: 0.95, alpha: 1).setFill()
+            UIColor.black.setFill()
             ctx.fill(CGRect(x: 0, y: 0, width: 512, height: 512))
+            let c = ctx.cgContext
+            c.saveGState()
+            c.translateBy(x: 256, y: 256); c.rotate(by: -0.06); c.translateBy(x: -256, y: -256)
             UIColor.white.setFill()
-            UIBezierPath(roundedRect: CGRect(x: 59, y: 59, width: 360, height: 360),
-                         cornerRadius: 95).fill()
-            UIColor(red: 0.145, green: 0.827, blue: 0.40, alpha: 1).setFill()
-            UIBezierPath(roundedRect: CGRect(x: 79, y: 79, width: 320, height: 320),
-                         cornerRadius: 82).fill()
-            UIColor(red: 0.04, green: 0.10, blue: 0.07, alpha: 1).setFill()
-            for cx in [175.0, 295.0] {
-                UIBezierPath(ovalIn: CGRect(x: cx - 21, y: 215 - 21, width: 42, height: 42)).fill()
-            }
-            let smile = UIBezierPath(arcCenter: CGPoint(x: 239, y: 265), radius: 72,
-                                     startAngle: 0.45, endAngle: 2.69, clockwise: true)
-            smile.lineWidth = 17; smile.lineCapStyle = .round
-            UIColor(red: 0.04, green: 0.10, blue: 0.07, alpha: 1).setStroke()
-            smile.stroke()
-            UIColor(red: 0.078, green: 0.553, blue: 0.294, alpha: 1).setStroke()
+            UIBezierPath(roundedRect: CGRect(x: 72, y: 72, width: 368, height: 368),
+                         cornerRadius: 72).fill()
+            UIColor(red: 0.93, green: 0.71, blue: 0.16, alpha: 1).setFill()
+            UIBezierPath(roundedRect: CGRect(x: 92, y: 92, width: 328, height: 328),
+                         cornerRadius: 56).fill()
+            // folded corner bottom-right
+            UIColor(red: 0.98, green: 0.95, blue: 0.86, alpha: 1).setFill()
+            let fold = UIBezierPath()
+            fold.move(to: CGPoint(x: 420, y: 348)); fold.addLine(to: CGPoint(x: 420, y: 420))
+            fold.addLine(to: CGPoint(x: 348, y: 420)); fold.close(); fold.fill()
+            // speaker
+            UIColor.black.setFill()
+            UIBezierPath(roundedRect: CGRect(x: 158, y: 226, width: 42, height: 60),
+                         cornerRadius: 10).fill()
+            let cone = UIBezierPath()
+            cone.move(to: CGPoint(x: 198, y: 226)); cone.addLine(to: CGPoint(x: 272, y: 172))
+            cone.addLine(to: CGPoint(x: 272, y: 340)); cone.addLine(to: CGPoint(x: 198, y: 286))
+            cone.close(); cone.fill()
+            UIColor.black.setStroke()
             for k in 0..<waves {
-                let r = CGFloat(150 + k * 42)
-                let arc = UIBezierPath(arcCenter: CGPoint(x: 239, y: 239), radius: r,
-                                       startAngle: -0.91, endAngle: 0.91, clockwise: true)
-                arc.lineWidth = 15; arc.lineCapStyle = .round; arc.stroke()
+                let r = CGFloat(58 + k * 38)
+                let arc = UIBezierPath(arcCenter: CGPoint(x: 282, y: 256), radius: r,
+                                       startAngle: -0.85, endAngle: 0.85, clockwise: true)
+                arc.lineWidth = 17; arc.lineCapStyle = .round; arc.stroke()
             }
+            c.restoreGState()
         }
     }
     private func fillerWebP(animated: Bool) -> Data? {
