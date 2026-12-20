@@ -28,11 +28,13 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Stikers Sound kay-sta3mel camera bach t-sawb stickers.</string>
+	<string>Stikers Sound uses the camera only when you choose to take a photo or video for a sticker. Nothing is uploaded.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Stikers Sound kay-sta3mel micro bach y-sajjel sot sticker.</string>
+	<string>Stikers Sound uses the microphone only when you record a video for a sticker with sound. Nothing is uploaded.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Stikers Sound kay-sta3mel tsawer w videos dyalek bach y-sawb stickers.</string>
+	<string>Stikers Sound lets you pick a photo or video from your library to turn into a sticker. It is processed on your device and never uploaded.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Stikers Sound saves a sticker video or image to your library only when you tap Save in the share sheet.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

@@ -522,7 +522,7 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         let name = call.getString("name") ?? "Stikers Sound"
         let id = "pack-\(Int(Date().timeIntervalSince1970 * 1000))"
         try? fm.createDirectory(at: packDir(id), withIntermediateDirectories: true)
-        let meta = PackMeta(id: id, name: name, publisher: "@stickerat.sot",
+        let meta = PackMeta(id: id, name: name, publisher: "Moro (@stickerat.sot)",
                             animated: false, stickers: [])
         saveMeta(meta); refreshTray(meta)
         ok(call, ["id": id, "name": name])

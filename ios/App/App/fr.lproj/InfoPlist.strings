@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Stikers Sound utilise l’appareil photo uniquement quand tu choisis de prendre une photo ou une vidéo pour un sticker. Rien n’est envoyé sur un serveur.";
+"NSMicrophoneUsageDescription" = "Stikers Sound utilise le micro uniquement quand tu enregistres une vidéo pour un sticker avec son. Rien n’est envoyé sur un serveur.";
+"NSPhotoLibraryUsageDescription" = "Stikers Sound te permet de choisir une photo ou une vidéo de ta photothèque pour en faire un sticker. Tout est traité sur ton appareil, sans envoi sur un serveur.";
+"NSPhotoLibraryAddUsageDescription" = "Stikers Sound enregistre une vidéo ou une image de sticker dans ta photothèque uniquement quand tu appuies sur Enregistrer dans le menu de partage.";

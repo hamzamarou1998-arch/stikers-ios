@@ -1,6 +1,6 @@
 {
   "name": "stikers-ios",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "private": true,
   "description": "Stikers Sound \u2014 WhatsApp sound stickers (iOS / Capacitor)",
   "scripts": {

@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Stikers Sound uses the camera only when you choose to take a photo or video for a sticker. Nothing is uploaded.";
+"NSMicrophoneUsageDescription" = "Stikers Sound uses the microphone only when you record a video for a sticker with sound. Nothing is uploaded.";
+"NSPhotoLibraryUsageDescription" = "Stikers Sound lets you pick a photo or video from your library to turn into a sticker. It is processed on your device and never uploaded.";
+"NSPhotoLibraryAddUsageDescription" = "Stikers Sound saves a sticker video or image to your library only when you tap Save in the share sheet.";
