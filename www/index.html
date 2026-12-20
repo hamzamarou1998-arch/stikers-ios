@@ -1186,7 +1186,7 @@ function drawText(ctx,W,H){
     ctx.fillText("Follow us: @stickerat.sot  ·  Link f bio",W/2,H*0.968);
   }
 }
-function makeCanvas(){var c=document.createElement("canvas");c.width=512;c.height=512;return c}
+function makeCanvas(){var c=document.createElement("canvas");c.width=512;c.height=512;var x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";return c}
 
 /* ---------- Saving: share sheet, download, open, long-press ---------- */
 function downloadBlob(blob,name){
@@ -1728,8 +1728,8 @@ async function nativeAddStatic(packId,done){
 async function nativeAddAnimated(packId,done){
   var dur=Math.min(S.trimEnd-S.trimStart,6);
   if(!(dur>0.3)){ done({ok:false,error:t("clip_too_short")}); return; }
-  var fps=dur<=3?12:8;
-  var count=Math.max(2,Math.min(48,Math.round(dur*fps)));
+  var fps=dur<=2?20:(dur<=3.5?16:12);
+  var count=Math.max(2,Math.min(72,Math.round(dur*fps)));
   var sound=await extractSound();
   var r=await STIK.beginAnimated({packId:packId,fps:fps});
   if(!r.ok){ done(r); return; }
@@ -1755,7 +1755,7 @@ async function nativeAddAnimated(packId,done){
         var c=makeCanvas(), ctx=c.getContext("2d");
         drawMedia(ctx,512,512,pvVideo,true);
         drawText(ctx,512,512);
-        var rr=await STIK.addFrame({image:c.toDataURL("image/jpeg",0.85)});
+        var rr=await STIK.addFrame({image:c.toDataURL("image/jpeg",0.96)});
         if(!rr.ok){ pvVideo.muted=wasMuted; STIK.cancelAnimated(); done(rr); return; }
       }catch(e){
         pvVideo.muted=wasMuted; STIK.cancelAnimated();
@@ -1795,7 +1795,7 @@ $("createBtn").addEventListener("click",async function(){
       ? r.soundFormat+" "+(r.soundKb||0)+" KB"
       : (r.soundDiag||lastSoundDiag);
     var dimsDiag="image/webp "+(r.width||"?")+"x"+(r.height||"?")+
-      (r.animated?" anim "+(r.frames||0)+"f "+Math.round((r.animMs||0)/100)/10+"s":" static");
+      (r.animated?" anim "+(r.frames||0)+"f "+Math.round((r.animMs||0)/100)/10+"s "+(r.fps||"?")+"fps":" static")+" q"+(r.quality||"?");
     showDiag(dimsDiag,audioDiag,r.sizeKb*1024,r.soundError||null);
     var p2=nativePacks.filter(function(p){return p.id===pack.id})[0];
     var count=p2?p2.count:0;

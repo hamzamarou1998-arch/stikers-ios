@@ -100,36 +100,64 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     // Static WebP <= 100 KB, animated <= 500 KB (WhatsApp limits).
+    // Quality: binary search for the highest quality that fits the cap,
+    // instead of coarse steps that left quality on the table.
+    private var lastQuality: Double = 0
+    private var lastFps: Double = 0
+    private func sharpened(_ image: UIImage) -> UIImage {
+        guard let cg = image.cgImage,
+              let f = CIFilter(name: "CIUnsharpMask") else { return image }
+        f.setValue(CIImage(cgImage: cg), forKey: kCIInputImageKey)
+        f.setValue(2.0, forKey: kCIInputRadiusKey)
+        f.setValue(0.35, forKey: kCIInputIntensityKey)
+        guard let out = f.outputImage,
+              let cgOut = CIContext().createCGImage(out, from: out.extent) else { return image }
+        return UIImage(cgImage: cgOut)
+    }
     private func encodeStaticWebP(_ image: UIImage) -> Data? {
-        let img = resized(image, 512)
-        for q in [0.85, 0.7, 0.55, 0.4, 0.25] {
-            if let d = SDImageWebPCoder.shared.encodedData(with: img, format: .webP,
-                    options: [.encodeCompressionQuality: q]), d.count <= 100_000 {
-                return d
-            }
+        let img = sharpened(resized(image, 512))
+        var lo = 0.3, hi = 0.98, best: Data? = nil, bestQ = 0.0
+        for _ in 0..<7 {
+            let q = (lo + hi) / 2
+            guard let d = SDImageWebPCoder.shared.encodedData(with: img, format: .webP,
+                    options: [.encodeCompressionQuality: q]) else { break }
+            if d.count <= 99_000 { best = d; bestQ = q; lo = q } else { hi = q }
         }
+        if let best = best { lastQuality = bestQ; return best }
+        lastQuality = 0.2
         return SDImageWebPCoder.shared.encodedData(with: img, format: .webP,
-            options: [.encodeCompressionQuality: 0.15])
+            options: [.encodeCompressionQuality: 0.2])
     }
     private func encodeAnimatedWebP(_ frames: [UIImage], fps: Int) -> Data? {
         var use = frames
         var frameDuration = 1.0 / Double(fps)
         while use.count >= 2 {
-            let sdFrames = use.map { SDImageFrame(image: resized($0, 512), duration: frameDuration) }
-            for q in [0.75, 0.55, 0.35] {
+            let sdFrames = use.map { SDImageFrame(image: sharpened(resized($0, 512)), duration: frameDuration) }
+            // Coarse scan then refine upward: max quality under 495 KB.
+            var best: Data? = nil, bestQ = 0.0
+            for q in [0.92, 0.82, 0.72, 0.62, 0.52, 0.42, 0.32, 0.24] {
                 if let d = SDImageWebPCoder.shared.encodedData(with: sdFrames, loopCount: 0,
-                        format: .webP, options: [.encodeCompressionQuality: q]), d.count <= 500_000 {
-                    return fixAnimatedWebP(d)
+                        format: .webP, options: [.encodeCompressionQuality: q]), d.count <= 495_000 {
+                    best = d; bestQ = q; break
                 }
             }
-            // Still too big: drop every second frame, double frame duration
-            // so total animation length stays the same.
+            if var d = best {
+                for q in [bestQ + 0.04, bestQ + 0.08] where q <= 0.96 {
+                    if let cand = SDImageWebPCoder.shared.encodedData(with: sdFrames, loopCount: 0,
+                            format: .webP, options: [.encodeCompressionQuality: q]), cand.count <= 495_000 {
+                        d = cand; bestQ = q
+                    } else { break }
+                }
+                lastQuality = bestQ
+                lastFps = 1.0 / frameDuration
+                return fixAnimatedWebP(d)
+            }
+            // Still too big even at q0.24: drop every second frame.
             use = stride(from: 0, to: use.count, by: 2).map { use[$0] }
             frameDuration *= 2
         }
         return nil
     }
-
 
     // SDWebImageWebPCoder muxes animated WebP with dispose=BACKGROUND on
     // every frame and transparent bgcolor: WhatsApp shows the pack preview
@@ -575,7 +603,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
                   "soundFormat": storedFormat, "soundKb": soundKb,
                   "width": info?.w ?? 0, "height": info?.h ?? 0,
                   "animated": info?.animated ?? animated,
-                  "frames": info?.frames ?? 0, "animMs": info?.totalMs ?? 0]
+                  "frames": info?.frames ?? 0, "animMs": info?.totalMs ?? 0,
+                  "quality": Int((lastQuality * 100).rounded()), "fps": Int(lastFps.rounded())]
         if let data = soundData, !data.isEmpty, soundName == nil {
             out["soundError"] = "sound rejected by plugin (format/duration/size)"
         }
