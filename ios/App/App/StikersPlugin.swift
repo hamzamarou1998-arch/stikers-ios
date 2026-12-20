@@ -1,0 +1,429 @@
+import Foundation
+import UIKit
+import Capacitor
+import AVFoundation
+import SDWebImage
+import SDWebImageWebPCoder
+
+// Stikers Sound native bridge (original code, WhatsApp pasteboard API per
+// https://github.com/WhatsApp/stickers/blob/main/iOS/README.md).
+// Packs live in Documents/packs/<id>/ with meta.json, tray.png,
+// sticker .webp files and optional .m4a sounds.
+@objc(StikersPlugin)
+public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "StikersPlugin"
+    public let jsName = "Stikers"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "getPacks", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "createPack", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "deletePack", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "removeSticker", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "addStaticSticker", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "beginAnimated", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "addFrame", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "finishAnimated", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "cancelAnimated", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "addToWhatsApp", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "beginSave", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "appendSaveChunk", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "finishSave", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setLanguage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "onCreationSuccess", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getLastCrash", returnType: CAPPluginReturnPromise),
+    ]
+
+    private let fm = FileManager.default
+    private var animPackId: String?
+    private var animFps: Int = 12
+    private var animFrames: [UIImage] = []
+    private var saveName: String?
+    private var saveData = Data()
+
+    // MARK: - Storage helpers
+
+    private var packsDir: URL {
+        let docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let dir = docs.appendingPathComponent("packs", isDirectory: true)
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+    private func packDir(_ id: String) -> URL { packsDir.appendingPathComponent(id, isDirectory: true) }
+
+    private struct StickerMeta: Codable { var file: String; var sound: String? }
+    private struct PackMeta: Codable {
+        var id: String; var name: String; var publisher: String
+        var animated: Bool; var stickers: [StickerMeta]
+    }
+    private func loadMeta(_ id: String) -> PackMeta? {
+        let url = packDir(id).appendingPathComponent("meta.json")
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(PackMeta.self, from: data)
+    }
+    private func saveMeta(_ meta: PackMeta) {
+        let url = packDir(meta.id).appendingPathComponent("meta.json")
+        if let data = try? JSONEncoder().encode(meta) { try? data.write(to: url) }
+    }
+    private func allPacks() -> [PackMeta] {
+        let ids = (try? fm.contentsOfDirectory(atPath: packsDir.path)) ?? []
+        return ids.sorted().compactMap { loadMeta($0) }
+    }
+
+    private func ok(_ call: CAPPluginCall, _ extra: [String: Any] = [:]) {
+        var out = extra; out["ok"] = true; call.resolve(out)
+    }
+    private func fail(_ call: CAPPluginCall, _ msg: String) {
+        call.resolve(["ok": false, "error": msg])
+    }
+
+    private func decodeImage(_ s: String) -> UIImage? {
+        let b64 = s.contains(",") ? String(s.split(separator: ",", maxSplits: 1)[1]) : s
+        guard let data = Data(base64Encoded: b64) else { return nil }
+        return UIImage(data: data)
+    }
+    private func resized(_ image: UIImage, _ size: CGFloat) -> UIImage {
+        let target = CGSize(width: size, height: size)
+        let renderer = UIGraphicsImageRenderer(size: target)
+        return renderer.image { _ in image.draw(in: CGRect(origin: .zero, size: target)) }
+    }
+
+    // Static WebP <= 100 KB, animated <= 500 KB (WhatsApp limits).
+    private func encodeStaticWebP(_ image: UIImage) -> Data? {
+        let img = resized(image, 512)
+        for q in [0.85, 0.7, 0.55, 0.4, 0.25] {
+            if let d = SDImageWebPCoder.shared.encodedData(with: img, format: .webP,
+                    options: [.encodeCompressionQuality: q]), d.count <= 100_000 {
+                return d
+            }
+        }
+        return SDImageWebPCoder.shared.encodedData(with: img, format: .webP,
+            options: [.encodeCompressionQuality: 0.15])
+    }
+    private func encodeAnimatedWebP(_ frames: [UIImage], fps: Int) -> Data? {
+        var use = frames
+        while use.count >= 2 {
+            let sdFrames = use.map { SDImageFrame(image: resized($0, 512), duration: 1.0 / Double(fps)) }
+            for q in [0.75, 0.55, 0.35] {
+                if let d = SDImageWebPCoder.shared.encodedData(with: sdFrames, loopCount: 0,
+                        format: .webP, options: [.encodeCompressionQuality: q]), d.count <= 500_000 {
+                    return d
+                }
+            }
+            // Still too big: drop every second frame.
+            use = stride(from: 0, to: use.count, by: 2).map { use[$0] }
+        }
+        return nil
+    }
+
+    private func refreshTray(_ meta: PackMeta) {
+        let dir = packDir(meta.id)
+        var tray: UIImage?
+        if let first = meta.stickers.first,
+           let data = try? Data(contentsOf: dir.appendingPathComponent(first.file)),
+           let img = SDImageWebPCoder.shared.decodedImage(with: data, options: nil) {
+            tray = resized(img, 96)
+        }
+        if tray == nil {
+            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96))
+            tray = renderer.image { ctx in
+                UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
+                ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
+                let attrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.boldSystemFont(ofSize: 52), .foregroundColor: UIColor.white]
+                ("S" as NSString).draw(at: CGPoint(x: 28, y: 18), withAttributes: attrs)
+            }
+        }
+        if let png = tray?.pngData() {
+            try? png.write(to: dir.appendingPathComponent("tray.png"))
+        }
+    }
+
+    // MARK: - Sound: WAV (from JS) -> AAC .m4a, edit list stripped
+
+    private func convertSound(wavBase64: String, packId: String, base: String) -> String? {
+        let b64 = wavBase64.contains(",") ? String(wavBase64.split(separator: ",", maxSplits: 1)[1]) : wavBase64
+        guard let wav = Data(base64Encoded: b64), wav.count > 44 else { return nil }
+        let tmp = fm.temporaryDirectory.appendingPathComponent("sound-\(base).wav")
+        let outName = "\(base).m4a"
+        let out = packDir(packId).appendingPathComponent(outName)
+        do {
+            try wav.write(to: tmp)
+            let inFile = try AVAudioFile(forReading: tmp)
+            let duration = Double(inFile.length) / inFile.fileFormat.sampleRate
+            guard duration > 0.1, duration <= 10.5 else { return nil }
+            let settings: [String: Any] = [
+                AVFormatIDKey: kAudioFormatMPEG4AAC,
+                AVSampleRateKey: 44100,
+                AVNumberOfChannelsKey: 1,
+                AVEncoderBitRateKey: 64000,
+            ]
+            let outFile = try AVAudioFile(forWriting: out, settings: settings)
+            let converter = AVAudioConverter(from: inFile.processingFormat, to: outFile.processingFormat)
+            guard let converter = converter else { return nil }
+            let buffer = AVAudioPCMBuffer(pcmFormat: inFile.processingFormat,
+                                           frameCapacity: AVAudioFrameCount(inFile.length))!
+            try inFile.read(into: buffer)
+            let outCapacity = AVAudioFrameCount(Double(buffer.frameLength) *
+                outFile.processingFormat.sampleRate / inFile.processingFormat.sampleRate) + 4096
+            let outBuffer = AVAudioPCMBuffer(pcmFormat: outFile.processingFormat,
+                                              frameCapacity: outCapacity)!
+            var fed = false
+            var convError: NSError?
+            converter.convert(to: outBuffer, error: &convError) { _, status in
+                if fed { status.pointee = .endOfStream; return nil }
+                fed = true; status.pointee = .haveData; return buffer
+            }
+            if convError != nil { return nil }
+            try outFile.write(from: outBuffer)
+        } catch {
+            return nil
+        }
+        // Strip any 'edts' edit-list box (WhatsApp rejects .m4a with one).
+        if var data = try? Data(contentsOf: out) {
+            data = Self.stripEditList(data)
+            try? data.write(to: out)
+            if data.count > 256_000 { try? fm.removeItem(at: out); return nil }
+            return outName
+        }
+        return nil
+    }
+
+    // Remove top-level-nested 'edts' boxes inside moov>trak, fixing parent sizes.
+    static func stripEditList(_ data: Data) -> Data {
+        func boxes(_ d: Data, _ range: Range<Int>) -> [(type: String, range: Range<Int>)] {
+            var out: [(String, Range<Int>)] = []
+            var i = range.lowerBound
+            while i + 8 <= range.upperBound {
+                let size = Int(d[i]) << 24 | Int(d[i+1]) << 16 | Int(d[i+2]) << 8 | Int(d[i+3])
+                guard size >= 8, i + size <= range.upperBound else { break }
+                let type = String(bytes: d[(i+4)..<(i+8)], encoding: .ascii) ?? ""
+                out.append((type, i..<(i+size)))
+                i += size
+            }
+            return out
+        }
+        func rebuild(_ d: Data, _ range: Range<Int>, drop: Set<String>) -> Data {
+            var result = Data()
+            for box in boxes(d, range) {
+                if drop.contains(box.type) { continue }
+                if box.type == "moov" || box.type == "trak" {
+                    let inner = rebuild(d, (box.range.lowerBound+8)..<box.range.upperBound,
+                                        drop: box.type == "trak" ? ["edts"] : [])
+                    var header = Data()
+                    let size = inner.count + 8
+                    header.append(UInt8((size >> 24) & 0xff)); header.append(UInt8((size >> 16) & 0xff))
+                    header.append(UInt8((size >> 8) & 0xff)); header.append(UInt8(size & 0xff))
+                    header.append(box.type.data(using: .ascii)!)
+                    result.append(header); result.append(inner)
+                } else {
+                    result.append(d[box.range])
+                }
+            }
+            return result
+        }
+        return rebuild(data, 0..<data.count, drop: [])
+    }
+
+    // MARK: - Plugin methods
+
+    @objc func getPacks(_ call: CAPPluginCall) {
+        let packs: [[String: Any]] = allPacks().map { meta in
+            var o: [String: Any] = [
+                "id": meta.id, "name": meta.name, "publisher": meta.publisher,
+                "animated": meta.animated, "count": meta.stickers.count,
+            ]
+            let trayURL = packDir(meta.id).appendingPathComponent("tray.png")
+            if let tray = try? Data(contentsOf: trayURL) {
+                o["tray"] = "data:image/png;base64," + tray.base64EncodedString()
+            }
+            o["stickers"] = meta.stickers.map { s -> [String: Any] in
+                var item: [String: Any] = ["file": s.file, "hasSound": s.sound != nil]
+                let url = packDir(meta.id).appendingPathComponent(s.file)
+                if let data = try? Data(contentsOf: url),
+                   let img = SDImageWebPCoder.shared.decodedImage(with: data, options: nil),
+                   let jpg = resized(img, 128).jpegData(compressionQuality: 0.7) {
+                    item["thumb"] = "data:image/jpeg;base64," + jpg.base64EncodedString()
+                }
+                return item
+            }
+            return o
+        }
+        let wa = URL(string: "whatsapp://stickerPack").map { UIApplication.shared.canOpenURL($0) } ?? false
+        ok(call, ["packs": packs, "whatsappInstalled": wa])
+    }
+
+    @objc func createPack(_ call: CAPPluginCall) {
+        let name = call.getString("name") ?? "Stikers Sound"
+        let id = "pack-\(Int(Date().timeIntervalSince1970 * 1000))"
+        try? fm.createDirectory(at: packDir(id), withIntermediateDirectories: true)
+        let meta = PackMeta(id: id, name: name, publisher: "@stickerat.sot",
+                            animated: false, stickers: [])
+        saveMeta(meta); refreshTray(meta)
+        ok(call, ["id": id, "name": name])
+    }
+
+    @objc func deletePack(_ call: CAPPluginCall) {
+        guard let id = call.getString("packId") else { return fail(call, "pack missing") }
+        try? fm.removeItem(at: packDir(id))
+        ok(call)
+    }
+
+    @objc func removeSticker(_ call: CAPPluginCall) {
+        guard let id = call.getString("packId"), let file = call.getString("file"),
+              var meta = loadMeta(id) else { return fail(call, "sticker missing") }
+        if let s = meta.stickers.first(where: { $0.file == file }), let sound = s.sound {
+            try? fm.removeItem(at: packDir(id).appendingPathComponent(sound))
+        }
+        meta.stickers.removeAll { $0.file == file }
+        try? fm.removeItem(at: packDir(id).appendingPathComponent(file))
+        saveMeta(meta); refreshTray(meta)
+        ok(call)
+    }
+
+    private func addSticker(call: CAPPluginCall, packId: String, webp: Data,
+                            animated: Bool, soundWav: String?) {
+        guard var meta = loadMeta(packId) else { return fail(call, "pack missing") }
+        if meta.stickers.count >= 30 { return fail(call, "pack full (30)") }
+        if !meta.stickers.isEmpty && meta.animated != animated {
+            return fail(call, "pack type mismatch")
+        }
+        meta.animated = animated
+        let base = "sticker-\(Int(Date().timeIntervalSince1970 * 1000))"
+        let file = "\(base).webp"
+        do { try webp.write(to: packDir(packId).appendingPathComponent(file)) }
+        catch { return fail(call, "write failed: \(error.localizedDescription)") }
+        var soundName: String? = nil
+        if let wav = soundWav, !wav.isEmpty {
+            soundName = convertSound(wavBase64: wav, packId: packId, base: base)
+        }
+        meta.stickers.append(StickerMeta(file: file, sound: soundName))
+        saveMeta(meta); refreshTray(meta)
+        ok(call, ["file": file, "sizeKb": webp.count / 1024,
+                  "hasSound": soundName != nil, "count": meta.stickers.count])
+    }
+
+    @objc func addStaticSticker(_ call: CAPPluginCall) {
+        guard let packId = call.getString("packId"),
+              let imageStr = call.getString("image"),
+              let image = decodeImage(imageStr) else { return fail(call, "image unreadable") }
+        guard let webp = encodeStaticWebP(image) else { return fail(call, "webp encode failed") }
+        if webp.count > 100_000 { return fail(call, "sticker too big (\(webp.count / 1024) KB > 100 KB)") }
+        addSticker(call: call, packId: packId, webp: webp, animated: false,
+                   soundWav: call.getString("sound"))
+    }
+
+    @objc func beginAnimated(_ call: CAPPluginCall) {
+        animPackId = call.getString("packId")
+        animFps = max(1, call.getInt("fps") ?? 12)
+        animFrames = []
+        ok(call)
+    }
+
+    @objc func addFrame(_ call: CAPPluginCall) {
+        guard let imageStr = call.getString("image"),
+              let image = decodeImage(imageStr) else { return fail(call, "frame unreadable") }
+        animFrames.append(image)
+        ok(call, ["frames": animFrames.count])
+    }
+
+    @objc func finishAnimated(_ call: CAPPluginCall) {
+        guard let packId = animPackId, animFrames.count >= 2 else {
+            return fail(call, "animation not started")
+        }
+        let frames = animFrames; let fps = animFps
+        animFrames = []; animPackId = nil
+        guard let webp = encodeAnimatedWebP(frames, fps: fps) else {
+            return fail(call, "animated webp encode failed / too big")
+        }
+        if webp.count > 500_000 { return fail(call, "animated sticker too big (\(webp.count / 1024) KB > 500 KB)") }
+        addSticker(call: call, packId: packId, webp: webp, animated: true,
+                   soundWav: call.getString("sound"))
+    }
+
+    @objc func cancelAnimated(_ call: CAPPluginCall) {
+        animFrames = []; animPackId = nil; ok(call)
+    }
+
+    @objc func addToWhatsApp(_ call: CAPPluginCall) {
+        guard let packId = call.getString("packId"),
+              let meta = loadMeta(packId) else { return fail(call, "pack missing") }
+        guard meta.stickers.count >= 3 else {
+            return fail(call, "WhatsApp needs at least 3 stickers (\(meta.stickers.count)/3)")
+        }
+        guard let url = URL(string: "whatsapp://stickerPack"),
+              UIApplication.shared.canOpenURL(url) else {
+            return fail(call, "WhatsApp not installed")
+        }
+        refreshTray(meta)
+        let dir = packDir(packId)
+        guard let tray = try? Data(contentsOf: dir.appendingPathComponent("tray.png")) else {
+            return fail(call, "tray missing")
+        }
+        var stickers: [[String: Any]] = []
+        for s in meta.stickers {
+            guard let img = try? Data(contentsOf: dir.appendingPathComponent(s.file)) else { continue }
+            var item: [String: Any] = [
+                "image_data": img.base64EncodedString(),
+                "emojis": ["😂"],
+            ]
+            if let sound = s.sound,
+               let snd = try? Data(contentsOf: dir.appendingPathComponent(sound)) {
+                item["sound_data"] = snd.base64EncodedString()
+            }
+            stickers.append(item)
+        }
+        let payload: [String: Any] = [
+            "identifier": meta.id,
+            "name": meta.name,
+            "publisher": meta.publisher,
+            "tray_image": tray.base64EncodedString(),
+            "stickers": stickers,
+        ]
+        guard let json = try? JSONSerialization.data(withJSONObject: payload) else {
+            return fail(call, "pack encode failed")
+        }
+        DispatchQueue.main.async {
+            UIPasteboard.general.setItems(
+                [["net.whatsapp.third-party.sticker-pack": json]],
+                options: [.localOnly: true,
+                          .expirationDate: Date(timeIntervalSinceNow: 120)])
+            UIApplication.shared.open(url, options: [:]) { opened in
+                if opened { self.ok(call, ["pending": true]) }
+                else { self.fail(call, "could not open WhatsApp") }
+            }
+        }
+    }
+
+    // Save MP4/PNG: write to Documents, then share sheet (Save Video / WhatsApp).
+    @objc func beginSave(_ call: CAPPluginCall) {
+        saveName = call.getString("name") ?? "stiker.mp4"
+        saveData = Data()
+        ok(call)
+    }
+    @objc func appendSaveChunk(_ call: CAPPluginCall) {
+        if let b64 = call.getString("data"), let chunk = Data(base64Encoded: b64) {
+            saveData.append(chunk)
+        }
+        ok(call, ["bytes": saveData.count])
+    }
+    @objc func finishSave(_ call: CAPPluginCall) {
+        let name = saveName ?? "stiker.mp4"
+        let docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let url = docs.appendingPathComponent(name)
+        do { try saveData.write(to: url) }
+        catch { return fail(call, "save failed: \(error.localizedDescription)") }
+        let sizeKb = saveData.count / 1024
+        saveData = Data()
+        DispatchQueue.main.async {
+            if let vc = self.bridge?.viewController {
+                let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+                sheet.popoverPresentationController?.sourceView = vc.view
+                vc.present(sheet, animated: true)
+            }
+            self.ok(call, ["where": "Share", "sizeKb": sizeKb])
+        }
+    }
+
+    @objc func setLanguage(_ call: CAPPluginCall) { ok(call) }
+    @objc func onCreationSuccess(_ call: CAPPluginCall) { ok(call) }
+    @objc func getLastCrash(_ call: CAPPluginCall) { ok(call, ["crash": ""]) }
+}

@@ -1,0 +1,28 @@
+name: Stikers iOS unsigned IPA (free test)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx cap sync ios
+      - run: cd ios/App && pod install
+      - name: Build device app unsigned
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry Stikers-unsigned.ipa Payload
+          ls -lh Stikers-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stikers-unsigned-ipa
+          path: Stikers-unsigned.ipa
+          retention-days: 14

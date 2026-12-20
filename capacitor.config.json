@@ -1,0 +1,20 @@
+{
+  "appId": "com.moro.stikerssound",
+  "appName": "Stikers Sound",
+  "backgroundColor": "#ffffff",
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#ffffff",
+      "launchShowDuration": 800,
+      "showSpinner": false
+    }
+  },
+  "server": {
+    "cleartext": false
+  },
+  "webDir": "www"
+}

@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Stikers Sound</title>
+<style>
+/* Bundled fonts (offline, no network) */
+@font-face{font-family:'Cairo';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cairo-500-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cairo-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cairo-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-500-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cairo-500-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cairo-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cairo-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/cairo-500-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/cairo-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/cairo-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Changa';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/changa-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Changa';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/changa-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Changa';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/changa-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Changa';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/changa-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Changa';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/changa-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Changa';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/changa-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/tajawal-500-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/tajawal-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/tajawal-700-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/tajawal-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/tajawal-800-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/tajawal-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f3f4f2; --surface:#ffffff; --surface2:#eceee9; --ink:#101211; --muted:#5f6b62;
+    --line:#dde1da; --accent:#128c4a; --accent-ink:#ffffff; --accent-soft:#dcf5e6;
+    --gold:#c99a1a; --danger:#dc2626; --preview-bg:#070707; --shadow:0 10px 30px rgba(16,24,18,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080908; --surface:#131513; --surface2:#1c1f1c; --ink:#f4f6f3; --muted:#a7b3a9;
+      --line:#262a26; --accent:#25d366; --accent-ink:#04150a; --accent-soft:#123524;
+      --gold:#e3b93c; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  h1,h2,h3,.display{font-family:"Cairo",system-ui,sans-serif;line-height:1.05;margin:0}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+  /* Top */
+  .top{padding:22px 0 6px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+  .brand h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;letter-spacing:-.02em}
+  .brand h1 span{color:var(--accent)}
+  .brand p{margin:6px 0 0;color:var(--muted);font-size:1.02rem;max-width:52ch}
+  .handle{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:999px;font-weight:800;font-size:.92rem;text-decoration:none;min-height:40px}
+  .handle i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:700}
+  .badge strong{color:var(--accent)}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+  .step b{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:"Cairo"}
+  .step.active{border-color:var(--accent)}
+  .step small{display:block;color:var(--muted);font-weight:500}
+  .step span{font-weight:800;font-size:.95rem;line-height:1.2}
+  @media(max-width:640px){.steps{grid-template-columns:1fr}.step{padding:10px 12px}}
+  /* Layout */
+  .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+  @media(max-width:880px){.layout{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-head{padding:16px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .panel-head h2{font-size:1.25rem}
+  .panel-body{padding:16px 18px 18px}
+  /* Upload */
+  .drop{border:2px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;background:var(--surface2);cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+  .drop svg{width:44px;height:44px;color:var(--accent)}
+  .drop strong{display:block;font-family:"Cairo";font-size:1.15rem;margin-top:8px}
+  .drop p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:14px 0}
+  .or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
+  .btn{appearance:none;border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-family:"Cairo";font-size:.98rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-dark{background:var(--ink);color:var(--bg)}
+  .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+  .btn-danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
+  .btn-block{width:100%}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .btn svg{width:18px;height:18px;flex:0 0 18px}
+  /* Preview */
+  .stage-wrap{padding:16px 18px 18px}
+  .stage{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1/1;background:var(--preview-bg);border-radius:16px;overflow:hidden;touch-action:none;cursor:grab;border:1px solid #222}
+  .stage:active{cursor:grabbing}
+  .stage::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.55);border-radius:10px;pointer-events:none;z-index:5}
+  .stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .stage .empty{position:absolute;inset:0;display:grid;place-items:center;color:#9aa79d;text-align:center;padding:24px;font-weight:700}
+  .ov-text{position:absolute;left:8%;right:8%;z-index:6;text-align:center;font-family:"Cairo";font-weight:900;line-height:1.15;color:#fff;text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.7);pointer-events:none;word-break:break-word}
+  .ov-top{top:7%}.ov-bottom{bottom:7%}
+  .ov-footer{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#000;color:#fff;text-align:center;font-size:.78rem;font-weight:700;padding:7px 6px;letter-spacing:.01em}
+  .chip{position:absolute;z-index:7;top:14px;left:14px;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px;font-size:.78rem;font-weight:800;display:inline-flex;gap:6px;align-items:center}
+  .chip.sound{left:auto;right:14px;background:var(--accent);color:#04150a;border-color:transparent}
+  .stage-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .hint{color:var(--muted);font-size:.86rem;text-align:center;margin:8px 0 0}
+  /* Controls */
+  .group{border-top:1px solid var(--line);padding:16px 18px}
+  .group:first-child{border-top:0}
+  .group h3{font-size:1.02rem;margin-bottom:4px}
+  .group .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+  label.f{display:block;font-weight:800;font-size:.9rem;margin:12px 0 6px}
+  label.f:first-of-type{margin-top:0}
+  input[type="text"],select{width:100%;background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 12px;font:inherit;font-weight:600}
+  input[type="range"]{width:100%;accent-color:var(--accent);min-height:36px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .val{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800}
+  .trim-times{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700;margin-top:2px}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sw{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+  .sw.sel{border-color:var(--ink);outline:2px solid var(--accent);outline-offset:2px}
+  input[type="color"]{width:44px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:4px;cursor:pointer}
+  .toggle{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;margin-top:12px}
+  .toggle input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 20px}
+  .toggle strong{display:block;font-size:.94rem}
+  .toggle small{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chipbtn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer;min-height:38px;font-family:"Cairo"}
+  .chipbtn:hover{border-color:var(--accent)}
+  .progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;display:none;margin-top:12px}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .status{font-size:.9rem;font-weight:700;margin-top:10px;min-height:1.4em}
+  .status.ok{color:var(--accent)} .status.err{color:var(--danger)}
+  .result{display:none;margin-top:14px;border:2px solid var(--accent);border-radius:14px;padding:12px;background:var(--surface2)}
+  .result h3{font-size:1.05rem;margin-bottom:10px}
+  .result video,.result img{width:100%;border-radius:12px;background:#000;display:block}
+  .result .save-hint{color:var(--muted);font-size:.88rem;text-align:center;margin:10px 0 0;line-height:1.55}
+  .result .save-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .status:not(:empty){background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .status.err:not(:empty){border-color:var(--danger)}
+  .status.ok:not(:empty){border-color:var(--accent)}
+  .diag{display:none;margin-top:10px;background:var(--surface2);border:1px dashed var(--line);border-radius:11px;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;line-height:1.55;color:var(--muted);word-break:break-word}
+  .diag.show{display:block}
+  .btn-dim{opacity:.55}
+  .drop.flash{border-color:var(--danger);background:var(--accent-soft)}
+  /* Packs */
+  .section{margin-top:22px}
+  .section-head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:12px}
+  .section-head h2{font-size:1.55rem}
+  .section-head p{margin:4px 0 0;color:var(--muted)}
+  .pack{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .pack-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .pack-head h3{font-size:1.1rem}
+  .count{background:var(--accent-soft);color:var(--accent);font-weight:900;border-radius:999px;padding:4px 10px;font-size:.82rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+  .item{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:1/1;border:1px solid var(--line)}
+  .item img,.item video{width:100%;height:100%;object-fit:cover;display:block}
+  .item .tag{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.75);color:#fff;font-size:.68rem;font-weight:800;padding:4px 7px;border-radius:999px}
+  .item .acts{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:6px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .item .acts button{flex:1;border:0;border-radius:8px;padding:7px 4px;font-weight:800;font-size:.76rem;cursor:pointer;min-height:36px;background:#fff;color:#111}
+  .item .acts button.del{background:rgba(255,255,255,.18);color:#fff;flex:0 0 38px}
+  .empty-pack{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;margin-top:12px;font-weight:600}
+  /* Explain */
+  .explain{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  @media(max-width:700px){.explain{grid-template-columns:1fr}}
+  .ex{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .ex h3{font-size:1.08rem;margin-bottom:6px}
+  .ex p{margin:0;color:var(--muted);font-size:.94rem}
+  .ex .big{font-family:"Cairo";font-weight:900;font-size:1.6rem;color:var(--ink)}
+  .ex .big em{font-style:normal;color:var(--accent)}
+  footer{margin-top:26px;color:var(--muted);font-size:.88rem;text-align:center}
+  .socials{margin-top:30px;text-align:center}
+  .socials h3{font-size:1rem;margin-bottom:12px}
+  .socials .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .socbtn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:800;font-family:"Cairo";font-size:.95rem;text-decoration:none;min-height:44px;color:#fff}
+  .socbtn svg{width:20px;height:20px;flex:0 0 20px}
+  .socbtn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .socbtn.wa{background:#128c4a}
+  .hidden{display:none!important}
+  .langsel{width:auto;padding:9px 12px;border-radius:999px;font-weight:800;background:var(--surface);border:1px solid var(--line);color:var(--ink);min-height:40px}
+  [dir="rtl"] .stage{direction:ltr}
+  [dir="rtl"] input[type="text"]{text-align:right}
+
+  /* v2.0 simplified single-sticker flow — black/gold @stickerat.sot */
+  :root{--bg:#070707;--surface:#121212;--surface2:#1b1b1b;--ink:#fff8e7;--muted:#b8ad94;--line:#2c2c2c;--accent:#25d366;--accent-ink:#04150a;--accent-soft:#123524;--gold:#e3b93c;--shadow:0 10px 30px rgba(0,0,0,.45)}
+  body{background:radial-gradient(900px 500px at 50% -10%,#2a220d 0,#070707 55%);color:var(--ink)}
+  .wrap{max-width:560px;padding:0 14px 36px}
+  .top{padding:16px 0 4px;align-items:center}
+  .brand h1{font-size:2.15rem}.brand h1 span{color:var(--gold)}
+  .brand p{font-size:.98rem}
+  .handle{background:var(--gold);color:#171205}
+  .pick{width:100%;min-height:76px;border:2px solid var(--gold);border-radius:20px;background:linear-gradient(180deg,#241c08,#171205);color:#fff8e7;font-family:"Cairo";font-weight:900;font-size:1.35rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;margin:14px 0 6px}
+  .pick small{display:block;font-family:"Tajawal";font-weight:700;font-size:.88rem;color:var(--muted)}
+  .pick svg{width:34px;height:34px;color:var(--gold);flex:0 0 34px}
+  .panel{margin-top:14px}
+  .stage{max-width:100%;border:2px solid #333}
+  .btn{min-height:52px;border-radius:16px;font-size:1.02rem}
+  .btn-send{width:100%;min-height:72px;background:var(--accent);color:var(--accent-ink);font-size:1.35rem;border-radius:20px}
+  .dots{font-size:1.7rem;letter-spacing:.35em;text-align:center;color:var(--gold);line-height:1.2;margin-top:8px}
+  .wa-hint{text-align:center;color:var(--muted);font-weight:700;margin:2px 0 0}
+  .history{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+  .history img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:0 0 64px;background:#000}
+  .hist-item{position:relative;flex:0 0 64px}
+  .hist-item img{display:block}
+  .hist-del{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#e53935;color:#fff;font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .hist-del:active{transform:scale(.9)}
+  details.more{border-top:1px solid var(--line);padding:12px 18px}
+  details.more summary{font-family:"Cairo";font-weight:900;cursor:pointer;min-height:36px}
+
+  /* v2.1 dynamic polish — motion only, no layout/flow change */
+  body{position:relative;overflow-x:hidden}
+  .bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict;will-change:opacity;
+    background:radial-gradient(42% 32% at 22% 18%,rgba(227,185,60,.20),transparent 70%),
+               radial-gradient(38% 30% at 82% 30%,rgba(37,211,102,.16),transparent 70%),
+               radial-gradient(30% 26% at 55% 88%,rgba(227,185,60,.10),transparent 70%);
+    animation:glowDrift 14s ease-in-out infinite alternate;opacity:.85}
+  @keyframes glowDrift{from{opacity:.65}to{opacity:.95}}
+  .floaters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .floaters span{position:absolute;font-size:26px;opacity:.10;animation:floaty 9s ease-in-out infinite;will-change:transform}
+  .floaters span:nth-child(1){left:6%;top:12%}
+  .floaters span:nth-child(2){left:88%;top:16%;animation-delay:-2s;font-size:22px}
+  .floaters span:nth-child(3){left:12%;top:72%;animation-delay:-4s;font-size:20px}
+  .floaters span:nth-child(4){left:84%;top:78%;animation-delay:-6s}
+  .floaters span:nth-child(5){left:48%;top:6%;animation-delay:-3s;font-size:18px;opacity:.07}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(7deg)}}
+  .wrap{position:relative;z-index:1}
+  .brand h1 span{background:linear-gradient(90deg,var(--gold),#ffe9a8,var(--gold));background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:200% 0}}
+  /* Step indicator 1-2-3 */
+  .flow{display:flex;align-items:center;gap:6px;margin:16px 2px 2px}
+  .flow .fstep{flex:1;display:flex;align-items:center;gap:8px;background:rgba(18,18,18,.82);border:1px solid var(--line);
+    border-radius:999px;padding:7px 10px;font-weight:800;font-size:.84rem;color:var(--muted);
+    transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+  .flow .fstep b{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface2);color:var(--muted);font-family:"Cairo";transition:all .35s}
+  .flow .fstep.on{border-color:var(--gold);color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(227,185,60,.18)}
+  .flow .fstep.on b{background:var(--gold);color:#171205;transform:scale(1.12)}
+  .flow .fstep.done{color:var(--accent)}
+  .flow .fstep.done b{background:var(--accent);color:var(--accent-ink)}
+  .flow .farrow{color:var(--gold);font-weight:900;opacity:.7}
+  [dir="rtl"] .flow .farrow{transform:scaleX(-1)}
+  /* Pick button: animated dashed border + press */
+  .pick{position:relative;border-style:dashed;transition:transform .15s}
+  
+  .pick:active{transform:scale(.97)}
+  .pick svg{animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .btn,.chipbtn,.sw,.socbtn,.handle{transition:transform .15s,box-shadow .25s,opacity .25s}
+  .btn:active,.chipbtn:active,.socbtn:active,.handle:active{transform:scale(.96)}
+  .chipbtn:hover{transform:translateY(-2px)}
+  /* Send pulse when ready */
+  .btn-send.ready{animation:sendPulse 1.7s ease-in-out infinite}
+@keyframes sendPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+  
+  /* Preview entrance + panel rise */
+  .panel{animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+  .panel:nth-of-type(2){animation-delay:.08s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .stage.pop{animation:stagePop .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes stagePop{0%{transform:scale(.94);opacity:.4}100%{transform:scale(1);opacity:1}}
+  .stage{box-shadow:0 0 0 1px rgba(227,185,60,.14)}
+  .dots{transition:transform .3s}
+  .dots.bump{animation:bump .45s cubic-bezier(.34,1.8,.64,1)}
+  @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+  .hist-item{animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both}
+  .hist-item:nth-child(2){animation-delay:.05s}.hist-item:nth-child(3){animation-delay:.1s}
+  .hist-item:nth-child(4){animation-delay:.15s}.hist-item:nth-child(n+5){animation-delay:.2s}
+  @keyframes popIn{from{opacity:0;transform:scale(.6) rotate(-5deg)}to{opacity:1;transform:none}}
+  .status.ok:not(:empty){animation:rise .35s ease both}
+  details.more summary{transition:color .2s}
+  details.more[open] summary{color:var(--gold)}
+  /* Success celebration: check badge + confetti */
+  #celebrate{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;place-items:center}
+  #celebrate.show{display:grid}
+  #celebrate .check{width:104px;height:104px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:56px;font-weight:900;font-family:"Cairo";
+    box-shadow:0 18px 44px rgba(37,211,102,.45);animation:checkPop .55s cubic-bezier(.34,1.8,.64,1) both}
+  @keyframes checkPop{0%{transform:scale(0) rotate(-24deg);opacity:0}70%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:scale(1)}}
+  #celebrate .confetti{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:3px;opacity:0}
+  #celebrate.show .confetti{animation:burst 1.05s cubic-bezier(.17,.67,.35,1) forwards}
+  @keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot))}}
+  body.playing .bg-glow,body.playing .floaters span,body.playing .brand h1 span,
+  body.playing .pick svg,body.playing .btn-send.ready{animation:none!important}
+  body.playing .floaters{display:none}
+  .stage video{transform:translateZ(0);backface-visibility:hidden}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .floaters{display:none}
+  }
+</style>
+<style>
+  /* v2.2 green + white theme (Moro: khalfiya khadra o bida) */
+  :root{--bg:#f0fdf4;--surface:#ffffff;--surface2:#e7f8ee;--ink:#0b2e1a;--muted:#3f5d4c;--line:#cdeeda;--accent:#128c4a;--accent-ink:#ffffff;--accent-soft:#dcf5e6;--gold:#128c4a;--shadow:0 8px 24px rgba(18,140,74,.10)}
+  body{background:linear-gradient(180deg,#dcf5e6 0,#f0fdf4 320px,#ffffff 100%);color:var(--ink)}
+  .bg-glow{background:radial-gradient(42% 32% at 22% 18%,rgba(37,211,102,.20),transparent 70%),radial-gradient(38% 30% at 82% 30%,rgba(18,140,74,.14),transparent 70%),radial-gradient(30% 26% at 55% 88%,rgba(37,211,102,.10),transparent 70%)}
+  .brand h1 span{background:linear-gradient(90deg,#128c4a,#25d366,#128c4a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .handle{background:#128c4a;color:#fff}
+  .pick{border-color:#25d366;background:linear-gradient(180deg,#ffffff,#e7f8ee);color:#0b2e1a}
+  .pick svg{color:#128c4a}
+  .flow .fstep{background:rgba(255,255,255,.92)}
+  .flow .fstep.on{border-color:#25d366;box-shadow:0 6px 18px rgba(37,211,102,.22)}
+  .flow .fstep.on b{background:#25d366;color:#04150a}
+  .flow .farrow{color:#128c4a}
+  .stage{border-color:#bfe9d2;box-shadow:0 0 0 1px rgba(37,211,102,.25)}
+  .btn-send{background:#25d366;color:#04150a}
+  .dots{color:#128c4a}
+  .panel{box-shadow:var(--shadow)}
+  input[type="range"]{accent-color:#128c4a}
+  .chipbtn{background:#fff}
+  .langsel{background:#fff}
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="floaters" aria-hidden="true"><span>😂</span><span>🔥</span><span>🎧</span><span>⭐</span></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1>Stikers <span>Sound</span></h1>
+      <p data-i18n="simple_sub"></p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <select class="langsel" id="langSel" aria-label="Language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+      </select>
+      <a class="handle" href="https://www.instagram.com/stickerat.sot" target="_blank" rel="noopener"><i></i>@stickerat.sot</a>
+    </div>
+  </div>
+
+  <nav class="flow" id="flowSteps" aria-label="Steps"><div class="fstep on" id="fstep1"><b>1</b><span data-i18n="flow_pick"></span></div><span class="farrow">→</span><div class="fstep" id="fstep2"><b>2</b><span data-i18n="flow_edit"></span></div><span class="farrow">→</span><div class="fstep" id="fstep3"><b>3</b><span data-i18n="flow_send"></span></div></nav>
+  <button class="pick" id="drop" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+    <span><span data-i18n="pick_big"></span><small data-i18n="pick_sub"></small></span>
+  </button>
+  <input type="file" id="fileInput" accept="video/*,image/*,.heic,.heif,.mov,.mp4,.m4v,.webm" class="hidden">
+  <div class="chips" id="ideaChips" style="justify-content:center;margin-top:8px">
+    <button class="chipbtn" data-chip="1" data-text=""></button>
+    <button class="chipbtn" data-chip="2" data-text=""></button>
+    <button class="chipbtn" data-chip="3" data-text=""></button>
+    <button class="chipbtn" data-chip="4" data-text=""></button>
+    <button class="chipbtn" data-chip="5" data-text=""></button>
+    <button class="chipbtn" data-chip="6" data-text=""></button>
+  </div>
+
+  <section class="panel" aria-label="Preview">
+    <div class="panel-head"><h2 data-i18n="preview_title"></h2><span class="count" id="srcBadge"></span></div>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <div class="empty" id="stageEmpty" data-i18n-html="stage_empty"></div>
+        <video id="pvVideo" class="hidden" playsinline loop muted preload="auto" disablepictureinpicture></video>
+        <img id="pvImg" class="hidden" alt="Sticker source preview">
+        <span class="chip hidden" id="durChip">0.0s</span>
+        <span class="chip sound hidden" id="soundChip" data-i18n="sound_on"></span>
+        <div class="ov-text ov-top" id="ovTop"></div>
+        <div class="ov-text ov-bottom" id="ovBottom"></div>
+        <div class="ov-footer hidden" id="ovFooter">Follow us: @stickerat.sot &nbsp;·&nbsp; Link f bio</div>
+      </div>
+      <div class="stage-tools">
+        <button class="btn btn-dark btn-dim" id="playBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="playLbl"></span>
+        </button>
+        <button class="btn btn-ghost btn-dim" id="resetPosBtn" data-i18n="reset_pos"></button>
+      </div>
+      <p class="hint" data-i18n="drag_hint"></p>
+    </div>
+
+    <div class="group hidden" id="trimGroup">
+      <h3 data-i18n="trim_simple"></h3>
+      <label class="f" for="trimStart"><span data-i18n="trim_start"></span><span class="val" id="trimStartVal">0.0s</span></label>
+      <input type="range" id="trimStart" min="0" max="10" step="0.1" value="0">
+      <label class="f" for="trimEnd"><span data-i18n="trim_end"></span><span class="val" id="trimEndVal">0.0s</span></label>
+      <input type="range" id="trimEnd" min="0" max="10" step="0.1" value="0">
+      <div class="trim-times"><span id="trimDur"></span><span id="trimWarn" style="color:var(--danger)"></span></div>
+      <button class="btn btn-ghost btn-block" id="previewTrimBtn" style="margin-top:10px" data-i18n="preview_trim"></button>
+    </div>
+
+    <div class="group">
+      <label class="f" for="zoomRange"><span data-i18n="zoom_lbl"></span><span class="val" id="zoomVal">100%</span></label>
+      <input type="range" id="zoomRange" min="100" max="280" step="1" value="100">
+      <label class="f" for="topText" data-i18n="top_text"></label>
+      <input type="text" id="topText" data-i18n-ph="top_ph" dir="auto" maxlength="60">
+      <label class="f" for="bottomText" data-i18n="bottom_text"></label>
+      <input type="text" id="bottomText" data-i18n-ph="bottom_ph" dir="auto" maxlength="60">
+    </div>
+
+    <details class="more">
+      <summary data-i18n="more_options"></summary>
+      <div class="row">
+        <div>
+          <label class="f" for="fontSel" data-i18n="font_lbl"></label>
+          <select id="fontSel">
+            <option value="'Cairo',sans-serif">Cairo — bold</option>
+            <option value="'Tajawal',sans-serif">Tajawal</option>
+            <option value="'Changa',sans-serif">Changa</option>
+            <option value="Arial Black,Arial,sans-serif">Arial Black</option>
+            <option value="Impact,Arial,sans-serif">Impact — meme</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="sizeRange"><span data-i18n="size_lbl"></span><span class="val" id="sizeVal">34</span></label>
+          <input type="range" id="sizeRange" min="20" max="64" step="1" value="34">
+        </div>
+      </div>
+      <label class="f" data-i18n="color_lbl"></label>
+      <div class="swatches" id="swatches">
+        <button class="sw sel" data-color="#ffffff" style="background:#ffffff" aria-label="White"></button>
+        <button class="sw" data-color="#ffe135" style="background:#ffe135" aria-label="Yellow"></button>
+        <button class="sw" data-color="#25d366" style="background:#25d366" aria-label="Green"></button>
+        <button class="sw" data-color="#ff3b30" style="background:#ff3b30" aria-label="Red"></button>
+        <button class="sw" data-color="#000000" style="background:#000000" aria-label="Black"></button>
+        <input type="color" id="colorPick" value="#ffffff" aria-label="Custom colour">
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="footerToggle">
+        <span><strong data-i18n="footer_t"></strong><small data-i18n="footer_s"></small></span>
+      </label>
+    </details>
+
+    <div class="group">
+      <button class="btn btn-send btn-dim" id="sendWaBtn"></button>
+      <div class="dots" id="waDots" aria-hidden="true">○○○</div>
+      <p class="wa-hint" id="waHint"></p>
+      <div class="progress" id="progWrap"><i id="progBar"></i></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="diag" id="diagLine" role="status"></p>
+      <div class="result" id="resultBox">
+        <h3 id="resultTitle"></h3>
+        <video id="resultVideo" controls playsinline></video>
+        <img id="resultImg" class="hidden" alt="Sticker result">
+        <button class="btn btn-primary btn-block" id="resultShare" style="margin-top:10px"></button>
+        <div class="save-row">
+          <a class="btn btn-ghost" id="resultDl" download data-i18n="dl"></a>
+          <a class="btn btn-ghost" id="resultOpen" target="_blank" rel="noopener" data-i18n="open_new"></a>
+        </div>
+        <p class="save-hint" data-i18n-html="save_hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="historyPanel" style="display:none">
+    <div class="panel-head"><h2 data-i18n="history_title"></h2></div>
+    <div class="panel-body"><div class="history" id="historyStrip"></div></div>
+  </section>
+
+  <section class="socials">
+    <h3 data-i18n="socials_t"></h3>
+    <div class="row">
+      <a class="socbtn ig" id="igBtn" href="https://www.instagram.com/stickerat.sot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff" stroke="none"/></svg>Instagram @stickerat.sot</a>
+      <a class="socbtn wa" id="waChannelBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span data-i18n="channel_btn"></span></a>
+    </div>
+  </section>
+  <footer data-i18n="footer_line"></footer>
+</div>
+<div id="celebrate" aria-hidden="true"><div class="check">✓</div></div>
+<script>
+/* Moro's WhatsApp channel — patch this one line if the channel link changes. */
+var WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb9fFJFADTO5ja8Awq3h";
+document.getElementById("waChannelBtn").href = WHATSAPP_CHANNEL_URL;
+/* I18N — Français / English / العربية / Español */
+var I18N={
+en:{
+brand_sub:"Make a sticker from a video or photo — trim the moment, add text, export it <strong>with sound</strong>. The @stickerat.sot way.",
+badge_version:"Version <strong>v2.0</strong>",badge_free:"<strong>Free</strong>",badge_nolocks:"<strong>No</strong> locks",badge_nosub:"<strong>No</strong> subscription",badge_packs:"Packs <strong>3 – 30</strong> stickers",
+step1:"Send video / photo",step1s:"From your phone",step2:"Trim + add text",step2s:"Trim + text + zoom",step3:"Export + add to pack",step3s:"MP4 with sound · WhatsApp pack",
+preview_title:"Preview — square 1:1",no_source:"No source yet",stage_empty:"Send a video or photo<br>to start your sticker",sound_on:"● SOUND ON",
+play:"Play",pause:"Pause",reset_pos:"Reset position",drag_hint:"Drag on the preview to move the video inside the square.",
+src_title:"1 · Source",src_sub:"A video exports as a sticker with sound (square MP4 clip). A photo exports as a PNG 512×512 sticker.",
+drop_title:"Send video or photo",drop_sub:"MP4, MOV, WebM · JPG, PNG, WebP — or drag the file here",or_ideas:"or start with ready text",
+chip1:"Hahaha 😂",chip2:"OK fine",chip3:"I don't get it",chip4:"That's it, done",chip5:"Look at this",chip6:"Enjoy your meal",
+trim_title:"2 · Trim the moment",trim_sub:"Pick start and end. Best for a sticker: <strong>2 – 6 seconds</strong>. Export max is 15s.",
+trim_start:"Start — ",trim_end:"End — ",clip_len:"Clip length: {0}",too_long:"Too long — export will cut it to 15s",preview_trim:"Preview only the trimmed part",
+zoom_title:"3 · Zoom & position",zoom_sub:"Zoom to fill the square, drag on the preview to move.",zoom_lbl:"Zoom — ",
+text_title:"4 · Text on the sticker",text_sub:"Text at the top or bottom — small and clear, like the @stickerat.sot head format.",
+top_text:"Top text",top_ph:"e.g. Look at this…",bottom_text:"Bottom text",bottom_ph:"e.g. Hahaha",font_lbl:"Font",size_lbl:"Text size — ",color_lbl:"Text colour",
+footer_t:"Add @stickerat.sot footer",footer_s:"Black bar at the bottom with \"Follow us: @stickerat.sot · Link in bio\" — like the reels. For a normal sticker, leave it off.",
+export_title:"5 · Export the sticker",export_hint_none:"Send a source first to enable export.",
+export_hint_video:"Video ready — trim, add text, tap Download with SOUND.",export_hint_image:"Photo ready — export PNG 512 or add it to a pack. (Photos have no sound.)",
+dl_sound:"Download sticker with SOUND (MP4)",dl_img:"Download IMAGE sticker (PNG 512)",add_pack:"Add to pack ↓",add_pack_wa:"Add to WhatsApp pack ↓",
+result_title:"Result ready — save it now",save_share:"Save / Share — Photos, WhatsApp…",save_downloads:"Save to Downloads",dl:"Download",open_new:"Open in new page",
+save_hint:"If <strong>Save / Share</strong> opens nothing: <strong>long-press</strong> the video / image above and choose \"Save Video / Save Image\", or tap <strong>Open in new page</strong> and save from there.",
+packs_title:"My packs",packs_sub:"Each pack needs 3 – 30 stickers to be added to WhatsApp. Add stickers from the editor, then tap \"Add to WhatsApp\" on the pack.",
+new_pack_ph:"New pack name…",new_pack_btn:"+ New pack",my_pack:"My pack",
+ex1_big:"Sticker with sound = <em>MP4 clip</em>",ex1_t:"Why not WebP?",
+ex1_p:"WhatsApp stickers (even animated WebP) have <strong>no sound</strong> — sound can't live inside the sticker file. That's why the @stickerat.sot way is right: a square clip with sound, sent in WhatsApp, plays with its sound right in the chat. This app exports exactly that format.",
+ex2_big:"WhatsApp pack = <em>WebP 512</em>",ex2_t:"The official WhatsApp sticker",
+ex2_p:"\"Add to pack\" creates a WebP 512×512 sticker (animated from video, static from photo) in your pack. With at least 3 stickers, tap \"Add to WhatsApp\" and the pack is added directly. On iPhone the pack sticker carries its sound too (tap it in WhatsApp).",
+socials_t:"Follow us — new stickers every day",channel_btn:"Channel Stikers Sound",
+footer_line:"Stikers Sound — @stickerat.sot · Everything runs on your phone; your files are never uploaded to a server.",
+diag_no_error:"no error ✓",err_generic:"Something went wrong: {0} — try again, and if it persists, report this exact message.",
+need_source:"Send a video or photo first (button above) — without a source there's nothing to export.",
+file_unknown:"This file isn't recognized ({0}) — send a video (MP4/MOV) or photo (JPG/PNG).",no_name:"no name",
+loading_file:"Loading the file…",video_unreadable:"The browser couldn't read this video. Try an MP4 or MOV from Photos.",
+video_ready:"Video ready ✓ Trim the moment, add text, tap «Download sticker with SOUND» below.",
+photo_badge:"Photo",photo_ready:"Photo ready ✓ Export PNG 512 or add it to a pack.",
+photo_unreadable:"The browser couldn't read this photo. Try JPG or PNG.",
+play_needs_video:"Play only works with a video — send a video first.",play_fail:"Couldn't play the video — tap Play again.",
+idea_added:"Text added — send a video or photo to see it on the sticker.",
+share_opening:"Opening Save / Share… if nothing appears, long-press the result above and choose Save.",
+shared_ok:"Shared / saved ✓",share_cancelled:"You closed the share sheet — the result is still above. Tap «Save / Share» again, or long-press it to save.",
+share_fail:"Sharing doesn't work in this browser — we tried downloading instead. If nothing started, long-press the result and choose Save, or «Open in new page».",
+dl_started:"Download started — if you don't see it, long-press the result above and choose Save, or «Open in new page» and save from there.",
+no_result:"No result yet — export a sticker first.",
+dl_hint2:"If no download started, long-press the result above and choose Save, or «Open in new page».",
+diag_img_from_video:"image from video (no sound)",diag_img:"image (no sound)",
+video_loading:"The video is still loading — wait a moment and retry.",photo_loading:"The photo is still loading — wait a moment and retry.",
+img_export_fail:"Couldn't export the image — try again.",img_export_fail2:"Couldn't export the image: {0}",
+img_exporting:"Exporting image sticker (PNG 512)…",img_ready_title:"Image sticker ready (PNG 512×512) — save it now",
+img_ready_mobile:"Image sticker ready ✓ Tap «Save / Share» below to save it to Photos or send it to WhatsApp.",
+img_ready_desktop:"Image sticker downloaded ✓ PNG 512×512, ready for WhatsApp packs.",
+mime_default:"default (no mime)",diag_audio_none:"WebAudio (no audio track)",diag_not_started:"not started",
+rec_busy:"Already recording — wait until it finishes.",diag_busy:"busy: recording already running",
+diag_no_recorder:"MediaRecorder missing",diag_no_capture:"canvas.captureStream missing",diag_unsupported:"unsupported browser",
+trim_short:"The clip is too short or trim isn't set — make the clip longer in Trim and retry.",diag_trim_short:"trim too short ({0})",
+recording:"Recording the sticker with sound ({0})… don't close the page or switch apps.",
+diag_no_audio:"no audio track (recorded without sound)",
+rec_unsupported:"This browser doesn't support recording video from canvas.",
+rec_start_fail:"Couldn't start recording: {0}",rec_problem:"Recording problem{0} — try again.",
+rec_empty:"The recording came out empty — try again. If it persists, export a PNG image sticker or try Safari.",
+rec_nosound:"Recorded without sound — this browser gave no audio track. Try Safari for sound.",
+rec_blocked:"Couldn't start the video with sound. Tap «Play» first to hear it, then tap Download again.",
+export_problem:"Export problem: {0}",
+img_no_sound:"A photo has no sound — export it with «Download IMAGE sticker (PNG)». For a sticker with sound, send a video.",
+recording_wait:"Recording… wait a moment",
+sound_ready_title:"Sticker with sound ready ({0} · {1}) — save it now",
+sound_ready_mobile:"Ready ✓ Tap «Save / Share» below and choose Save Video to add it to Photos, or send it straight to WhatsApp.",
+sound_ready_desktop:"Ready ✓ Sticker with sound downloaded ({0}, {1}). Send it in WhatsApp — it will play with its sound.",
+orig_title:"Original video — save it now",
+orig_fallback:"This browser (or the app you opened it from) doesn't support recording the square sticker. We put the original video below so you can save it with «Save / Share» or a long-press. For the square version with text, open the app in Safari and retry.",
+bridge_bad:"The bridge didn't respond properly.",packs_read_fail:"Couldn't read the packs.",
+pack_selected:"✓ selected pack",select_pack:"Select this pack",add_wa:"Add to WhatsApp",delete_pack:"Delete pack",
+wa_need_more:"WhatsApp needs at least 3 stickers — add {0} more to add the pack.",
+pack_empty:"No stickers yet — make one in the editor and add it with «Add to pack».",
+tag_sound:"WITH SOUND · {0}",tag_img:"IMAGE",
+new_pack_ready:"New pack «{0}» ready ✓ Add stickers to it from the editor.",
+pack_chosen:"Pack selected — new stickers will go into it.",
+opening_wa:"Opening WhatsApp to add the pack…",pack_deleted:"Pack deleted.",sticker_deleted:"Sticker removed from the pack.",
+pack_item_title:"Sticker from the pack — save it now",
+saving_downloads:"Saving to Downloads…",saved_ok:"Saved ✓ {0} ({1} KB) — send it in WhatsApp and it will play with its sound.",
+save_error:"Save error: {0}",sticker_make_fail:"Couldn't make the sticker: {0}",
+clip_too_short:"The clip is too short — make it longer in Trim.",
+making_anim:"Making animated sticker… frame {0}/{1}",frame_error:"Frame error: {0}",
+need_source_short:"Send a video or photo first.",create_pack_first:"Create a pack below first.",
+pack_full30:"The pack is full (30) — create a new pack below.",
+adding_wait:"Adding… wait",making_anim2:"Making animated sticker (WebP, no sound — sound stays in the MP4)…",making_static:"Making static sticker (WebP)…",
+added_pack_wa:"Added to pack ✓ It now has {0} stickers — tap «Add to WhatsApp» on the pack below.",
+added_pack_more:"Added to pack ✓ It now has {0} stickers — add {1} more to add it to WhatsApp.",
+browser_no_rec:"This browser doesn't support video recording — open the app in Safari to add a sticker with sound to the pack.",
+added_to:"Added to «{0}» ✓ It now has {1} stickers — download them from the pack below."
+},
+fr:{
+brand_sub:"Crée un sticker depuis une vidéo ou une photo — coupe le moment, ajoute du texte, exporte-le <strong>avec le son</strong>. La méthode @stickerat.sot.",
+badge_version:"Version <strong>v2.0</strong>",badge_free:"<strong>Gratuit</strong>",badge_nolocks:"<strong>Sans</strong> verrous",badge_nosub:"<strong>Sans</strong> abonnement",badge_packs:"Packs <strong>3 – 30</strong> stickers",
+step1:"Envoie vidéo / photo",step1s:"Depuis ton téléphone",step2:"Coupe + ajoute du texte",step2s:"Trim + texte + zoom",step3:"Exporte + ajoute au pack",step3s:"MP4 avec son · Pack WhatsApp",
+preview_title:"Aperçu — carré 1:1",no_source:"Aucune source",stage_empty:"Envoie une vidéo ou une photo<br>pour commencer ton sticker",sound_on:"● SON OK",
+play:"Lecture",pause:"Pause",reset_pos:"Réinitialiser la position",drag_hint:"Glisse sur l'aperçu pour déplacer la vidéo dans le carré.",
+src_title:"1 · Source",src_sub:"Une vidéo s'exporte en sticker avec son (clip MP4 carré). Une photo s'exporte en sticker PNG 512×512.",
+drop_title:"Envoie une vidéo ou une photo",drop_sub:"MP4, MOV, WebM · JPG, PNG, WebP — ou glisse le fichier ici",or_ideas:"ou commence avec un texte prêt",
+chip1:"Hahaha 😂",chip2:"OK d'accord",chip3:"Je comprends pas",chip4:"C'est fini",chip5:"Regarde ça",chip6:"Bon appétit",
+trim_title:"2 · Coupe le moment (Trim)",trim_sub:"Choisis le début et la fin. Idéal pour un sticker : <strong>2 – 6 secondes</strong>. Max à l'export : 15s.",
+trim_start:"Début — ",trim_end:"Fin — ",clip_len:"Durée du clip : {0}",too_long:"Trop long — l'export le coupera à 15s",preview_trim:"Voir seulement la partie coupée",
+zoom_title:"3 · Zoom et position",zoom_sub:"Zoome pour remplir le carré, glisse sur l'aperçu pour déplacer.",zoom_lbl:"Zoom — ",
+text_title:"4 · Texte sur le sticker",text_sub:"Texte en haut ou en bas — petit et lisible, comme le format tête de @stickerat.sot.",
+top_text:"Texte du haut",top_ph:"Ex. : Regarde ça…",bottom_text:"Texte du bas",bottom_ph:"Ex. : Hahaha",font_lbl:"Police",size_lbl:"Taille du texte — ",color_lbl:"Couleur du texte",
+footer_t:"Ajouter le pied de page @stickerat.sot",footer_s:"Barre noire en bas avec « Follow us: @stickerat.sot · Link in bio » — comme les reels. Pour un sticker normal, laisse-le désactivé.",
+export_title:"5 · Exporte le sticker",export_hint_none:"Envoie d'abord une source pour activer l'export.",
+export_hint_video:"Vidéo prête — coupe, ajoute du texte, appuie sur Télécharger avec SON.",export_hint_image:"Photo prête — exporte en PNG 512 ou ajoute-la à un pack. (Les photos n'ont pas de son.)",
+dl_sound:"Télécharger le sticker avec SON (MP4)",dl_img:"Télécharger le sticker IMAGE (PNG 512)",add_pack:"Ajouter au pack ↓",add_pack_wa:"Ajouter au pack WhatsApp ↓",
+result_title:"Résultat prêt — enregistre-le maintenant",save_share:"Enregistrer / Partager — Photos, WhatsApp…",save_downloads:"Enregistrer dans Téléchargements",dl:"Télécharger",open_new:"Ouvrir dans une nouvelle page",
+save_hint:"Si <strong>Enregistrer / Partager</strong> n'ouvre rien : <strong>appui long</strong> sur la vidéo / l'image ci-dessus et choisis « Enregistrer la vidéo / l'image », ou appuie sur <strong>Ouvrir dans une nouvelle page</strong> et enregistre depuis là.",
+packs_title:"Mes packs",packs_sub:"Chaque pack a besoin de 3 – 30 stickers pour être ajouté à WhatsApp. Ajoute des stickers depuis l'éditeur, puis appuie sur « Ajouter à WhatsApp » sur le pack.",
+new_pack_ph:"Nom du nouveau pack…",new_pack_btn:"+ Nouveau pack",my_pack:"Mon pack",
+ex1_big:"Sticker avec son = <em>clip MP4</em>",ex1_t:"Pourquoi pas WebP ?",
+ex1_p:"Les stickers WhatsApp (même WebP animés) sont <strong>sans son</strong> — le son ne peut pas vivre dans le fichier sticker. C'est pourquoi la méthode @stickerat.sot est la bonne : un clip carré avec son, envoyé dans WhatsApp, se lit avec son son directement dans la discussion. Cette app exporte exactement ce format.",
+ex2_big:"Pack WhatsApp = <em>WebP 512</em>",ex2_t:"Le sticker WhatsApp officiel",
+ex2_p:"« Ajouter au pack » crée un sticker WebP 512×512 (animé depuis une vidéo, statique depuis une photo) dans ton pack. Avec au moins 3 stickers, appuie sur « Ajouter à WhatsApp » et le pack s'ajoute directement. Les packs sont sans son (règle WhatsApp) — le son reste dans le MP4.",
+socials_t:"Suis-nous — de nouveaux stickers chaque jour",channel_btn:"Channel Stikers Sound",
+footer_line:"Stikers Sound — @stickerat.sot · Tout fonctionne sur ton téléphone ; tes fichiers ne sont jamais envoyés à un serveur.",
+diag_no_error:"aucune erreur ✓",err_generic:"Un problème est survenu : {0} — réessaie, et si ça persiste, signale ce message exact.",
+need_source:"Envoie d'abord une vidéo ou une photo (bouton ci-dessus) — sans source, rien à exporter.",
+file_unknown:"Ce fichier n'est pas reconnu ({0}) — envoie une vidéo (MP4/MOV) ou une photo (JPG/PNG).",no_name:"sans nom",
+loading_file:"Chargement du fichier…",video_unreadable:"Le navigateur n'a pas pu lire cette vidéo. Essaie un MP4 ou MOV depuis Photos.",
+video_ready:"Vidéo prête ✓ Coupe le moment, ajoute du texte, appuie sur « Télécharger le sticker avec SON » ci-dessous.",
+photo_badge:"Photo",photo_ready:"Photo prête ✓ Exporte en PNG 512 ou ajoute-la à un pack.",
+photo_unreadable:"Le navigateur n'a pas pu lire cette photo. Essaie JPG ou PNG.",
+play_needs_video:"La lecture ne marche qu'avec une vidéo — envoie d'abord une vidéo.",play_fail:"Impossible de lire la vidéo — appuie encore sur Lecture.",
+idea_added:"Texte ajouté — envoie une vidéo ou une photo pour le voir sur le sticker.",
+share_opening:"Ouverture d'Enregistrer / Partager… si rien n'apparaît, appui long sur le résultat ci-dessus et choisis Enregistrer.",
+shared_ok:"Partagé / enregistré ✓",share_cancelled:"Tu as fermé le partage — le résultat est toujours ci-dessus. Appuie encore sur « Enregistrer / Partager », ou appui long pour l'enregistrer.",
+share_fail:"Le partage ne marche pas dans ce navigateur — on a essayé le téléchargement. Si rien n'a commencé, appui long sur le résultat et choisis Enregistrer, ou « Ouvrir dans une nouvelle page ».",
+dl_started:"Téléchargement commencé — si tu ne le vois pas, appui long sur le résultat ci-dessus et choisis Enregistrer, ou « Ouvrir dans une nouvelle page » et enregistre depuis là.",
+no_result:"Aucun résultat — exporte d'abord un sticker.",
+dl_hint2:"Si aucun téléchargement n'a commencé, appui long sur le résultat ci-dessus et choisis Enregistrer, ou « Ouvrir dans une nouvelle page ».",
+diag_img_from_video:"image depuis vidéo (sans son)",diag_img:"image (sans son)",
+video_loading:"La vidéo charge encore — attends un instant et réessaie.",photo_loading:"La photo charge encore — attends un instant et réessaie.",
+img_export_fail:"Impossible d'exporter l'image — réessaie.",img_export_fail2:"Impossible d'exporter l'image : {0}",
+img_exporting:"Export du sticker image (PNG 512)…",img_ready_title:"Sticker image prêt (PNG 512×512) — enregistre-le maintenant",
+img_ready_mobile:"Sticker image prêt ✓ Appuie sur « Enregistrer / Partager » ci-dessous pour l'enregistrer dans Photos ou l'envoyer à WhatsApp.",
+img_ready_desktop:"Sticker image téléchargé ✓ PNG 512×512, prêt pour les packs WhatsApp.",
+mime_default:"défaut (sans mime)",diag_audio_none:"WebAudio (pas de piste audio)",diag_not_started:"pas commencé",
+rec_busy:"Enregistrement déjà en cours — attends la fin.",diag_busy:"occupé : enregistrement déjà en cours",
+diag_no_recorder:"MediaRecorder absent",diag_no_capture:"canvas.captureStream absent",diag_unsupported:"navigateur non pris en charge",
+trim_short:"Le clip est trop court ou le trim n'est pas défini — allonge le clip dans Trim et réessaie.",diag_trim_short:"trim trop court ({0})",
+recording:"Enregistrement du sticker avec son ({0})… ne ferme pas la page et ne change pas d'app.",
+diag_no_audio:"pas de piste audio (enregistré sans son)",
+rec_unsupported:"Ce navigateur ne prend pas en charge l'enregistrement vidéo depuis le canvas.",
+rec_start_fail:"Impossible de démarrer l'enregistrement : {0}",rec_problem:"Problème d'enregistrement{0} — réessaie.",
+rec_empty:"L'enregistrement est vide — réessaie. Si ça persiste, exporte un sticker image PNG ou essaie Safari.",
+rec_nosound:"Enregistré sans son — ce navigateur n'a pas donné de piste audio. Essaie Safari pour le son.",
+rec_blocked:"Impossible de démarrer la vidéo avec son. Appuie d'abord sur « Lecture » pour l'entendre, puis sur Télécharger.",
+export_problem:"Problème d'export : {0}",
+img_no_sound:"Une photo n'a pas de son — exporte-la avec « Télécharger le sticker IMAGE (PNG) ». Pour un sticker avec son, envoie une vidéo.",
+recording_wait:"Enregistrement… patiente un instant",
+sound_ready_title:"Sticker avec son prêt ({0} · {1}) — enregistre-le maintenant",
+sound_ready_mobile:"Prêt ✓ Appuie sur « Enregistrer / Partager » ci-dessous et choisis Enregistrer la vidéo pour l'ajouter à Photos, ou envoie-le directement à WhatsApp.",
+sound_ready_desktop:"Prêt ✓ Sticker avec son téléchargé ({0}, {1}). Envoie-le dans WhatsApp — il se lira avec son son.",
+orig_title:"Vidéo originale — enregistre-la maintenant",
+orig_fallback:"Ce navigateur (ou l'app depuis laquelle tu l'as ouvert) ne prend pas en charge l'enregistrement du sticker carré. On a mis la vidéo originale ci-dessous pour l'enregistrer avec « Enregistrer / Partager » ou un appui long. Pour la version carrée avec texte, ouvre l'app dans Safari et réessaie.",
+bridge_bad:"Le pont n'a pas répondu correctement.",packs_read_fail:"Impossible de lire les packs.",
+pack_selected:"✓ pack sélectionné",select_pack:"Choisir ce pack",add_wa:"Ajouter à WhatsApp",delete_pack:"Supprimer le pack",
+wa_need_more:"WhatsApp exige au moins 3 stickers — ajoutes-en {0} de plus pour ajouter le pack.",
+pack_empty:"Aucun sticker — crée-en un dans l'éditeur et ajoute-le avec « Ajouter au pack ».",
+tag_sound:"AVEC SON · {0}",tag_img:"IMAGE",
+new_pack_ready:"Nouveau pack « {0} » prêt ✓ Ajoute-lui des stickers depuis l'éditeur.",
+pack_chosen:"Pack sélectionné — les nouveaux stickers iront dedans.",
+opening_wa:"Ouverture de WhatsApp pour ajouter le pack…",pack_deleted:"Pack supprimé.",sticker_deleted:"Sticker retiré du pack.",
+pack_item_title:"Sticker du pack — enregistre-le maintenant",
+saving_downloads:"Enregistrement dans Téléchargements…",saved_ok:"Enregistré ✓ {0} ({1} Ko) — envoie-le dans WhatsApp, il se lira avec son son.",
+save_error:"Erreur d'enregistrement : {0}",sticker_make_fail:"Impossible de créer le sticker : {0}",
+clip_too_short:"Le clip est trop court — allonge-le dans Trim.",
+making_anim:"Création du sticker animé… image {0}/{1}",frame_error:"Erreur d'image : {0}",
+need_source_short:"Envoie d'abord une vidéo ou une photo.",create_pack_first:"Crée d'abord un pack ci-dessous.",
+pack_full30:"Le pack est plein (30) — crée un nouveau pack ci-dessous.",
+adding_wait:"Ajout… patiente",making_anim2:"Création du sticker animé (WebP, sans son — le son reste dans le MP4)…",making_static:"Création du sticker statique (WebP)…",
+added_pack_wa:"Ajouté au pack ✓ Il a maintenant {0} stickers — appuie sur « Ajouter à WhatsApp » sur le pack ci-dessous.",
+added_pack_more:"Ajouté au pack ✓ Il a maintenant {0} stickers — ajoutes-en {1} de plus pour l'ajouter à WhatsApp.",
+browser_no_rec:"Ce navigateur ne prend pas en charge l'enregistrement vidéo — ouvre l'app dans Safari pour ajouter un sticker avec son au pack.",
+added_to:"Ajouté à « {0} » ✓ Il a maintenant {1} stickers — télécharge-les depuis le pack ci-dessous."
+},
+ar:{
+brand_sub:"اصنع ملصقاً من فيديو أو صورة — قصّ اللحظة، أضف النص، وصدّره <strong>بالصوت</strong>. طريقة @stickerat.sot.",
+badge_version:"الإصدار <strong>v1.1</strong>",badge_free:"<strong>مجاني</strong>",badge_nolocks:"<strong>بدون</strong> قفل",badge_nosub:"<strong>بدون</strong> اشتراك",badge_packs:"حزم <strong>3 – 30</strong> ملصقاً",
+step1:"أرسل فيديو / صورة",step1s:"من هاتفك",step2:"قصّ + أضف نصاً",step2s:"قصّ + نص + تكبير",step3:"صدّر + أضف للحزمة",step3s:"MP4 بالصوت · حزمة واتساب",
+preview_title:"المعاينة — مربع 1:1",no_source:"لا مصدر بعد",stage_empty:"أرسل فيديو أو صورة<br>لبدء ملصقك",sound_on:"● الصوت موجود",
+play:"تشغيل",pause:"إيقاف",reset_pos:"إعادة الموضع",drag_hint:"اسحب على المعاينة لتحريك الفيديو داخل المربع.",
+src_title:"1 · المصدر",src_sub:"الفيديو يُصدَّر ملصقاً بالصوت (مقطع MP4 مربع). الصورة تُصدَّر ملصق PNG ‏512×512.",
+drop_title:"أرسل فيديو أو صورة",drop_sub:"MP4, MOV, WebM · JPG, PNG, WebP — أو اسحب الملف هنا",or_ideas:"أو ابدأ بنص جاهز",
+chip1:"ههههه 😂",chip2:"حسناً تمام",chip3:"لم أفهم",chip4:"انتهينا",chip5:"انظر هذا",chip6:"بالصحة والعافية",
+trim_title:"2 · قصّ اللحظة",trim_sub:"اختر البداية والنهاية. الأفضل للملصق: <strong>2 – 6 ثوانٍ</strong>. الحد الأقصى للتصدير 15 ثانية.",
+trim_start:"البداية — ",trim_end:"النهاية — ",clip_len:"طول المقطع: {0}",too_long:"طويل جداً — سيقصّه التصدير إلى 15 ثانية",preview_trim:"عرض الجزء المقصوص فقط",
+zoom_title:"3 · التكبير والموضع",zoom_sub:"كبّر لملء المربع، واسحب على المعاينة للتحريك.",zoom_lbl:"التكبير — ",
+text_title:"4 · النص على الملصق",text_sub:"نص في الأعلى أو الأسفل — صغير وواضح، مثل أسلوب @stickerat.sot.",
+top_text:"النص العلوي",top_ph:"مثال: انظر هذا…",bottom_text:"النص السفلي",bottom_ph:"مثال: ههههه",font_lbl:"الخط",size_lbl:"حجم النص — ",color_lbl:"لون النص",
+footer_t:"إضافة تذييل @stickerat.sot",footer_s:"شريط أسود في الأسفل فيه «Follow us: @stickerat.sot · Link in bio» — مثل الريلز. للملصق العادي اتركه مغلقاً.",
+export_title:"5 · تصدير الملصق",export_hint_none:"أرسل مصدراً أولاً لتفعيل التصدير.",
+export_hint_video:"الفيديو جاهز — قصّ، أضف النص، واضغط تنزيل بالصوت.",export_hint_image:"الصورة جاهزة — صدّرها PNG ‏512 أو أضفها لحزمة. (الصور بلا صوت.)",
+dl_sound:"تنزيل ملصق بالصوت (MP4)",dl_img:"تنزيل ملصق صورة (PNG ‏512)",add_pack:"إضافة للحزمة ↓",add_pack_wa:"إضافة لحزمة واتساب ↓",
+result_title:"النتيجة جاهزة — احفظها الآن",save_share:"حفظ / مشاركة — الصور، واتساب…",save_downloads:"حفظ في التنزيلات",dl:"تنزيل",open_new:"فتح في صفحة جديدة",
+save_hint:"إذا لم يفتح <strong>حفظ / مشاركة</strong> شيئاً: <strong>اضغط مطولاً</strong> على الفيديو / الصورة أعلاه واختر «حفظ الفيديو / حفظ الصورة»، أو اضغط <strong>فتح في صفحة جديدة</strong> واحفظ من هناك.",
+packs_title:"حزمي",packs_sub:"كل حزمة تحتاج 3 – 30 ملصقاً لتُضاف إلى واتساب. أضف ملصقات من المحرر، ثم اضغط «إضافة إلى واتساب» في الحزمة.",
+new_pack_ph:"اسم حزمة جديدة…",new_pack_btn:"+ حزمة جديدة",my_pack:"حزمتي",
+ex1_big:"ملصق بالصوت = <em>مقطع MP4</em>",ex1_t:"لماذا ليس WebP؟",
+ex1_p:"ملصقات واتساب (حتى WebP المتحركة) <strong>بلا صوت</strong> — الصوت لا يدخل في ملف الملصق. لذلك طريقة @stickerat.sot هي الصحيحة: مقطع مربع بالصوت يُرسل في واتساب ويُشغَّل بصوته مباشرة في المحادثة. هذا التطبيق يصدّر هذا التنسيق بالضبط.",
+ex2_big:"حزمة واتساب = <em>WebP ‏512</em>",ex2_t:"ملصق واتساب الرسمي",
+ex2_p:"«إضافة للحزمة» يصنع ملصق WebP ‏512×512 (متحركاً من فيديو، ثابتاً من صورة) في حزمتك. عند 3 ملصقات على الأقل، اضغط «إضافة إلى واتساب» وتُضاف الحزمة مباشرة. الحزم بلا صوت (قانون واتساب) — الصوت يبقى في MP4.",
+socials_t:"تابعنا — ملصقات جديدة كل يوم",channel_btn:"Channel Stikers Sound",
+footer_line:"Stikers Sound — @stickerat.sot · كل شيء يعمل على هاتفك؛ ملفاتك لا تُرسل أبداً إلى خادم.",
+diag_no_error:"بدون خطأ ✓",err_generic:"حدث خطأ: {0} — حاول مجدداً، وإن استمر أخبرنا بهذه الرسالة بالضبط.",
+need_source:"أرسل فيديو أو صورة أولاً (الزر أعلاه) — بدون مصدر لا شيء يُصدَّر.",
+file_unknown:"هذا الملف غير معروف ({0}) — أرسل فيديو (MP4/MOV) أو صورة (JPG/PNG).",no_name:"بدون اسم",
+loading_file:"جارٍ تحميل الملف…",video_unreadable:"تعذّر على المتصفح قراءة هذا الفيديو. جرّب MP4 أو MOV من الصور.",
+video_ready:"الفيديو جاهز ✓ قصّ اللحظة، أضف النص، واضغط «تنزيل ملصق بالصوت» أسفله.",
+photo_badge:"صورة",photo_ready:"الصورة جاهزة ✓ صدّرها PNG ‏512 أو أضفها لحزمة.",
+photo_unreadable:"تعذّر على المتصفح قراءة هذه الصورة. جرّب JPG أو PNG.",
+play_needs_video:"التشغيل يعمل مع الفيديو فقط — أرسل فيديو أولاً.",play_fail:"تعذّر تشغيل الفيديو — اضغط تشغيل مجدداً.",
+idea_added:"أُضيف النص — أرسل فيديو أو صورة لرؤيته على الملصق.",
+share_opening:"جارٍ فتح حفظ / مشاركة… إن لم يظهر شيء، اضغط مطولاً على النتيجة أعلاه واختر حفظ.",
+shared_ok:"تمت المشاركة / الحفظ ✓",share_cancelled:"أغلقت المشاركة — النتيجة ما زالت أعلاه. اضغط «حفظ / مشاركة» مجدداً، أو اضغط عليها مطولاً لحفظها.",
+share_fail:"المشاركة لا تعمل في هذا المتصفح — جرّبنا التنزيل. إن لم يبدأ شيء، اضغط مطولاً على النتيجة واختر حفظ، أو «فتح في صفحة جديدة».",
+dl_started:"بدأ التنزيل — إن لم تره، اضغط مطولاً على النتيجة أعلاه واختر حفظ، أو «فتح في صفحة جديدة» واحفظ من هناك.",
+no_result:"لا نتيجة بعد — صدّر ملصقاً أولاً.",
+dl_hint2:"إن لم يبدأ أي تنزيل، اضغط مطولاً على النتيجة أعلاه واختر حفظ، أو «فتح في صفحة جديدة».",
+diag_img_from_video:"صورة من فيديو (بدون صوت)",diag_img:"صورة (بدون صوت)",
+video_loading:"الفيديو ما زال يُحمَّل — انتظر قليلاً وحاول مجدداً.",photo_loading:"الصورة ما زالت تُحمَّل — انتظر قليلاً وحاول مجدداً.",
+img_export_fail:"تعذّر تصدير الصورة — حاول مجدداً.",img_export_fail2:"تعذّر تصدير الصورة: {0}",
+img_exporting:"جارٍ تصدير ملصق الصورة (PNG ‏512)…",img_ready_title:"ملصق الصورة جاهز (PNG ‏512×512) — احفظه الآن",
+img_ready_mobile:"ملصق الصورة جاهز ✓ اضغط «حفظ / مشاركة» أسفله لحفظه في الصور أو إرساله إلى واتساب.",
+img_ready_desktop:"تم تنزيل ملصق الصورة ✓ PNG ‏512×512 جاهز لحزم واتساب.",
+mime_default:"افتراضي (بدون mime)",diag_audio_none:"WebAudio (بدون مسار صوتي)",diag_not_started:"لم يبدأ",
+rec_busy:"التسجيل جارٍ أصلاً — انتظر حتى ينتهي.",diag_busy:"مشغول: التسجيل جارٍ أصلاً",
+diag_no_recorder:"MediaRecorder غير موجود",diag_no_capture:"canvas.captureStream غير موجود",diag_unsupported:"متصفح غير مدعوم",
+trim_short:"المقطع قصير جداً أو القصّ غير محدد — كبّر المقطع في القصّ وحاول مجدداً.",diag_trim_short:"القصّ قصير جداً ({0})",
+recording:"جارٍ تسجيل الملصق بالصوت ({0})… لا تغلق الصفحة ولا تبدّل التطبيق.",
+diag_no_audio:"بدون مسار صوتي (سُجّل بلا صوت)",
+rec_unsupported:"هذا المتصفح لا يدعم تسجيل الفيديو من اللوحة.",
+rec_start_fail:"تعذّر بدء التسجيل: {0}",rec_problem:"مشكلة في التسجيل{0} — حاول مجدداً.",
+rec_empty:"خرج التسجيل فارغاً — حاول مجدداً. إن استمرت المشكلة، صدّر ملصق صورة PNG أو جرّب Safari.",
+rec_nosound:"سُجّل بلا صوت — هذا المتصفح لم يعطِ مساراً صوتياً. جرّب Safari ليكون بالصوت.",
+rec_blocked:"تعذّر بدء الفيديو بالصوت. اضغط «تشغيل» أولاً لسماعه، ثم اضغط التنزيل مجدداً.",
+export_problem:"مشكلة في التصدير: {0}",
+img_no_sound:"الصورة بلا صوت — صدّرها بـ«تنزيل ملصق صورة (PNG)». لملصق بالصوت، أرسل فيديو.",
+recording_wait:"جارٍ التسجيل… انتظر قليلاً",
+sound_ready_title:"الملصق بالصوت جاهز ({0} · {1}) — احفظه الآن",
+sound_ready_mobile:"جاهز ✓ اضغط «حفظ / مشاركة» أسفله واختر حفظ الفيديو لإضافته إلى الصور، أو أرسله مباشرة إلى واتساب.",
+sound_ready_desktop:"جاهز ✓ تم تنزيل الملصق بالصوت ({0}، {1}). أرسله في واتساب — سيُشغَّل بصوته.",
+orig_title:"الفيديو الأصلي — احفظه الآن",
+orig_fallback:"هذا المتصفح (أو التطبيق الذي فتحته منه) لا يدعم تسجيل الملصق المربع. وضعنا لك الفيديو الأصلي أسفله لحفظه بـ«حفظ / مشاركة» أو بالضغط المطول. للنسخة المربعة بالنص، افتح التطبيق في Safari وحاول مجدداً.",
+bridge_bad:"لم يرد الجسر بشكل صحيح.",packs_read_fail:"تعذّرت قراءة الحزم.",
+pack_selected:"✓ الحزمة المختارة",select_pack:"اختر هذه الحزمة",add_wa:"إضافة إلى واتساب",delete_pack:"حذف الحزمة",
+wa_need_more:"واتساب يحتاج إلى 3 ملصقات على الأقل — أضف {0} أخرى لإضافة الحزمة.",
+pack_empty:"لا ملصقات بعد — اصنع واحداً في المحرر وأضفه بـ«إضافة للحزمة».",
+tag_sound:"بالصوت · {0}",tag_img:"صورة",
+new_pack_ready:"حزمة جديدة «{0}» جاهزة ✓ أضف فيها ملصقات من المحرر.",
+pack_chosen:"اختيرت الحزمة — الملصقات الجديدة ستُضاف فيها.",
+opening_wa:"جارٍ فتح واتساب لإضافة الحزمة…",pack_deleted:"حُذفت الحزمة.",sticker_deleted:"حُذف الملصق من الحزمة.",
+pack_item_title:"ملصق من الحزمة — احفظه الآن",
+saving_downloads:"جارٍ الحفظ في التنزيلات…",saved_ok:"تم الحفظ ✓ {0} ({1} كيلوبايت) — أرسله في واتساب وسيُشغَّل بصوته.",
+save_error:"خطأ في الحفظ: {0}",sticker_make_fail:"تعذّر صنع الملصق: {0}",
+clip_too_short:"المقطع قصير جداً — كبّره في القصّ.",
+making_anim:"جارٍ صنع الملصق المتحرك… إطار {0}/{1}",frame_error:"خطأ في الإطار: {0}",
+need_source_short:"أرسل فيديو أو صورة أولاً.",create_pack_first:"أنشئ حزمة أسفله أولاً.",
+pack_full30:"الحزمة ممتلئة (30) — أنشئ حزمة جديدة أسفله.",
+adding_wait:"جارٍ الإضافة… انتظر",making_anim2:"جارٍ صنع الملصق المتحرك (WebP، بدون صوت — الصوت يبقى في MP4)…",making_static:"جارٍ صنع الملصق الثابت (WebP)…",
+added_pack_wa:"أُضيف للحزمة ✓ فيها الآن {0} ملصقاً — اضغط «إضافة إلى واتساب» في الحزمة أسفله.",
+added_pack_more:"أُضيف للحزمة ✓ فيها الآن {0} ملصقاً — أضف {1} أخرى لإضافتها إلى واتساب.",
+browser_no_rec:"هذا المتصفح لا يدعم تسجيل الفيديو — افتح التطبيق في Safari لإضافة ملصق بالصوت إلى الحزمة.",
+added_to:"أُضيف إلى «{0}» ✓ فيها الآن {1} ملصقاً — نزّلها من الحزمة أسفله."
+},
+es:{
+brand_sub:"Crea un sticker desde un vídeo o una foto — recorta el momento, añade texto y expórtalo <strong>con sonido</strong>. Al estilo @stickerat.sot.",
+badge_version:"Versión <strong>v1.1</strong>",badge_free:"<strong>Gratis</strong>",badge_nolocks:"<strong>Sin</strong> bloqueos",badge_nosub:"<strong>Sin</strong> suscripción",badge_packs:"Paquetes <strong>3 – 30</strong> stickers",
+step1:"Envía vídeo / foto",step1s:"Desde tu teléfono",step2:"Recorta + añade texto",step2s:"Recorte + texto + zoom",step3:"Exporta + añade al paquete",step3s:"MP4 con sonido · Paquete WhatsApp",
+preview_title:"Vista previa — cuadrado 1:1",no_source:"Sin fuente aún",stage_empty:"Envía un vídeo o una foto<br>para empezar tu sticker",sound_on:"● CON SONIDO",
+play:"Reproducir",pause:"Pausa",reset_pos:"Restablecer posición",drag_hint:"Arrastra sobre la vista previa para mover el vídeo dentro del cuadrado.",
+src_title:"1 · Fuente",src_sub:"Un vídeo se exporta como sticker con sonido (clip MP4 cuadrado). Una foto se exporta como sticker PNG 512×512.",
+drop_title:"Envía un vídeo o una foto",drop_sub:"MP4, MOV, WebM · JPG, PNG, WebP — o arrastra el archivo aquí",or_ideas:"o empieza con un texto listo",
+chip1:"Jajaja 😂",chip2:"Vale, está bien",chip3:"No entiendo",chip4:"Ya está, fin",chip5:"Mira esto",chip6:"Buen provecho",
+trim_title:"2 · Recorta el momento",trim_sub:"Elige inicio y fin. Ideal para un sticker: <strong>2 – 6 segundos</strong>. Máximo al exportar: 15s.",
+trim_start:"Inicio — ",trim_end:"Fin — ",clip_len:"Duración del clip: {0}",too_long:"Demasiado largo — la exportación lo cortará a 15s",preview_trim:"Ver solo la parte recortada",
+zoom_title:"3 · Zoom y posición",zoom_sub:"Haz zoom para llenar el cuadrado y arrastra sobre la vista previa para mover.",zoom_lbl:"Zoom — ",
+text_title:"4 · Texto en el sticker",text_sub:"Texto arriba o abajo — pequeño y claro, como el formato de @stickerat.sot.",
+top_text:"Texto superior",top_ph:"Ej.: Mira esto…",bottom_text:"Texto inferior",bottom_ph:"Ej.: Jajaja",font_lbl:"Fuente",size_lbl:"Tamaño del texto — ",color_lbl:"Color del texto",
+footer_t:"Añadir pie @stickerat.sot",footer_s:"Barra negra abajo con «Follow us: @stickerat.sot · Link in bio» — como los reels. Para un sticker normal, déjalo desactivado.",
+export_title:"5 · Exporta el sticker",export_hint_none:"Envía primero una fuente para activar la exportación.",
+export_hint_video:"Vídeo listo — recorta, añade texto y pulsa Descargar con SONIDO.",export_hint_image:"Foto lista — expórtala en PNG 512 o añádela a un paquete. (Las fotos no tienen sonido.)",
+dl_sound:"Descargar sticker con SONIDO (MP4)",dl_img:"Descargar sticker IMAGEN (PNG 512)",add_pack:"Añadir al paquete ↓",add_pack_wa:"Añadir al paquete de WhatsApp ↓",
+result_title:"Resultado listo — guárdalo ahora",save_share:"Guardar / Compartir — Fotos, WhatsApp…",save_downloads:"Guardar en Descargas",dl:"Descargar",open_new:"Abrir en una página nueva",
+save_hint:"Si <strong>Guardar / Compartir</strong> no abre nada: <strong>mantén pulsado</strong> el vídeo / la imagen de arriba y elige «Guardar vídeo / Guardar imagen», o pulsa <strong>Abrir en una página nueva</strong> y guárdalo desde ahí.",
+packs_title:"Mis paquetes",packs_sub:"Cada paquete necesita 3 – 30 stickers para añadirse a WhatsApp. Añade stickers desde el editor y pulsa «Añadir a WhatsApp» en el paquete.",
+new_pack_ph:"Nombre del paquete nuevo…",new_pack_btn:"+ Paquete nuevo",my_pack:"Mi paquete",
+ex1_big:"Sticker con sonido = <em>clip MP4</em>",ex1_t:"¿Por qué no WebP?",
+ex1_p:"Los stickers de WhatsApp (incluso WebP animados) van <strong>sin sonido</strong> — el sonido no puede vivir dentro del archivo del sticker. Por eso el método @stickerat.sot es el correcto: un clip cuadrado con sonido, enviado en WhatsApp, se reproduce con su sonido directamente en el chat. Esta app exporta exactamente ese formato.",
+ex2_big:"Paquete WhatsApp = <em>WebP 512</em>",ex2_t:"El sticker oficial de WhatsApp",
+ex2_p:"«Añadir al paquete» crea un sticker WebP 512×512 (animado desde vídeo, estático desde foto) en tu paquete. Con al menos 3 stickers, pulsa «Añadir a WhatsApp» y el paquete se añade directamente. Los paquetes van sin sonido (regla de WhatsApp) — el sonido se queda en el MP4.",
+socials_t:"Síguenos — stickers nuevos cada día",channel_btn:"Channel Stikers Sound",
+footer_line:"Stikers Sound — @stickerat.sot · Todo funciona en tu teléfono; tus archivos nunca se suben a un servidor.",
+diag_no_error:"sin errores ✓",err_generic:"Algo salió mal: {0} — inténtalo de nuevo y, si persiste, reporta este mensaje exacto.",
+need_source:"Envía primero un vídeo o una foto (botón de arriba) — sin fuente no hay nada que exportar.",
+file_unknown:"Este archivo no se reconoce ({0}) — envía un vídeo (MP4/MOV) o una foto (JPG/PNG).",no_name:"sin nombre",
+loading_file:"Cargando el archivo…",video_unreadable:"El navegador no pudo leer este vídeo. Prueba un MP4 o MOV desde Fotos.",
+video_ready:"Vídeo listo ✓ Recorta el momento, añade texto y pulsa «Descargar sticker con SONIDO» abajo.",
+photo_badge:"Foto",photo_ready:"Foto lista ✓ Expórtala en PNG 512 o añádela a un paquete.",
+photo_unreadable:"El navegador no pudo leer esta foto. Prueba JPG o PNG.",
+play_needs_video:"Reproducir solo funciona con vídeo — envía primero un vídeo.",play_fail:"No se pudo reproducir el vídeo — pulsa Reproducir otra vez.",
+idea_added:"Texto añadido — envía un vídeo o una foto para verlo en el sticker.",
+share_opening:"Abriendo Guardar / Compartir… si no aparece nada, mantén pulsado el resultado de arriba y elige Guardar.",
+shared_ok:"Compartido / guardado ✓",share_cancelled:"Cerraste el compartir — el resultado sigue arriba. Pulsa «Guardar / Compartir» otra vez, o manténlo pulsado para guardarlo.",
+share_fail:"Compartir no funciona en este navegador — probamos la descarga. Si no empezó nada, mantén pulsado el resultado y elige Guardar, o «Abrir en una página nueva».",
+dl_started:"Descarga iniciada — si no la ves, mantén pulsado el resultado de arriba y elige Guardar, o «Abrir en una página nueva» y guárdalo desde ahí.",
+no_result:"Aún no hay resultado — exporta primero un sticker.",
+dl_hint2:"Si no empezó ninguna descarga, mantén pulsado el resultado de arriba y elige Guardar, o «Abrir en una página nueva».",
+diag_img_from_video:"imagen desde vídeo (sin sonido)",diag_img:"imagen (sin sonido)",
+video_loading:"El vídeo aún se está cargando — espera un momento e inténtalo de nuevo.",photo_loading:"La foto aún se está cargando — espera un momento e inténtalo de nuevo.",
+img_export_fail:"No se pudo exportar la imagen — inténtalo de nuevo.",img_export_fail2:"No se pudo exportar la imagen: {0}",
+img_exporting:"Exportando sticker imagen (PNG 512)…",img_ready_title:"Sticker imagen listo (PNG 512×512) — guárdalo ahora",
+img_ready_mobile:"Sticker imagen listo ✓ Pulsa «Guardar / Compartir» abajo para guardarlo en Fotos o enviarlo a WhatsApp.",
+img_ready_desktop:"Sticker imagen descargado ✓ PNG 512×512, listo para paquetes de WhatsApp.",
+mime_default:"predeterminado (sin mime)",diag_audio_none:"WebAudio (sin pista de audio)",diag_not_started:"sin empezar",
+rec_busy:"Ya se está grabando — espera a que termine.",diag_busy:"ocupado: grabación ya en curso",
+diag_no_recorder:"Falta MediaRecorder",diag_no_capture:"Falta canvas.captureStream",diag_unsupported:"navegador no compatible",
+trim_short:"El clip es demasiado corto o el recorte no está definido — alarga el clip en Recorte e inténtalo de nuevo.",diag_trim_short:"recorte demasiado corto ({0})",
+recording:"Grabando el sticker con sonido ({0})… no cierres la página ni cambies de app.",
+diag_no_audio:"sin pista de audio (grabado sin sonido)",
+rec_unsupported:"Este navegador no admite grabar vídeo desde el lienzo.",
+rec_start_fail:"No se pudo iniciar la grabación: {0}",rec_problem:"Problema de grabación{0} — inténtalo de nuevo.",
+rec_empty:"La grabación salió vacía — inténtalo de nuevo. Si persiste, exporta un sticker imagen PNG o prueba Safari.",
+rec_nosound:"Grabado sin sonido — este navegador no dio pista de audio. Prueba Safari para el sonido.",
+rec_blocked:"No se pudo iniciar el vídeo con sonido. Pulsa «Reproducir» primero para escucharlo y luego Descargar otra vez.",
+export_problem:"Problema de exportación: {0}",
+img_no_sound:"Una foto no tiene sonido — expórtala con «Descargar sticker IMAGEN (PNG)». Para un sticker con sonido, envía un vídeo.",
+recording_wait:"Grabando… espera un momento",
+sound_ready_title:"Sticker con sonido listo ({0} · {1}) — guárdalo ahora",
+sound_ready_mobile:"Listo ✓ Pulsa «Guardar / Compartir» abajo y elige Guardar vídeo para añadirlo a Fotos, o envíalo directo a WhatsApp.",
+sound_ready_desktop:"Listo ✓ Sticker con sonido descargado ({0}, {1}). Envíalo en WhatsApp — se reproducirá con su sonido.",
+orig_title:"Vídeo original — guárdalo ahora",
+orig_fallback:"Este navegador (o la app desde la que lo abriste) no admite grabar el sticker cuadrado. Pusimos el vídeo original abajo para que lo guardes con «Guardar / Compartir» o manteniéndolo pulsado. Para la versión cuadrada con texto, abre la app en Safari e inténtalo de nuevo.",
+bridge_bad:"El puente no respondió bien.",packs_read_fail:"No se pudieron leer los paquetes.",
+pack_selected:"✓ paquete seleccionado",select_pack:"Elegir este paquete",add_wa:"Añadir a WhatsApp",delete_pack:"Eliminar paquete",
+wa_need_more:"WhatsApp necesita al menos 3 stickers — añade {0} más para añadir el paquete.",
+pack_empty:"Aún no hay stickers — crea uno en el editor y añádelo con «Añadir al paquete».",
+tag_sound:"CON SONIDO · {0}",tag_img:"IMAGEN",
+new_pack_ready:"Paquete nuevo «{0}» listo ✓ Añádele stickers desde el editor.",
+pack_chosen:"Paquete seleccionado — los stickers nuevos irán ahí.",
+opening_wa:"Abriendo WhatsApp para añadir el paquete…",pack_deleted:"Paquete eliminado.",sticker_deleted:"Sticker eliminado del paquete.",
+pack_item_title:"Sticker del paquete — guárdalo ahora",
+saving_downloads:"Guardando en Descargas…",saved_ok:"Guardado ✓ {0} ({1} KB) — envíalo en WhatsApp y se reproducirá con su sonido.",
+save_error:"Error al guardar: {0}",sticker_make_fail:"No se pudo crear el sticker: {0}",
+clip_too_short:"El clip es demasiado corto — alárgalo en Recorte.",
+making_anim:"Creando sticker animado… fotograma {0}/{1}",frame_error:"Error de fotograma: {0}",
+need_source_short:"Envía primero un vídeo o una foto.",create_pack_first:"Crea primero un paquete abajo.",
+pack_full30:"El paquete está lleno (30) — crea un paquete nuevo abajo.",
+adding_wait:"Añadiendo… espera",making_anim2:"Creando sticker animado (WebP, sin sonido — el sonido se queda en el MP4)…",making_static:"Creando sticker estático (WebP)…",
+added_pack_wa:"Añadido al paquete ✓ Ahora tiene {0} stickers — pulsa «Añadir a WhatsApp» en el paquete de abajo.",
+added_pack_more:"Añadido al paquete ✓ Ahora tiene {0} stickers — añade {1} más para añadirlo a WhatsApp.",
+browser_no_rec:"Este navegador no admite grabar vídeo — abre la app en Safari para añadir un sticker con sonido al paquete.",
+added_to:"Añadido a «{0}» ✓ Ahora tiene {1} stickers — descárgalos desde el paquete de abajo."
+}
+};
+var LANGS=["fr","en","ar","es"];
+var LANG=(function(){
+  try{
+    var q=new URLSearchParams(location.search).get("lang");
+    if(q&&LANGS.indexOf(q)>=0) return q;
+    var saved=localStorage.getItem("stikers_lang");
+    if(saved&&LANGS.indexOf(saved)>=0) return saved;
+  }catch(e){}
+  var nav=(navigator.language||"en").slice(0,2).toLowerCase();
+  return LANGS.indexOf(nav)>=0?nav:"en";
+})();
+/* v2.0 simplified-flow strings */
+var V2I18N={
+en:{simple_sub:"One sticker. Send it to WhatsApp. That's it.",pick_big:"Pick video / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Send to WhatsApp",download_sound:"Download with SOUND",download_image:"Download image sticker (PNG)",trim_simple:"Trim the moment",more_options:"More options (font, colour…)",history_title:"My last stickers",
+wa_hint_none:"WhatsApp needs at least 3 stickers — make 3, then send.",wa_hint_need:"{0} more sticker(s) and WhatsApp will accept it (minimum 3).",wa_hint_ready:"Ready ✓ Tap Send to WhatsApp.",
+added_need:"Sticker added ✓ Add {0} more — WhatsApp needs minimum 3.",added_ready:"Sticker added ✓ Opening WhatsApp…",making_sticker:"Making your sticker…",flow_pick:"Pick",flow_edit:"Fix it",flow_send:"Send",del_confirm:"Delete this sticker? It will be removed from the app. If it is already in WhatsApp, delete it there too — the app cannot remove it from WhatsApp.",del_done:"Sticker deleted ✓",del_aria:"Delete sticker"},
+fr:{simple_sub:"Un seul sticker. Envoie-le à WhatsApp. C'est tout.",pick_big:"Choisis vidéo / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Envoyer à WhatsApp",download_sound:"Télécharger avec SON",download_image:"Télécharger le sticker image (PNG)",trim_simple:"Coupe le moment",more_options:"Plus d'options (police, couleur…)",history_title:"Mes derniers stickers",
+wa_hint_none:"WhatsApp demande au moins 3 stickers — fais-en 3, puis envoie.",wa_hint_need:"Encore {0} sticker(s) et WhatsApp l'acceptera (minimum 3).",wa_hint_ready:"Prêt ✓ Appuie sur Envoyer à WhatsApp.",
+added_need:"Sticker ajouté ✓ Ajoute encore {0} — WhatsApp demande minimum 3.",added_ready:"Sticker ajouté ✓ Ouverture de WhatsApp…",making_sticker:"Création de ton sticker…",flow_pick:"Choisis",flow_edit:"Arrange",flow_send:"Envoie",del_confirm:"Supprimer ce sticker ? Il sera retiré de l'app. S'il est déjà dans WhatsApp, supprime-le aussi là-bas — l'app ne peut pas le retirer de WhatsApp.",del_done:"Sticker supprimé ✓",del_aria:"Supprimer le sticker"},
+ar:{simple_sub:"ستيكر واحد. صيفطو لواتساب. صافي.",pick_big:"اختار فيديو / صورة",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"صيفط لواتساب",download_sound:"نزّل بالصوت",download_image:"نزّل ستيكر صورة (PNG)",trim_simple:"قصّ اللحظة",more_options:"خيارات أخرى (خط، لون…)",history_title:"آخر ستيكرز ديالي",
+wa_hint_none:"واتساب كيبغي على الأقل 3 ستيكرز — صاوب 3 وصيفط.",wa_hint_need:"باقي {0} ستيكر وواتساب غادي يقبل (الحد الأدنى 3).",wa_hint_ready:"واجد ✓ اضغط صيفط لواتساب.",
+added_need:"تزاد الستيكر ✓ زيد {0} آخر — واتساب كيبغي minimum 3.",added_ready:"تزاد الستيكر ✓ كنحلّو واتساب…",making_sticker:"كنصاوبو الستيكر ديالك…",flow_pick:"اختار",flow_edit:"قادّو",flow_send:"صيفط",del_confirm:"تمسح هاد الستيكر؟ غادي يتحيّد من التطبيق. إلا كان ديجا في واتساب، مسحو من تما تاني — التطبيق ما يقدرش يمسحو من واتساب.",del_done:"تمسح الستيكر ✓",del_aria:"مسح الستيكر"},
+es:{simple_sub:"Un solo sticker. Envíalo a WhatsApp. Eso es todo.",pick_big:"Elige vídeo / foto",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Enviar a WhatsApp",download_sound:"Descargar con SONIDO",download_image:"Descargar sticker imagen (PNG)",trim_simple:"Recorta el momento",more_options:"Más opciones (fuente, color…)",history_title:"Mis últimos stickers",
+wa_hint_none:"WhatsApp necesita al menos 3 stickers — haz 3 y envía.",wa_hint_need:"{0} sticker(s) más y WhatsApp lo aceptará (mínimo 3).",wa_hint_ready:"Listo ✓ Toca Enviar a WhatsApp.",
+added_need:"Sticker añadido ✓ Añade {0} más — WhatsApp necesita mínimo 3.",added_ready:"Sticker añadido ✓ Abriendo WhatsApp…",making_sticker:"Creando tu sticker…",flow_pick:"Elige",flow_edit:"Arréglalo",flow_send:"Envía",del_confirm:"¿Eliminar este sticker? Se quitará de la app. Si ya está en WhatsApp, elimínalo también allí — la app no puede quitarlo de WhatsApp.",del_done:"Sticker eliminado ✓",del_aria:"Eliminar sticker"}
+};
+Object.keys(V2I18N).forEach(function(l){ Object.assign(I18N[l],V2I18N[l]); });
+
+
+
+function t(key){
+  var s=(I18N[LANG]&&I18N[LANG][key])||I18N.en[key]||key;
+  for(var i=1;i<arguments.length;i++) s=s.split("{"+(i-1)+"}").join(String(arguments[i]));
+  return s;
+}
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var stage=$("stage"), pvVideo=$("pvVideo"), pvImg=$("pvImg"), stageEmpty=$("stageEmpty");
+var ovTop=$("ovTop"), ovBottom=$("ovBottom"), ovFooter=$("ovFooter");
+var fileInput=$("fileInput"), drop=$("drop");
+var statusEl=$("status"), progWrap=$("progWrap"), progBar=$("progBar"), diagEl=$("diagLine");
+var resultBox=$("resultBox"), resultVideo=$("resultVideo"), resultDl=$("resultDl"),
+    resultImg=$("resultImg"), resultShare=$("resultShare"), resultOpen=$("resultOpen"),
+    resultTitle=$("resultTitle");
+var lastResult=null, lastResultUrl=null;
+var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var isMobile=isIOS||/Android/.test(navigator.userAgent);
+
+var S={type:null,url:null,file:null,duration:0,trimStart:0,trimEnd:0,zoom:1,ox:0,oy:0,
+       color:"#ffffff",font:"'Cairo',sans-serif",size:34,footer:false,playing:false,recording:false};
+var packs=[{id:1,name:t("my_pack")+" 1",items:[]}];
+var STIK=(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Stikers)||null;
+var NATIVE=!!STIK;
+var nativePacks=[], selectedPackId=null, whatsappInstalled=false;
+var packSeq=2, itemSeq=1;
+var audioCtx=null, mediaSrc=null, streamDest=null, audioMode=null;
+var APP_VERSION="v2.3 iOS", diagAudio="—";
+
+function fmt(t){return (Math.round(t*10)/10).toFixed(1)+"s"}
+function setStatus(msg,cls,scroll){
+  statusEl.textContent=msg||"";
+  statusEl.className="status"+(cls?" "+cls:"");
+  if(scroll&&msg) statusEl.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function fmtBytes(n){
+  if(!n) return "0 KB";
+  if(n<1024*1024) return Math.round(n/1024)+" KB";
+  return (Math.round(n/1024/1024*10)/10)+" MB";
+}
+function mimeLabel(m){ return m?m:t("mime_default"); }
+/* One diagnostic line after every export attempt, success or failure:
+   version + mime + audio path + blob size + error. A single screenshot
+   of this line shows exactly where the export stopped. */
+function showDiag(mime,audio,size,errText){
+  diagEl.textContent="Diagnostic: "+APP_VERSION+" · mime: "+(mime||"—")+
+    " · audio: "+(audio||"—")+" · size: "+fmtBytes(size)+
+    (errText?" · error: "+errText:" · "+t("diag_no_error"));
+  diagEl.classList.add("show");
+}
+/* Surface errors that used to fail silently ("walo ma kay-w9a3"). */
+window.addEventListener("error",function(e){
+  if(e&&e.message) setStatus(t("err_generic",e.message),"err",true);
+});
+function needSource(){
+  setStatus(t("need_source"),"err",true);
+  drop.classList.add("flash");
+  setTimeout(function(){drop.classList.remove("flash")},1600);
+  drop.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* v2.1 motion helpers (CSS-only effects, offline) */
+function updateFlow(){
+  var count=0; try{ count=currentAutoCount(); }catch(e){}
+  var step=!S.type?1:(count>=3?3:2);
+  [1,2,3].forEach(function(n){
+    var el=$("fstep"+n); if(!el) return;
+    el.classList.toggle("on",n===step);
+    el.classList.toggle("done",n<step);
+    el.querySelector("b").textContent=n<step?"✓":String(n);
+  });
+  $("sendWaBtn").classList.toggle("ready",!!S.type);
+}
+function celebrate(){
+  var box=$("celebrate"); if(!box) return;
+  box.querySelectorAll(".confetti").forEach(function(c){c.remove()});
+  var colors=["#25d366","#e3b93c","#ffffff","#ffe135"];
+  for(var i=0;i<26;i++){
+    var c=document.createElement("i"); c.className="confetti";
+    var ang=Math.random()*Math.PI*2, dist=90+Math.random()*150;
+    c.style.background=colors[i%colors.length];
+    c.style.setProperty("--dx",Math.round(Math.cos(ang)*dist)+"px");
+    c.style.setProperty("--dy",Math.round(Math.sin(ang)*dist-40)+"px");
+    c.style.setProperty("--rot",Math.round(Math.random()*540-270)+"deg");
+    box.appendChild(c);
+  }
+  box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
+  var dots=$("waDots"); dots.classList.remove("bump"); void dots.offsetWidth; dots.classList.add("bump");
+  setTimeout(function(){box.classList.remove("show")},1150);
+}
+function stagePop(){ stage.classList.remove("pop"); void stage.offsetWidth; stage.classList.add("pop"); }
+function updateExportUI(){
+  $("sendWaBtn").classList.toggle("btn-dim",!S.type);
+  $("playBtn").classList.toggle("btn-dim",S.type!=="video");
+  $("resetPosBtn").classList.toggle("btn-dim",!S.type);
+  updateFlow();
+}
+
+/* ---------- Source ---------- */
+function fileKind(file){
+  var mimeType=(file.type||"").toLowerCase();
+  if(mimeType.indexOf("video")===0) return "video";
+  if(mimeType.indexOf("image")===0) return "image";
+  var ext=(file.name||"").toLowerCase().split(".").pop();
+  if(["mp4","mov","m4v","webm","mkv","avi","3gp"].indexOf(ext)>=0) return "video";
+  if(["jpg","jpeg","png","webp","gif","heic","heif","bmp"].indexOf(ext)>=0) return "image";
+  return null;
+}
+function loadFile(file){
+  if(!file) return;
+  var kind=fileKind(file);
+  if(!kind){
+    setStatus(t("file_unknown",file.name||t("no_name")),"err",true);
+    return;
+  }
+  if(S.url) URL.revokeObjectURL(S.url);
+  S.file=file; S.type=kind; S.url=URL.createObjectURL(file);
+  S.zoom=1; S.ox=0; S.oy=0; S.duration=0; S.trimStart=0; S.trimEnd=0;
+  $("zoomRange").value=100; $("zoomVal").textContent="100%";
+  resultBox.style.display="none";
+  setStatus(t("loading_file"),"",true);
+  if(kind==="video"){
+    pvImg.classList.add("hidden"); pvVideo.classList.remove("hidden"); stageEmpty.style.display="none";
+    $("trimGroup").classList.remove("hidden");
+    $("soundChip").classList.remove("hidden"); $("durChip").classList.remove("hidden");
+    pvVideo.onerror=function(){
+      setStatus(t("video_unreadable"),"err",true);
+    };
+    pvVideo.onloadedmetadata=function(){
+      var d=pvVideo.duration;
+      S.duration=(isFinite(d)&&d>0)?d:0;
+      S.trimStart=0; S.trimEnd=S.duration?Math.min(S.duration,6):6;
+      var ts=$("trimStart"), te=$("trimEnd");
+      ts.max=S.duration||10; te.max=S.duration||10; ts.value=0; te.value=S.trimEnd;
+      syncTrim(); applyTransform();
+      $("srcBadge").textContent="Video"+(S.duration?" · "+fmt(S.duration):"");
+      /* Muted autoplay always works; sound comes back on L3eb / export.
+         Unmuted autoplay is rejected on iPhone and left a frozen preview. */
+      pvVideo.muted=true; pvVideo.loop=true; pvVideo.currentTime=0;
+      pvVideo.play().then(function(){S.playing=true;$("playLbl").textContent=t("pause")})
+        .catch(function(){S.playing=false;$("playLbl").textContent=t("play")});
+      stagePop(); setStatus(t("video_ready"),"ok");
+    };
+    pvVideo.src=S.url;
+  } else {
+    pvVideo.classList.add("hidden"); pvVideo.pause(); pvImg.classList.remove("hidden"); stageEmpty.style.display="none";
+    $("trimGroup").classList.add("hidden"); $("soundChip").classList.add("hidden"); $("durChip").classList.add("hidden");
+     $("srcBadge").textContent=t("photo_badge");
+    pvImg.onload=function(){ applyTransform(); stagePop(); setStatus(t("photo_ready"),"ok"); };
+    pvImg.onerror=function(){ setStatus(t("photo_unreadable"),"err",true); };
+    pvImg.src=S.url;
+  }
+  updateExportUI();
+}
+drop.addEventListener("click",function(){fileInput.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click()}});
+fileInput.addEventListener("change",function(){loadFile(fileInput.files[0]); fileInput.value=""});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0]; loadFile(f)});
+
+/* ---------- Transform / drag ---------- */
+function applyTransform(){
+  var el=S.type==="video"?pvVideo:pvImg; if(!el||!S.type) return;
+  el.style.transform="translateZ(0) scale("+S.zoom+") translate("+S.ox+"px,"+S.oy+"px)";
+  el.style.objectFit="cover";
+}
+var dragging=false,lx=0,ly=0;
+stage.addEventListener("pointerdown",function(e){if(!S.type)return; dragging=true; lx=e.clientX; ly=e.clientY});
+window.addEventListener("pointermove",function(e){if(!dragging)return; S.ox+=(e.clientX-lx); S.oy+=(e.clientY-ly); lx=e.clientX; ly=e.clientY; applyTransform()});
+window.addEventListener("pointerup",function(){dragging=false});
+$("zoomRange").addEventListener("input",function(){S.zoom=this.value/100;$("zoomVal").textContent=this.value+"%";applyTransform()});
+$("resetPosBtn").addEventListener("click",function(){
+  if(!S.type){needSource();return}
+  S.zoom=1;S.ox=0;S.oy=0;$("zoomRange").value=100;$("zoomVal").textContent="100%";applyTransform();
+});
+$("playBtn").addEventListener("click",function(){
+  if(S.type!=="video"){ setStatus(t("play_needs_video"),"err",true); return; }
+  if(audioCtx&&audioCtx.state==="suspended") audioCtx.resume();
+  if(pvVideo.paused){
+    pvVideo.muted=false;
+    pvVideo.play().then(function(){S.playing=true;$("playLbl").textContent=t("pause")})
+      .catch(function(){setStatus(t("play_fail"),"err",true)});
+  } else { pvVideo.pause(); S.playing=false; $("playLbl").textContent=t("play"); }
+});
+
+/* ---------- Trim ---------- */
+function syncTrim(){
+  var ts=parseFloat($("trimStart").value), te=parseFloat($("trimEnd").value);
+  if(te-ts<0.5){ if(document.activeElement===$("trimStart")){ts=Math.max(0,te-0.5);$("trimStart").value=ts} else {te=ts+0.5;$("trimEnd").value=te} }
+  S.trimStart=Math.max(0,ts);
+  S.trimEnd=S.duration?Math.min(S.duration,te):te;
+  $("trimStartVal").textContent=fmt(S.trimStart); $("trimEndVal").textContent=fmt(S.trimEnd);
+  var d=S.trimEnd-S.trimStart;
+   $("trimDur").textContent=t("clip_len",fmt(d));
+  $("durChip").textContent=fmt(d);
+   $("trimWarn").textContent=d>15?t("too_long"):"";
+}
+$("trimStart").addEventListener("input",syncTrim);
+$("trimEnd").addEventListener("input",syncTrim);
+$("previewTrimBtn").addEventListener("click",function(){
+  if(S.type!=="video")return;
+  pvVideo.muted=false; pvVideo.currentTime=S.trimStart;
+  pvVideo.play().then(function(){S.playing=true;$("playLbl").textContent=t("pause")}).catch(function(){});
+});
+pvVideo.addEventListener("playing",function(){document.body.classList.add("playing")});
+pvVideo.addEventListener("pause",function(){document.body.classList.remove("playing")});
+pvVideo.addEventListener("ended",function(){document.body.classList.remove("playing")});
+pvVideo.addEventListener("timeupdate",function(){
+  if(S.recording) return;
+  if(S.type==="video"&&!pvVideo.paused&&S.trimEnd>0&&pvVideo.currentTime>=S.trimEnd){
+    pvVideo.currentTime=S.trimStart;
+  }
+});
+
+/* ---------- Text ---------- */
+function syncText(){
+  ovTop.textContent=$("topText").value; ovBottom.textContent=$("bottomText").value;
+  [ovTop,ovBottom].forEach(function(el){el.style.fontFamily=S.font; el.style.color=S.color; el.style.fontSize=(S.size*0.62)+"px"});
+  ovFooter.classList.toggle("hidden",!S.footer);
+}
+$("topText").addEventListener("input",syncText);
+$("bottomText").addEventListener("input",syncText);
+$("fontSel").addEventListener("change",function(){S.font=this.value;syncText()});
+$("sizeRange").addEventListener("input",function(){S.size=parseInt(this.value,10);$("sizeVal").textContent=this.value;syncText()});
+$("footerToggle").addEventListener("change",function(){S.footer=this.checked;syncText()});
+$("swatches").addEventListener("click",function(e){
+  var b=e.target.closest(".sw"); if(!b)return;
+  document.querySelectorAll(".sw").forEach(function(x){x.classList.remove("sel")}); b.classList.add("sel");
+  S.color=b.getAttribute("data-color"); $("colorPick").value=S.color; syncText();
+});
+$("colorPick").addEventListener("input",function(){S.color=this.value;document.querySelectorAll(".sw").forEach(function(x){x.classList.remove("sel")});syncText()});
+$("ideaChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chipbtn"); if(!b)return;
+  $("bottomText").value=b.getAttribute("data-text"); syncText();
+  if(!S.type) setStatus(t("idea_added"),"ok");
+});
+
+/* ---------- Canvas drawing ---------- */
+function drawMedia(ctx,W,H,media,isVideo){
+  ctx.fillStyle="#000"; ctx.fillRect(0,0,W,H);
+  var mw=isVideo?media.videoWidth:media.naturalWidth, mh=isVideo?media.videoHeight:media.naturalHeight;
+  if(!mw||!mh) return;
+  var base=Math.max(W/mw,H/mh)*S.zoom;
+  var dw=mw*base, dh=mh*base;
+  var scale=W/(stage.clientWidth||W);
+  var dx=(W-dw)/2 + S.ox*scale, dy=(H-dh)/2 + S.oy*scale;
+  ctx.drawImage(media,dx,dy,dw,dh);
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=Math.max(2,W*0.004);
+  var inset=W*0.02; ctx.strokeRect(inset,inset,W-inset*2,H-inset*2);
+}
+function drawText(ctx,W,H){
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  function line(txt,y){
+    if(!txt) return;
+    var size=S.size*(W/512)*1.55;
+    ctx.font="900 "+size+"px "+S.font;
+    while(ctx.measureText(txt).width>W*0.84&&size>14){size-=2;ctx.font="900 "+size+"px "+S.font}
+    ctx.lineWidth=Math.max(3,size/9); ctx.strokeStyle="#000"; ctx.lineJoin="round";
+    ctx.strokeText(txt,W/2,y); ctx.fillStyle=S.color; ctx.fillText(txt,W/2,y);
+  }
+  line($("topText").value, H*0.10);
+  line($("bottomText").value, S.footer?H*0.86:H*0.90);
+  if(S.footer){
+    ctx.fillStyle="#000"; ctx.fillRect(0,H*0.935,W,H*0.065);
+    ctx.fillStyle="#fff"; ctx.font="700 "+(W*0.032)+"px 'Tajawal',sans-serif";
+    ctx.fillText("Follow us: @stickerat.sot  ·  Link f bio",W/2,H*0.968);
+  }
+}
+function makeCanvas(){var c=document.createElement("canvas");c.width=512;c.height=512;return c}
+
+/* ---------- Saving: share sheet, download, open, long-press ---------- */
+function downloadBlob(blob,name){
+  try{
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},60000);
+    return true;
+  }catch(e){ return false; }
+}
+function saveBlob(blob,name){
+  if(NATIVE){ nativeSaveBlob(blob,name); return; }
+  setStatus(t("share_opening"),"",true);
+  var file=null;
+  try{ file=new File([blob],name,{type:blob.type||"application/octet-stream"}); }catch(e){}
+  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:name}).then(function(){
+      setStatus(t("shared_ok"),"ok");
+    }).catch(function(err){
+      if(err&&err.name==="AbortError"){
+        setStatus(t("share_cancelled"),"err",true);
+        return;
+      }
+      downloadBlob(blob,name);
+      setStatus(t("share_fail"),"err",true);
+    });
+    return;
+  }
+  downloadBlob(blob,name);
+  setStatus(t("dl_started"),"ok",true);
+}
+function showResult(blob,name,kind,title){
+  lastResult={blob:blob,name:name};
+  if(lastResultUrl) URL.revokeObjectURL(lastResultUrl);
+  lastResultUrl=URL.createObjectURL(blob);
+  resultTitle.textContent=title||t("result_title");
+  if(kind==="video"){
+    resultImg.classList.add("hidden"); resultVideo.classList.remove("hidden");
+    resultVideo.src=lastResultUrl;
+  }else{
+    resultVideo.classList.add("hidden"); resultVideo.pause(); resultImg.classList.remove("hidden");
+    resultImg.src=lastResultUrl;
+  }
+  resultDl.href=lastResultUrl; resultDl.setAttribute("download",name);
+  resultOpen.href=lastResultUrl;
+  resultBox.style.display="block";
+  resultBox.scrollIntoView({behavior:"smooth",block:"center"});
+}
+resultShare.addEventListener("click",function(){
+  if(lastResult) saveBlob(lastResult.blob,lastResult.name);
+  else setStatus(t("no_result"),"err",true);
+});
+resultDl.addEventListener("click",function(){
+  setStatus(t("dl_hint2"),"ok");
+});
+
+/* ---------- Export image ---------- */
+function exportImageBlob(cb){
+  var origCb=cb;
+  cb=function(b,err){
+    showDiag("image/png",S.type==="video"?t("diag_img_from_video"):t("diag_img"),b?b.size:0,err||null);
+    origCb(b,err);
+  };
+  try{
+    if(S.type==="video"&&(pvVideo.readyState<2||!pvVideo.videoWidth)){
+      cb(null,t("video_loading")); return;
+    }
+    if(S.type==="image"&&!pvImg.naturalWidth){
+      cb(null,t("photo_loading")); return;
+    }
+    var c=makeCanvas(), ctx=c.getContext("2d");
+    drawMedia(ctx,512,512,S.type==="video"?pvVideo:pvImg,S.type==="video");
+    drawText(ctx,512,512);
+    if(c.toBlob){
+      c.toBlob(function(b){
+        if(b) cb(b);
+        else cb(null,t("img_export_fail"));
+      },"image/png");
+    }else{
+      var parts=c.toDataURL("image/png").split(","), bin=atob(parts[1]), arr=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+      cb(new Blob([arr],{type:"image/png"}));
+    }
+  }catch(e){ cb(null,t("img_export_fail2",(e&&e.message?e.message:e))); }
+}
+function downloadImage(){
+  if(!S.type){needSource();return}
+  setStatus(t("img_exporting"),"",true);
+  exportImageBlob(function(b,err){
+    if(!b){ setStatus(err||t("img_export_fail"),"err",true); return; }
+    showResult(b,"stiker-sora.png","image",t("img_ready_title"));
+    if(NATIVE) saveBlob(b,"stiker-sora.png");
+    else if(!isMobile) downloadBlob(b,"stiker-sora.png");
+    setStatus(isMobile
+      ? t("img_ready_mobile")
+      : t("img_ready_desktop"),"ok",true);
+  });
+}
+
+/* ---------- Export video with sound ---------- */
+function pickMime(){
+  if(typeof MediaRecorder==="undefined") return null;
+  var list=["video/mp4","video/mp4;codecs=avc1.640028,mp4a.40.2",
+            "video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  for(var i=0;i<list.length;i++){
+    try{ if(MediaRecorder.isTypeSupported(list[i])) return list[i]; }catch(e){}
+  }
+  return "";
+}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+/* Audio track for the recording. Prefer the element's own captureStream
+   (no WebAudio rerouting, which can stall playback on iOS); fall back to
+   WebAudio. Whichever works first is reused for later exports. */
+function getAudioTrack(){
+  return new Promise(function(resolve){
+    function viaWebAudio(){
+      try{
+        if(!audioCtx){
+          audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+          mediaSrc=audioCtx.createMediaElementSource(pvVideo);
+          streamDest=audioCtx.createMediaStreamDestination();
+          mediaSrc.connect(audioCtx.destination);
+          mediaSrc.connect(streamDest);
+        }
+        var resumed=(audioCtx.state==="suspended")
+          ? Promise.race([audioCtx.resume(),wait(900)]) : Promise.resolve();
+        resumed.then(function(){
+          var tr=streamDest.stream.getAudioTracks()[0]||null;
+          if(tr){ audioMode="webaudio"; diagAudio="WebAudio"; }
+          else diagAudio=t("diag_audio_none");
+          resolve(tr);
+        }).catch(function(){ diagAudio="WebAudio (error)"; resolve(null); });
+      }catch(e){ diagAudio="none (WebAudio error)"; resolve(null); }
+    }
+    if(audioMode==="webaudio"){ viaWebAudio(); return; }
+    var cap=pvVideo.captureStream||pvVideo.mozCaptureStream;
+    if(cap){
+      try{
+        var s=cap.call(pvVideo);
+        var tr=s&&s.getAudioTracks?s.getAudioTracks()[0]:null;
+        if(tr){ audioMode="capture"; diagAudio="captureStream"; resolve(tr); return; }
+      }catch(e){/* fall through to WebAudio */}
+    }
+    viaWebAudio();
+  });
+}
+
+function recordVideo(done){
+  if(S.recording){
+    setStatus(t("rec_busy"),"err",true);
+    showDiag(null,diagAudio,0,t("diag_busy"));
+    done(null,null,0,"busy"); return;
+  }
+  var mime=pickMime();
+  var testCanvas=document.createElement("canvas");
+  if(mime===null||typeof testCanvas.captureStream!=="function"){
+    showDiag(mime===null?t("diag_no_recorder"):t("diag_no_capture"),
+             t("diag_not_started"),0,t("diag_unsupported"));
+    done(null,null,0,"unsupported"); return;
+  }
+  var dur=Math.min(S.trimEnd-S.trimStart,10);
+  if(!(dur>0.3)){
+    setStatus(t("trim_short"),"err",true);
+    showDiag(mimeLabel(mime),t("diag_not_started"),0,t("diag_trim_short",fmt(Math.max(0,S.trimEnd-S.trimStart))));
+    done(null,null,0,"trim"); return;
+  }
+  S.recording=true;
+  setStatus(t("recording",fmt(dur)),"",true);
+  progWrap.style.display="block"; progBar.style.width="0%"; resultBox.style.display="none";
+
+  var finished=false, rec=null, raf=null, watchdog=null, ticker=null, chunks=[], mimeUsed=mimeLabel(mime);
+  function cleanup(){
+    if(raf) cancelAnimationFrame(raf);
+    if(watchdog) clearTimeout(watchdog);
+    if(ticker) clearInterval(ticker);
+    progWrap.style.display="none";
+    try{pvVideo.pause()}catch(e){}
+    S.playing=false; S.recording=false; $("playLbl").textContent=t("play");
+  }
+  function finish(blob,ext,code){
+    if(finished) return; finished=true;
+    cleanup();
+    showDiag(mimeUsed,diagAudio,blob?blob.size:0,
+             code==="nosound"?t("diag_no_audio"):null);
+    done(blob,ext,dur,code);
+  }
+  function fail(msg,code,err){
+    if(finished) return; finished=true;
+    cleanup();
+    setStatus(msg,"err",true);
+    var got=0; chunks.forEach(function(c){got+=c.size||0});
+    showDiag(mimeUsed,diagAudio,got,
+             err?((err.name||"Error")+": "+(err.message||err)):msg);
+    done(null,null,0,code||"error");
+  }
+
+  pvVideo.muted=false; pvVideo.volume=1; pvVideo.loop=false;
+  try{pvVideo.pause()}catch(e){}
+
+  diagAudio="…";
+  getAudioTrack().then(function(audioTrack){
+    if(finished) return;
+    var c=makeCanvas(), ctx=c.getContext("2d");
+    var videoTrack=null;
+    try{
+      var cs=c.captureStream(30);
+      videoTrack=cs.getVideoTracks()[0]||null;
+    }catch(e){}
+    if(!videoTrack){
+      fail(t("rec_unsupported"),"unsupported");
+      return;
+    }
+    var tracks=[videoTrack];
+    if(audioTrack) tracks.push(audioTrack);
+    var combined;
+    try{ combined=new MediaStream(tracks); }
+    catch(e){ fail(t("rec_start_fail",e.message),null,e); return; }
+    try{
+      rec=new MediaRecorder(combined, mime
+        ? {mimeType:mime,videoBitsPerSecond:1500000,audioBitsPerSecond:128000}
+        : undefined);
+    }catch(e1){
+      try{ rec=new MediaRecorder(combined); }
+      catch(e2){ fail(t("rec_start_fail",e2.message),"unsupported",e2); return; }
+    }
+    mimeUsed=rec.mimeType||mimeUsed;
+    rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+    rec.onerror=function(e){
+      fail(t("rec_problem",(e&&e.error&&e.error.message?": "+e.error.message:"")),
+           null,e&&e.error?e.error:null);
+    };
+    rec.onstop=function(){
+      if(finished) return;
+      var type=(rec&&rec.mimeType)||mime||"video/webm";
+      var blob=new Blob(chunks,{type:type});
+      var ext=type.indexOf("mp4")>=0?"mp4":"webm";
+      if(!chunks.length||blob.size<1000){
+        fail(t("rec_empty"));
+        return;
+      }
+      if(!audioTrack){
+        setStatus(t("rec_nosound"),"err");
+      }
+      finish(blob,ext,audioTrack?null:"nosound");
+    };
+
+    var startAt=Date.now();
+    function loop(){
+      if(finished) return;
+      try{ drawMedia(ctx,512,512,pvVideo,true); drawText(ctx,512,512); }catch(e){}
+      var el=(Date.now()-startAt)/1000;
+      progBar.style.width=Math.min(100,(el/dur)*100)+"%";
+      raf=requestAnimationFrame(loop);
+    }
+    function stopRec(){
+      if(finished) return;
+      try{ if(rec.state!=="inactive") rec.stop(); else fail("T-sjil w9ef qbel ma y-bda — 3awed jrreb."); }
+      catch(e){ fail(t("rec_start_fail",e.message),null,e); }
+    }
+
+    /* Seek to trim start; iOS does not always fire "seeked", so race a timeout. */
+    var seeked=new Promise(function(resolve){
+      var doneSeek=false;
+      function go(){ if(doneSeek)return; doneSeek=true; pvVideo.removeEventListener("seeked",go); resolve(); }
+      pvVideo.addEventListener("seeked",go);
+      setTimeout(go,700);
+      try{ pvVideo.currentTime=S.trimStart+0.01; }catch(e){ go(); }
+    });
+
+    seeked.then(function(){
+      if(finished) return;
+      var playP;
+      try{ playP=pvVideo.play(); }catch(e){ playP=null; }
+      var playRace=playP&&playP.then
+        ? Promise.race([playP.then(function(){return "playing"}).catch(function(){return "blocked"}),
+                        wait(2000).then(function(){return pvVideo.paused?"blocked":"playing"})])
+        : Promise.resolve(pvVideo.paused?"blocked":"playing");
+      return playRace.then(function(state){
+        if(finished) return;
+        if(state==="blocked"&&pvVideo.paused){
+          fail(t("rec_blocked"));
+          return;
+        }
+        try{ rec.start(); }
+        catch(e){ fail("Ma qdrch y-bda t-sjil: "+e.message,"unsupported",e); return; }
+        startAt=Date.now();
+        loop();
+        ticker=setInterval(function(){
+          if(finished) return;
+          var el=(Date.now()-startAt)/1000;
+          if(pvVideo.ended||el>=dur||(el>0.4&&pvVideo.currentTime>=S.trimEnd-0.03)) stopRec();
+        },150);
+        watchdog=setTimeout(stopRec,(dur+3)*1000);
+      });
+    }).catch(function(e){
+      fail(t("export_problem",(e&&e.message?e.message:e)),null,e);
+    });
+  }).catch(function(e){
+    fail(t("export_problem",(e&&e.message?e.message:e)),null,e);
+  });
+}
+
+function downloadSound(){
+  if(!S.type){needSource();return}
+  if(S.type==="image"){ downloadImage(); return; }
+  if(S.recording){ setStatus(t("rec_busy"),"err",true); return; }
+  var btn=$("sendWaBtn"); btn.disabled=true;
+  recordVideo(function(blob,ext,dur,code){
+    btn.disabled=false; btn.textContent=t("send_wa");
+    if(blob){
+      showResult(blob,"stiker-sound."+ext,"video",
+        t("sound_ready_title",ext.toUpperCase(),fmt(dur)));
+      if(NATIVE) saveBlob(blob,"stiker-sound."+ext);
+      else if(!isMobile) downloadBlob(blob,"stiker-sound."+ext);
+      setStatus(isMobile
+        ? t("sound_ready_mobile")
+        : t("sound_ready_desktop",ext.toUpperCase(),fmt(dur)),
+        code==="nosound"?"err":"ok",true);
+      return;
+    }
+    if(code==="unsupported"&&S.file){
+      /* Last resort so the user never leaves empty-handed: hand back the
+         original clip with the same save options. */
+      var ext2=(S.file.name||"").toLowerCase().split(".").pop();
+      if(["mp4","mov","m4v","webm"].indexOf(ext2)<0) ext2="mp4";
+      showResult(S.file,"stiker-original."+ext2,"video",t("orig_title"));
+      setStatus(t("orig_fallback"),"err",true);
+    }
+  });
+}
+
+/* Extract trimmed audio from the source video as mono WAV base64 for the
+   native side, which encodes it to .m4a sticker sound. Null if no audio. */
+async function extractSoundWav(){
+  if(S.type!=="video"||!S.file) return null;
+  try{
+    var buf=await S.file.arrayBuffer();
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ctx=new AC();
+    var audio=await ctx.decodeAudioData(buf);
+    var start=Math.max(0,S.trimStart||0);
+    var end=Math.min(audio.duration,S.trimEnd||audio.duration,start+10);
+    if(!(end-start>0.1)) return null;
+    var rate=audio.sampleRate, n=Math.floor((end-start)*rate);
+    var mono=new Float32Array(n);
+    for(var ch=0;ch<audio.numberOfChannels;ch++){
+      var d=audio.getChannelData(ch), off=Math.floor(start*rate);
+      for(var i=0;i<n;i++) mono[i]+=d[off+i]/audio.numberOfChannels;
+    }
+    var peak=0; for(var i=0;i<n;i++) peak=Math.max(peak,Math.abs(mono[i]));
+    if(peak>0.01){ var g=0.95/peak; for(var i=0;i<n;i++) mono[i]*=g; }
+    var wav=new ArrayBuffer(44+n*2), v=new DataView(wav);
+    function wstr(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))}
+    wstr(0,"RIFF"); v.setUint32(4,36+n*2,true); wstr(8,"WAVEfmt ");
+    v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+    v.setUint32(24,rate,true); v.setUint32(28,rate*2,true);
+    v.setUint16(32,2,true); v.setUint16(34,16,true); wstr(36,"data");
+    v.setUint32(40,n*2,true);
+    for(var i=0;i<n;i++){ var x=Math.max(-1,Math.min(1,mono[i])); v.setInt16(44+i*2,x*32767,true); }
+    var bytes=new Uint8Array(wav), bin="";
+    for(var i=0;i<bytes.length;i+=8192) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+    try{ctx.close()}catch(e){}
+    return btoa(bin);
+  }catch(e){ return null; }
+}
+/* ---------- Packs ---------- */
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function bridgeJson(str){
+  try{ return JSON.parse(str); }catch(e){ return {ok:false,error:t("bridge_bad")}; }
+}
+/* v2.0: packs are hidden. One automatic pack (per sticker type, since
+   WhatsApp packs are static xor animated); cap 30, then a new auto pack
+   starts. The user only sees progress dots toward WhatsApp's minimum 3. */
+var autoPackId=null, pendingAdNotify=false;
+async function refreshNativePacks(){
+  var r=await STIK.getPacks();
+  if(!r.ok){ setStatus(r.error||t("packs_read_fail"),"err",true); return; }
+  nativePacks=r.packs||[];
+  whatsappInstalled=!!r.whatsappInstalled;
+  renderHistory();
+  updateWaDots();
+}
+function autoPackFor(animated){
+  var best=null;
+  nativePacks.forEach(function(p){
+    if(p.count>=30) return;
+    if(p.count>0&&!!p.animated!==animated) return;
+    best=p; /* listPacks is oldest-first: keep the newest matching pack */
+  });
+  return best;
+}
+async function ensureAutoPack(animated){
+  var p=autoPackFor(animated);
+  if(p){ autoPackId=p.id; return p; }
+  var c=await STIK.createPack({name:"Stikers Sound"});
+  if(!c.ok) return null;
+  await refreshNativePacks();
+  p=autoPackFor(animated);
+  autoPackId=p?p.id:c.id;
+  return p||{id:c.id,count:0,animated:animated};
+}
+function currentAutoCount(){
+  var animated=S.type==="video";
+  var p=NATIVE?autoPackFor(animated):null;
+  return p?p.count:0;
+}
+function updateWaDots(){
+  var n=Math.min(3,currentAutoCount());
+  $("waDots").textContent="●".repeat(n)+"○".repeat(3-n);
+  $("waHint").textContent=!NATIVE?"":
+    n>=3?t("wa_hint_ready"):n===0?t("wa_hint_none"):t("wa_hint_need",3-n);
+  updateFlow();
+}
+function renderHistory(){
+  var strip=$("historyStrip"); if(!strip) return;
+  strip.innerHTML="";
+  var items=[];
+  nativePacks.forEach(function(p){
+    (p.stickers||[]).forEach(function(it){ if(it.thumb) items.push({packId:p.id,file:it.file,thumb:it.thumb}); });
+  });
+  items.slice(-12).reverse().forEach(function(it){
+    var wrap=document.createElement("div"); wrap.className="hist-item";
+    var img=document.createElement("img"); img.src=it.thumb; img.alt="Sticker";
+    var del=document.createElement("button"); del.type="button"; del.className="hist-del";
+    del.textContent="✕"; del.setAttribute("aria-label",t("del_aria"));
+    del.addEventListener("click",function(){ deleteSticker(it.packId,it.file); });
+    wrap.appendChild(img); wrap.appendChild(del);
+    strip.appendChild(wrap);
+  });
+  $("historyPanel").style.display=items.length?"block":"none";
+}
+async function deleteSticker(packId,file){
+  if(!window.confirm(t("del_confirm"))) return;
+  var r=await STIK.removeSticker({packId:packId,file:file});
+  if(!r.ok){ setStatus(r.error||t("bridge_bad"),"err",true); return; }
+  await refreshNativePacks();
+  setStatus(t("del_done"),"ok",true);
+}
+function nativeSaveBlob(blob,name){
+  setStatus(t("saving_downloads"),"",true);
+  blob.arrayBuffer().then(async function(buf){
+    var bytes=new Uint8Array(buf), CH=256*1024;
+    var r=await STIK.beginSave({name:name,mime:blob.type||"application/octet-stream"});
+    if(!r.ok){ setStatus(r.error,"err",true); return; }
+    for(var i=0;i<bytes.length;i+=CH){
+      var slice=bytes.subarray(i,Math.min(bytes.length,i+CH)), bin="";
+      for(var j=0;j<slice.length;j+=8192){
+        bin+=String.fromCharCode.apply(null,slice.subarray(j,Math.min(slice.length,j+8192)));
+      }
+      r=await STIK.appendSaveChunk({data:btoa(bin)});
+      if(!r.ok){ setStatus(r.error,"err",true); return; }
+    }
+    r=await STIK.finishSave();
+    if(!r.ok){ setStatus(r.error,"err",true); return; }
+    celebrate(); setStatus(t("saved_ok",r.where,r.sizeKb),"ok",true); notifyCreation();
+    showDiag(blob.type||"—",diagAudio,blob.size,null);
+  }).catch(function(e){ setStatus(t("save_error",e.message),"err",true); });
+}
+async function nativeAddStatic(packId,done){
+  try{
+    var c=makeCanvas(), ctx=c.getContext("2d");
+    drawMedia(ctx,512,512,S.type==="video"?pvVideo:pvImg,S.type==="video");
+    drawText(ctx,512,512);
+    var sound=await extractSoundWav();
+    var r=await STIK.addStaticSticker({packId:packId,image:c.toDataURL("image/png"),sound:sound});
+    done(r);
+  }catch(e){ done({ok:false,error:t("sticker_make_fail",e.message)}); }
+}
+async function nativeAddAnimated(packId,done){
+  var fps=12, dur=Math.min(S.trimEnd-S.trimStart,2);
+  if(!(dur>0.3)){ done({ok:false,error:t("clip_too_short")}); return; }
+  var count=Math.max(2,Math.min(24,Math.round(dur*fps)));
+  var sound=await extractSoundWav();
+  var r=await STIK.beginAnimated({packId:packId,fps:fps});
+  if(!r.ok){ done(r); return; }
+  var wasMuted=pvVideo.muted;
+  pvVideo.pause(); pvVideo.muted=true;
+  var i=0;
+  function step(){
+    if(i>=count){
+      pvVideo.muted=wasMuted;
+      STIK.finishAnimated({sound:sound}).then(done);
+      return;
+    }
+    var seekT=S.trimStart+(dur*i/count);
+    var seeked=false;
+    async function grab(){
+      if(seeked) return; seeked=true;
+      pvVideo.removeEventListener("seeked",grab);
+      try{
+        var c=makeCanvas(), ctx=c.getContext("2d");
+        drawMedia(ctx,512,512,pvVideo,true);
+        drawText(ctx,512,512);
+        var rr=await STIK.addFrame({image:c.toDataURL("image/jpeg",0.85)});
+        if(!rr.ok){ pvVideo.muted=wasMuted; STIK.cancelAnimated(); done(rr); return; }
+      }catch(e){
+        pvVideo.muted=wasMuted; STIK.cancelAnimated();
+        done({ok:false,error:t("frame_error",e.message)}); return;
+      }
+      i++;
+      try{ setStatus(t("making_anim",i,count),""); }catch(e){}
+      step();
+    }
+    pvVideo.addEventListener("seeked",grab);
+    setTimeout(grab,200);
+    try{ pvVideo.currentTime=seekT; }catch(e){ grab(); }
+  }
+  step();
+}
+$("sendWaBtn").addEventListener("click",async function(){
+  if(!S.type){needSource();return}
+  if(S.recording){ setStatus(t("rec_busy"),"err",true); return; }
+  if(!NATIVE){
+    /* Web fallback: no WhatsApp pack API in a browser — download instead. */
+    if(S.type==="image") downloadImage(); else downloadSound();
+    return;
+  }
+  var animated=S.type==="video";
+  var pack=await ensureAutoPack(animated);
+  if(!pack){ setStatus(t("create_pack_first"),"err",true); return; }
+  var btn=this; btn.disabled=true; btn.textContent=t("making_sticker");
+  setStatus(t("making_sticker"),"",true);
+  var finish=async function(r){
+    btn.disabled=false; btn.textContent=t("send_wa");
+    if(!r.ok){ setStatus(r.error,"err",true); showDiag("image/webp","whatsapp",0,r.error); return; }
+    await refreshNativePacks();
+    showDiag("image/webp","whatsapp",r.sizeKb*1024,null);
+    var p2=nativePacks.filter(function(p){return p.id===pack.id})[0];
+    var count=p2?p2.count:0;
+    updateWaDots();
+    if(count>=3){
+      celebrate(); setStatus(t("added_ready"),"ok",true);
+      /* Count the creation for ad pacing after WhatsApp returns, so an
+         interstitial never fights the WhatsApp intent. */
+      pendingAdNotify=true;
+      var w=await STIK.addToWhatsApp({packId:pack.id});
+      if(!w.ok){ pendingAdNotify=false; setStatus(w.error,"err",true); notifyCreation(); }
+    } else {
+      celebrate(); setStatus(t("added_need",3-count),"ok",true);
+      notifyCreation();
+    }
+  };
+  if(animated) nativeAddAnimated(pack.id,finish);
+  else nativeAddStatic(pack.id,finish);
+});
+
+
+function notifyCreation(){
+  try{ if(NATIVE) STIK.onCreationSuccess(); }catch(e){}
+}
+function applyLang(lang){
+  LANG=lang;
+  try{ localStorage.setItem("stikers_lang",lang); }catch(e){}
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
+  var sel=$("langSel"); if(sel) sel.value=lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML=t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
+  var darijaChips=["Hhhhh 😂","Wakha safi","Ma fhamtch","Safi salina","Chouf hadi","Bssaha"];
+  document.querySelectorAll("[data-chip]").forEach(function(el){
+    var txt=darijaChips[parseInt(el.getAttribute("data-chip"),10)-1]||"";
+    el.textContent=txt; el.setAttribute("data-text",txt);
+  });
+  $("playLbl").textContent=S.playing?t("pause"):t("play");
+  $("sendWaBtn").textContent=t("send_wa");
+  resultShare.textContent=NATIVE?t("save_downloads"):t("save_share");
+  if(!S.type) $("srcBadge").textContent=t("no_source");
+  else if(S.type==="image") $("srcBadge").textContent=t("photo_badge");
+  updateExportUI();
+  if(S.type==="video") syncTrim();
+  if(NATIVE){ renderHistory(); updateWaDots(); }
+  try{ if(NATIVE) STIK.setLanguage({lang:lang}); }catch(e){}
+}
+$("langSel").addEventListener("change",function(){ applyLang(this.value); });
+
+window.onWhatsAppResult=function(r){
+  setStatus(r.message,r.ok?"ok":"err",true);
+  if(NATIVE) refreshNativePacks();
+  if(pendingAdNotify){ pendingAdNotify=false; notifyCreation(); }
+};
+syncText();
+if(NATIVE){
+  refreshNativePacks();
+}
+applyLang(LANG);
+})();
+</script>
+</body>
+</html>

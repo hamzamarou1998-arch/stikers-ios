@@ -1,0 +1,34 @@
+name: Stikers iOS simulator build (free)
+
+# Runs automatically on every push, and can be started by hand from
+# the Actions tab. On a PUBLIC repo, standard macOS runners are free.
+# No Apple account and no signing: this only proves the app compiles.
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Sync Capacitor iOS
+        run: npx cap sync ios
+      - name: Install pods
+        run: cd ios/App && pod install
+      - name: Build for simulator (no signing)
+        run: |
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
