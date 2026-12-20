@@ -312,6 +312,9 @@
   .flow .farrow{color:#128c4a}
   .stage{border-color:#bfe9d2;box-shadow:0 0 0 1px rgba(37,211,102,.25)}
   .btn-send{background:#25d366;color:#04150a}
+  .btn-create{width:100%;min-height:64px;background:#ffffff;color:#0c7a3e;border:3px solid #25d366;font-size:1.25rem;border-radius:20px;margin-bottom:12px}
+  .btn-send:disabled{opacity:.45;animation:none!important}
+  .btn-create:disabled{opacity:.55}
   .dots{color:#128c4a}
   .panel{box-shadow:var(--shadow)}
   input[type="range"]{accent-color:#128c4a}
@@ -429,7 +432,8 @@
     </details>
 
     <div class="group">
-      <button class="btn btn-send btn-dim" id="sendWaBtn"></button>
+      <button class="btn btn-create btn-dim" id="createBtn"></button>
+      <button class="btn btn-send" id="sendWaBtn" disabled></button>
       <div class="dots" id="waDots" aria-hidden="true">○○○</div>
       <p class="wa-hint" id="waHint"></p>
       <div class="progress" id="progWrap"><i id="progBar"></i></div>
@@ -840,18 +844,18 @@ var LANG=(function(){
 })();
 /* v2.0 simplified-flow strings */
 var V2I18N={
-en:{simple_sub:"One sticker. Send it to WhatsApp. That's it.",pick_big:"Pick video / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Send to WhatsApp",download_sound:"Download with SOUND",download_image:"Download image sticker (PNG)",trim_simple:"Trim the moment",more_options:"More options (font, colour…)",history_title:"My last stickers",
-wa_hint_none:"WhatsApp needs at least 3 stickers — make 3, then send.",wa_hint_need:"{0} more sticker(s) and WhatsApp will accept it (minimum 3).",wa_hint_ready:"Ready ✓ Tap Send to WhatsApp.",
-added_need:"Sticker added ✓ Add {0} more — WhatsApp needs minimum 3.",added_ready:"Sticker added ✓ Opening WhatsApp…",making_sticker:"Making your sticker…",flow_pick:"Pick",flow_edit:"Fix it",flow_send:"Send",del_confirm:"Delete this sticker? It will be removed from the app. If it is already in WhatsApp, delete it there too — the app cannot remove it from WhatsApp.",del_done:"Sticker deleted ✓",del_aria:"Delete sticker"},
-fr:{simple_sub:"Un seul sticker. Envoie-le à WhatsApp. C'est tout.",pick_big:"Choisis vidéo / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Envoyer à WhatsApp",download_sound:"Télécharger avec SON",download_image:"Télécharger le sticker image (PNG)",trim_simple:"Coupe le moment",more_options:"Plus d'options (police, couleur…)",history_title:"Mes derniers stickers",
-wa_hint_none:"WhatsApp demande au moins 3 stickers — fais-en 3, puis envoie.",wa_hint_need:"Encore {0} sticker(s) et WhatsApp l'acceptera (minimum 3).",wa_hint_ready:"Prêt ✓ Appuie sur Envoyer à WhatsApp.",
-added_need:"Sticker ajouté ✓ Ajoute encore {0} — WhatsApp demande minimum 3.",added_ready:"Sticker ajouté ✓ Ouverture de WhatsApp…",making_sticker:"Création de ton sticker…",flow_pick:"Choisis",flow_edit:"Arrange",flow_send:"Envoie",del_confirm:"Supprimer ce sticker ? Il sera retiré de l'app. S'il est déjà dans WhatsApp, supprime-le aussi là-bas — l'app ne peut pas le retirer de WhatsApp.",del_done:"Sticker supprimé ✓",del_aria:"Supprimer le sticker"},
-ar:{simple_sub:"ستيكر واحد. صيفطو لواتساب. صافي.",pick_big:"اختار فيديو / صورة",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"صيفط لواتساب",download_sound:"نزّل بالصوت",download_image:"نزّل ستيكر صورة (PNG)",trim_simple:"قصّ اللحظة",more_options:"خيارات أخرى (خط، لون…)",history_title:"آخر ستيكرز ديالي",
+en:{simple_sub:"One sticker. Send it to WhatsApp. That's it.",pick_big:"Pick video / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Send pack to WhatsApp",create_sticker:"Create sticker",sending_wa:"Opening WhatsApp…",pack_not_ready:"Make at least 3 stickers first, then send the pack.",download_sound:"Download with SOUND",download_image:"Download image sticker (PNG)",trim_simple:"Trim the moment",more_options:"More options (font, colour…)",history_title:"My last stickers",
+wa_hint_none:"WhatsApp needs at least 3 stickers — make 3, then send.",wa_hint_need:"{0} more sticker(s) and WhatsApp will accept it (minimum 3).",wa_hint_ready:"Ready ✓ Tap Send pack to WhatsApp.",
+added_need:"Sticker added ✓ Add {0} more — WhatsApp needs minimum 3.",added_ready:"Sticker created ✓ Pack ready — tap Send pack to WhatsApp.",making_sticker:"Making your sticker…",flow_pick:"Pick",flow_edit:"Fix it",flow_send:"Send",del_confirm:"Delete this sticker? It will be removed from the app. If it is already in WhatsApp, delete it there too — the app cannot remove it from WhatsApp.",del_done:"Sticker deleted ✓",del_aria:"Delete sticker"},
+fr:{simple_sub:"Un seul sticker. Envoie-le à WhatsApp. C'est tout.",pick_big:"Choisis vidéo / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Envoyer le pack à WhatsApp",create_sticker:"Créer le sticker",sending_wa:"Ouverture de WhatsApp…",pack_not_ready:"Crée d'abord au moins 3 stickers, puis envoie le pack.",download_sound:"Télécharger avec SON",download_image:"Télécharger le sticker image (PNG)",trim_simple:"Coupe le moment",more_options:"Plus d'options (police, couleur…)",history_title:"Mes derniers stickers",
+wa_hint_none:"WhatsApp demande au moins 3 stickers — fais-en 3, puis envoie.",wa_hint_need:"Encore {0} sticker(s) et WhatsApp l'acceptera (minimum 3).",wa_hint_ready:"Prêt ✓ Appuie sur Envoyer le pack à WhatsApp.",
+added_need:"Sticker ajouté ✓ Ajoute encore {0} — WhatsApp demande minimum 3.",added_ready:"Sticker créé ✓ Pack prêt — appuie sur Envoyer le pack à WhatsApp.",making_sticker:"Création de ton sticker…",flow_pick:"Choisis",flow_edit:"Arrange",flow_send:"Envoie",del_confirm:"Supprimer ce sticker ? Il sera retiré de l'app. S'il est déjà dans WhatsApp, supprime-le aussi là-bas — l'app ne peut pas le retirer de WhatsApp.",del_done:"Sticker supprimé ✓",del_aria:"Supprimer le sticker"},
+ar:{simple_sub:"ستيكر واحد. صيفطو لواتساب. صافي.",pick_big:"اختار فيديو / صورة",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"صيفط الحزمة لواتساب",create_sticker:"صاوب الستيكر",sending_wa:"كنحلّو واتساب…",pack_not_ready:"صاوب على الأقل 3 ستيكرز لول، من بعد صيفط الحزمة.",download_sound:"نزّل بالصوت",download_image:"نزّل ستيكر صورة (PNG)",trim_simple:"قصّ اللحظة",more_options:"خيارات أخرى (خط، لون…)",history_title:"آخر ستيكرز ديالي",
 wa_hint_none:"واتساب كيبغي على الأقل 3 ستيكرز — صاوب 3 وصيفط.",wa_hint_need:"باقي {0} ستيكر وواتساب غادي يقبل (الحد الأدنى 3).",wa_hint_ready:"واجد ✓ اضغط صيفط لواتساب.",
-added_need:"تزاد الستيكر ✓ زيد {0} آخر — واتساب كيبغي minimum 3.",added_ready:"تزاد الستيكر ✓ كنحلّو واتساب…",making_sticker:"كنصاوبو الستيكر ديالك…",flow_pick:"اختار",flow_edit:"قادّو",flow_send:"صيفط",del_confirm:"تمسح هاد الستيكر؟ غادي يتحيّد من التطبيق. إلا كان ديجا في واتساب، مسحو من تما تاني — التطبيق ما يقدرش يمسحو من واتساب.",del_done:"تمسح الستيكر ✓",del_aria:"مسح الستيكر"},
-es:{simple_sub:"Un solo sticker. Envíalo a WhatsApp. Eso es todo.",pick_big:"Elige vídeo / foto",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Enviar a WhatsApp",download_sound:"Descargar con SONIDO",download_image:"Descargar sticker imagen (PNG)",trim_simple:"Recorta el momento",more_options:"Más opciones (fuente, color…)",history_title:"Mis últimos stickers",
+added_need:"تزاد الستيكر ✓ زيد {0} آخر — واتساب كيبغي minimum 3.",added_ready:"تصاوب الستيكر ✓ الحزمة واجدة — اضغط صيفط الحزمة لواتساب.",making_sticker:"كنصاوبو الستيكر ديالك…",flow_pick:"اختار",flow_edit:"قادّو",flow_send:"صيفط",del_confirm:"تمسح هاد الستيكر؟ غادي يتحيّد من التطبيق. إلا كان ديجا في واتساب، مسحو من تما تاني — التطبيق ما يقدرش يمسحو من واتساب.",del_done:"تمسح الستيكر ✓",del_aria:"مسح الستيكر"},
+es:{simple_sub:"Un solo sticker. Envíalo a WhatsApp. Eso es todo.",pick_big:"Elige vídeo / foto",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Enviar paquete a WhatsApp",create_sticker:"Crear sticker",sending_wa:"Abriendo WhatsApp…",pack_not_ready:"Crea primero al menos 3 stickers y luego envía el paquete.",download_sound:"Descargar con SONIDO",download_image:"Descargar sticker imagen (PNG)",trim_simple:"Recorta el momento",more_options:"Más opciones (fuente, color…)",history_title:"Mis últimos stickers",
 wa_hint_none:"WhatsApp necesita al menos 3 stickers — haz 3 y envía.",wa_hint_need:"{0} sticker(s) más y WhatsApp lo aceptará (mínimo 3).",wa_hint_ready:"Listo ✓ Toca Enviar a WhatsApp.",
-added_need:"Sticker añadido ✓ Añade {0} más — WhatsApp necesita mínimo 3.",added_ready:"Sticker añadido ✓ Abriendo WhatsApp…",making_sticker:"Creando tu sticker…",flow_pick:"Elige",flow_edit:"Arréglalo",flow_send:"Envía",del_confirm:"¿Eliminar este sticker? Se quitará de la app. Si ya está en WhatsApp, elimínalo también allí — la app no puede quitarlo de WhatsApp.",del_done:"Sticker eliminado ✓",del_aria:"Eliminar sticker"}
+added_need:"Sticker añadido ✓ Añade {0} más — WhatsApp necesita mínimo 3.",added_ready:"Sticker creado ✓ Paquete listo — toca Enviar paquete a WhatsApp.",making_sticker:"Creando tu sticker…",flow_pick:"Elige",flow_edit:"Arréglalo",flow_send:"Envía",del_confirm:"¿Eliminar este sticker? Se quitará de la app. Si ya está en WhatsApp, elimínalo también allí — la app no puede quitarlo de WhatsApp.",del_done:"Sticker eliminado ✓",del_aria:"Eliminar sticker"}
 };
 Object.keys(V2I18N).forEach(function(l){ Object.assign(I18N[l],V2I18N[l]); });
 
@@ -928,7 +932,7 @@ function updateFlow(){
     el.classList.toggle("done",n<step);
     el.querySelector("b").textContent=n<step?"✓":String(n);
   });
-  $("sendWaBtn").classList.toggle("ready",!!S.type);
+  $("createBtn").classList.toggle("ready",!!S.type);
 }
 function celebrate(){
   var box=$("celebrate"); if(!box) return;
@@ -949,7 +953,7 @@ function celebrate(){
 }
 function stagePop(){ stage.classList.remove("pop"); void stage.offsetWidth; stage.classList.add("pop"); }
 function updateExportUI(){
-  $("sendWaBtn").classList.toggle("btn-dim",!S.type);
+  $("createBtn").classList.toggle("btn-dim",!S.type);
   $("playBtn").classList.toggle("btn-dim",S.type!=="video");
   $("resetPosBtn").classList.toggle("btn-dim",!S.type);
   updateFlow();
@@ -1435,9 +1439,9 @@ function downloadSound(){
   if(!S.type){needSource();return}
   if(S.type==="image"){ downloadImage(); return; }
   if(S.recording){ setStatus(t("rec_busy"),"err",true); return; }
-  var btn=$("sendWaBtn"); btn.disabled=true;
+  var btn=$("createBtn"); btn.disabled=true;
   recordVideo(function(blob,ext,dur,code){
-    btn.disabled=false; btn.textContent=t("send_wa");
+    btn.disabled=false; btn.textContent=t("create_sticker");
     if(blob){
       showResult(blob,"stiker-sound."+ext,"video",
         t("sound_ready_title",ext.toUpperCase(),fmt(dur)));
@@ -1460,39 +1464,88 @@ function downloadSound(){
   });
 }
 
-/* Extract trimmed audio from the source video as mono WAV base64 for the
-   native side, which encodes it to .m4a sticker sound. Null if no audio. */
-async function extractSoundWav(){
-  if(S.type!=="video"||!S.file) return null;
+/* Extract trimmed audio from the source video and encode Ogg Opus
+   (libopus WASM vendored in www/opus/, MIT + BSD-3-Clause) — WhatsApp
+   iOS plays .opus sticker sound in chat; .m4a can be silent there.
+   Returns {format:"opus"|"wav", data:base64, kb} or {error:"..."} so the
+   diagnostic line always says what happened to the sound. */
+var lastSoundDiag="none";
+async function extractSound(){
+  if(S.type!=="video") { lastSoundDiag="none (photo)"; return null; }
+  if(!S.file){ lastSoundDiag="none (no file)"; return {error:"no source file"}; }
   try{
     var buf=await S.file.arrayBuffer();
     var AC=window.AudioContext||window.webkitAudioContext;
     var ctx=new AC();
-    var audio=await ctx.decodeAudioData(buf);
+    var audio;
+    try{ audio=await ctx.decodeAudioData(buf); }
+    catch(e){ try{ctx.close()}catch(_){}
+      lastSoundDiag="none (decode failed)";
+      return {error:"audio decode failed: "+(e&&e.message?e.message:e)}; }
     var start=Math.max(0,S.trimStart||0);
     var end=Math.min(audio.duration,S.trimEnd||audio.duration,start+10);
-    if(!(end-start>0.1)) return null;
+    if(!(end-start>0.1)){ try{ctx.close()}catch(_){}
+      lastSoundDiag="none (trim too short)"; return {error:"audio trim too short"}; }
     var rate=audio.sampleRate, n=Math.floor((end-start)*rate);
     var mono=new Float32Array(n);
     for(var ch=0;ch<audio.numberOfChannels;ch++){
       var d=audio.getChannelData(ch), off=Math.floor(start*rate);
       for(var i=0;i<n;i++) mono[i]+=d[off+i]/audio.numberOfChannels;
     }
+    try{ctx.close()}catch(_){}
     var peak=0; for(var i=0;i<n;i++) peak=Math.max(peak,Math.abs(mono[i]));
-    if(peak>0.01){ var g=0.95/peak; for(var i=0;i<n;i++) mono[i]*=g; }
-    var wav=new ArrayBuffer(44+n*2), v=new DataView(wav);
-    function wstr(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))}
-    wstr(0,"RIFF"); v.setUint32(4,36+n*2,true); wstr(8,"WAVEfmt ");
-    v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
-    v.setUint32(24,rate,true); v.setUint32(28,rate*2,true);
-    v.setUint16(32,2,true); v.setUint16(34,16,true); wstr(36,"data");
-    v.setUint32(40,n*2,true);
-    for(var i=0;i<n;i++){ var x=Math.max(-1,Math.min(1,mono[i])); v.setInt16(44+i*2,x*32767,true); }
-    var bytes=new Uint8Array(wav), bin="";
-    for(var i=0;i<bytes.length;i+=8192) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
-    try{ctx.close()}catch(e){}
-    return btoa(bin);
-  }catch(e){ return null; }
+    if(peak<0.001){ lastSoundDiag="none (silent track)"; return {error:"audio track is silent"}; }
+    var g=0.95/peak; for(var i=0;i<n;i++) mono[i]*=g;
+    // Resample to 48 kHz (Opus native rate) with OfflineAudioContext.
+    var pcm48=mono;
+    if(rate!==48000){
+      var offCtx=new OfflineAudioContext(1,Math.ceil((end-start)*48000),48000);
+      var srcBuf=offCtx.createBuffer(1,n,rate);
+      srcBuf.copyToChannel(mono,0);
+      var src=offCtx.createBufferSource(); src.buffer=srcBuf;
+      src.connect(offCtx.destination); src.start();
+      var rendered=await offCtx.startRendering();
+      pcm48=rendered.getChannelData(0);
+    }
+    try{
+      var mod=await import("./opus/opus-encode.js");
+      var enc=await mod.default({sampleRate:48000,channels:1,bitrate:32});
+      var a=enc.encode([pcm48]), b=enc.flush();
+      if(enc.free) enc.free();
+      var bytes=new Uint8Array(a.length+b.length);
+      bytes.set(a,0); bytes.set(b,a.length);
+      if(bytes.length<100||bytes[0]!==0x4f||bytes[1]!==0x67||bytes[2]!==0x67||bytes[3]!==0x53)
+        throw new Error("opus output invalid");
+      lastSoundDiag="opus "+Math.round(bytes.length/1024)+" KB";
+      return {format:"opus",data:bytesToB64(bytes),kb:Math.round(bytes.length/1024)};
+    }catch(e){
+      // Fallback: WAV -> native AAC .m4a (may be silent in WhatsApp chat
+      // on old WhatsApp versions, but better than no sound at all).
+      var wav=wavBytes(mono,rate);
+      lastSoundDiag="m4a fallback (opus failed: "+(e&&e.message?e.message:e)+")";
+      return {format:"wav",data:bytesToB64(wav),kb:Math.round(wav.length/1024)};
+    }
+  }catch(e){
+    lastSoundDiag="none ("+(e&&e.message?e.message:e)+")";
+    return {error:"audio extract failed: "+(e&&e.message?e.message:e)};
+  }
+}
+function bytesToB64(bytes){
+  var bin="";
+  for(var i=0;i<bytes.length;i+=8192)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(bin);
+}
+function wavBytes(mono,rate){
+  var n=mono.length, wav=new ArrayBuffer(44+n*2), v=new DataView(wav);
+  function wstr(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))}
+  wstr(0,"RIFF"); v.setUint32(4,36+n*2,true); wstr(8,"WAVEfmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true); wstr(36,"data");
+  v.setUint32(40,n*2,true);
+  for(var i=0;i<n;i++){ var x=Math.max(-1,Math.min(1,mono[i])); v.setInt16(44+i*2,x*32767,true); }
+  return new Uint8Array(wav);
 }
 /* ---------- Packs ---------- */
 function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -1535,11 +1588,24 @@ function currentAutoCount(){
   var p=NATIVE?autoPackFor(animated):null;
   return p?p.count:0;
 }
+function sendablePack(){
+  // A pack WhatsApp will accept (>=3). Prefer the current sticker type.
+  var ready=nativePacks.filter(function(p){return p.count>=3});
+  if(!ready.length) return null;
+  if(S.type){
+    var animated=S.type==="video";
+    var match=ready.filter(function(p){return !!p.animated===animated});
+    if(match.length) return match[match.length-1];
+  }
+  return ready[ready.length-1];
+}
 function updateWaDots(){
   var n=Math.min(3,currentAutoCount());
+  if(!S.type&&sendablePack()) n=3;
   $("waDots").textContent="●".repeat(n)+"○".repeat(3-n);
   $("waHint").textContent=!NATIVE?"":
-    n>=3?t("wa_hint_ready"):n===0?t("wa_hint_none"):t("wa_hint_need",3-n);
+    sendablePack()?t("wa_hint_ready"):n===0?t("wa_hint_none"):t("wa_hint_need",3-n);
+  $("sendWaBtn").disabled=!NATIVE||!sendablePack();
   updateFlow();
 }
 function renderHistory(){
@@ -1592,16 +1658,19 @@ async function nativeAddStatic(packId,done){
     var c=makeCanvas(), ctx=c.getContext("2d");
     drawMedia(ctx,512,512,S.type==="video"?pvVideo:pvImg,S.type==="video");
     drawText(ctx,512,512);
-    var sound=await extractSoundWav();
-    var r=await STIK.addStaticSticker({packId:packId,image:c.toDataURL("image/png"),sound:sound});
+    var sound=await extractSound();
+    var r=await STIK.addStaticSticker({packId:packId,image:c.toDataURL("image/png"),
+      sound:sound&&sound.data?sound.data:null,soundFormat:sound?sound.format:null});
+    r.soundDiag=lastSoundDiag; if(sound&&sound.error) r.soundError=sound.error;
     done(r);
   }catch(e){ done({ok:false,error:t("sticker_make_fail",e.message)}); }
 }
 async function nativeAddAnimated(packId,done){
-  var fps=12, dur=Math.min(S.trimEnd-S.trimStart,2);
+  var dur=Math.min(S.trimEnd-S.trimStart,6);
   if(!(dur>0.3)){ done({ok:false,error:t("clip_too_short")}); return; }
-  var count=Math.max(2,Math.min(24,Math.round(dur*fps)));
-  var sound=await extractSoundWav();
+  var fps=dur<=3?12:8;
+  var count=Math.max(2,Math.min(48,Math.round(dur*fps)));
+  var sound=await extractSound();
   var r=await STIK.beginAnimated({packId:packId,fps:fps});
   if(!r.ok){ done(r); return; }
   var wasMuted=pvVideo.muted;
@@ -1610,7 +1679,11 @@ async function nativeAddAnimated(packId,done){
   function step(){
     if(i>=count){
       pvVideo.muted=wasMuted;
-      STIK.finishAnimated({sound:sound}).then(done);
+      STIK.finishAnimated({sound:sound&&sound.data?sound.data:null,
+        soundFormat:sound?sound.format:null}).then(function(r){
+          r.soundDiag=lastSoundDiag; if(sound&&sound.error) r.soundError=sound.error;
+          done(r);
+        });
       return;
     }
     var seekT=S.trimStart+(dur*i/count);
@@ -1638,11 +1711,11 @@ async function nativeAddAnimated(packId,done){
   }
   step();
 }
-$("sendWaBtn").addEventListener("click",async function(){
+/* Button 1 — create/add sticker to the pack ONLY. Never opens WhatsApp. */
+$("createBtn").addEventListener("click",async function(){
   if(!S.type){needSource();return}
   if(S.recording){ setStatus(t("rec_busy"),"err",true); return; }
   if(!NATIVE){
-    /* Web fallback: no WhatsApp pack API in a browser — download instead. */
     if(S.type==="image") downloadImage(); else downloadSound();
     return;
   }
@@ -1652,27 +1725,37 @@ $("sendWaBtn").addEventListener("click",async function(){
   var btn=this; btn.disabled=true; btn.textContent=t("making_sticker");
   setStatus(t("making_sticker"),"",true);
   var finish=async function(r){
-    btn.disabled=false; btn.textContent=t("send_wa");
-    if(!r.ok){ setStatus(r.error,"err",true); showDiag("image/webp","whatsapp",0,r.error); return; }
+    btn.disabled=false; btn.textContent=t("create_sticker");
+    if(!r.ok){ setStatus(r.error,"err",true);
+      showDiag("image/webp",r.soundDiag||lastSoundDiag,0,r.error); return; }
     await refreshNativePacks();
-    showDiag("image/webp","whatsapp",r.sizeKb*1024,null);
+    var audioDiag=r.soundFormat
+      ? r.soundFormat+" "+(r.soundKb||0)+" KB"
+      : (r.soundDiag||lastSoundDiag);
+    showDiag("image/webp",audioDiag,r.sizeKb*1024,r.soundError||null);
     var p2=nativePacks.filter(function(p){return p.id===pack.id})[0];
     var count=p2?p2.count:0;
-    updateWaDots();
-    if(count>=3){
-      celebrate(); setStatus(t("added_ready"),"ok",true);
-      /* Count the creation for ad pacing after WhatsApp returns, so an
-         interstitial never fights the WhatsApp intent. */
-      pendingAdNotify=true;
-      var w=await STIK.addToWhatsApp({packId:pack.id});
-      if(!w.ok){ pendingAdNotify=false; setStatus(w.error,"err",true); notifyCreation(); }
-    } else {
-      celebrate(); setStatus(t("added_need",3-count),"ok",true);
-      notifyCreation();
-    }
+    updateWaDots(); celebrate(); notifyCreation();
+    if(r.soundError) setStatus(t("added_need",Math.max(0,3-count))+" ⚠️ "+r.soundError,"err",true);
+    else if(count>=3) setStatus(t("added_ready"),"ok",true);
+    else setStatus(t("added_need",3-count),"ok",true);
   };
   if(animated) nativeAddAnimated(pack.id,finish);
   else nativeAddStatic(pack.id,finish);
+});
+
+/* Button 2 — send the existing pack to WhatsApp ONLY. Creates nothing. */
+$("sendWaBtn").addEventListener("click",async function(){
+  if(!NATIVE) return;
+  var pack=sendablePack();
+  if(!pack){ setStatus(t("pack_not_ready"),"err",true); return; }
+  var btn=this; btn.disabled=true;
+  setStatus(t("sending_wa"),"",true);
+  pendingAdNotify=true;
+  var w=await STIK.addToWhatsApp({packId:pack.id});
+  btn.disabled=false; updateWaDots();
+  if(!w.ok){ pendingAdNotify=false;
+    setStatus(w.error,"err",true); showDiag("image/webp",lastSoundDiag,0,w.error); }
 });
 
 
@@ -1694,6 +1777,7 @@ function applyLang(lang){
     el.textContent=txt; el.setAttribute("data-text",txt);
   });
   $("playLbl").textContent=S.playing?t("pause"):t("play");
+  $("createBtn").textContent=t("create_sticker");
   $("sendWaBtn").textContent=t("send_wa");
   resultShare.textContent=NATIVE?t("save_downloads"):t("save_share");
   if(!S.type) $("srcBadge").textContent=t("no_source");

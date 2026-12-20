@@ -9,7 +9,7 @@ import SDWebImageWebPCoder
 // Stikers Sound native bridge (original code, WhatsApp pasteboard API per
 // https://github.com/WhatsApp/stickers/blob/main/iOS/README.md).
 // Packs live in Documents/packs/<id>/ with meta.json, tray.png,
-// sticker .webp files and optional .m4a sounds.
+// sticker .webp files and optional sounds (.opus preferred, .m4a fallback).
 @objc(StikersPlugin)
 public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "StikersPlugin"
@@ -101,16 +101,19 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
     }
     private func encodeAnimatedWebP(_ frames: [UIImage], fps: Int) -> Data? {
         var use = frames
+        var frameDuration = 1.0 / Double(fps)
         while use.count >= 2 {
-            let sdFrames = use.map { SDImageFrame(image: resized($0, 512), duration: 1.0 / Double(fps)) }
+            let sdFrames = use.map { SDImageFrame(image: resized($0, 512), duration: frameDuration) }
             for q in [0.75, 0.55, 0.35] {
                 if let d = SDImageWebPCoder.shared.encodedData(with: sdFrames, loopCount: 0,
                         format: .webP, options: [.encodeCompressionQuality: q]), d.count <= 500_000 {
                     return d
                 }
             }
-            // Still too big: drop every second frame.
+            // Still too big: drop every second frame, double frame duration
+            // so total animation length stays the same.
             use = stride(from: 0, to: use.count, by: 2).map { use[$0] }
+            frameDuration *= 2
         }
         return nil
     }
@@ -165,7 +168,21 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    // MARK: - Sound: WAV (from JS) -> AAC .m4a, edit list stripped
+    // MARK: - Sound: Ogg Opus (from JS libopus WASM) preferred;
+    // WAV -> AAC .m4a fallback (edit list stripped).
+
+    private func storeOpus(base64: String, packId: String, base: String) -> String? {
+        let b64 = base64.contains(",") ? String(base64.split(separator: ",", maxSplits: 1)[1]) : base64
+        guard let data = Data(base64Encoded: b64), data.count > 100,
+              data.count <= 256_000,
+              data.prefix(4) == Data("OggS".utf8),
+              data.range(of: Data("OpusHead".utf8)) != nil else { return nil }
+        let name = "\(base).opus"
+        do { try data.write(to: packDir(packId).appendingPathComponent(name)) }
+        catch { return nil }
+        return name
+    }
+
 
     private func convertSound(wavBase64: String, packId: String, base: String) -> String? {
         let b64 = wavBase64.contains(",") ? String(wavBase64.split(separator: ",", maxSplits: 1)[1]) : wavBase64
@@ -308,7 +325,7 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     private func addSticker(call: CAPPluginCall, packId: String, webp: Data,
-                            animated: Bool, soundWav: String?) {
+                            animated: Bool, soundData: String?, soundFormat: String?) {
         guard var meta = loadMeta(packId) else { return fail(call, "pack missing") }
         if meta.stickers.count >= 30 { return fail(call, "pack full (30)") }
         if !meta.stickers.isEmpty && meta.animated != animated {
@@ -320,13 +337,25 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         do { try webp.write(to: packDir(packId).appendingPathComponent(file)) }
         catch { return fail(call, "write failed: \(error.localizedDescription)") }
         var soundName: String? = nil
-        if let wav = soundWav, !wav.isEmpty {
-            soundName = convertSound(wavBase64: wav, packId: packId, base: base)
+        if let data = soundData, !data.isEmpty {
+            if soundFormat == "opus" {
+                soundName = storeOpus(base64: data, packId: packId, base: base)
+            } else {
+                soundName = convertSound(wavBase64: data, packId: packId, base: base)
+            }
         }
         meta.stickers.append(StickerMeta(file: file, sound: soundName))
         saveMeta(meta); refreshTray(meta)
+        var soundKb = 0; var storedFormat = ""
+        if let soundName = soundName {
+            storedFormat = soundName.hasSuffix(".opus") ? "opus" : "m4a"
+            if let attrs = try? fm.attributesOfItem(
+                atPath: packDir(packId).appendingPathComponent(soundName).path),
+               let size = attrs[.size] as? Int { soundKb = size / 1024 }
+        }
         ok(call, ["file": file, "sizeKb": webp.count / 1024,
-                  "hasSound": soundName != nil, "count": meta.stickers.count])
+                  "hasSound": soundName != nil, "count": meta.stickers.count,
+                  "soundFormat": storedFormat, "soundKb": soundKb])
     }
 
     @objc func addStaticSticker(_ call: CAPPluginCall) {
@@ -336,7 +365,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let webp = encodeStaticWebP(image) else { return fail(call, "webp encode failed") }
         if webp.count > 100_000 { return fail(call, "sticker too big (\(webp.count / 1024) KB > 100 KB)") }
         addSticker(call: call, packId: packId, webp: webp, animated: false,
-                   soundWav: call.getString("sound"))
+                   soundData: call.getString("sound"),
+                   soundFormat: call.getString("soundFormat"))
     }
 
     @objc func beginAnimated(_ call: CAPPluginCall) {
@@ -364,7 +394,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         if webp.count > 500_000 { return fail(call, "animated sticker too big (\(webp.count / 1024) KB > 500 KB)") }
         addSticker(call: call, packId: packId, webp: webp, animated: true,
-                   soundWav: call.getString("sound"))
+                   soundData: call.getString("sound"),
+                   soundFormat: call.getString("soundFormat"))
     }
 
     @objc func cancelAnimated(_ call: CAPPluginCall) {
