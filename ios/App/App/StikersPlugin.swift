@@ -119,7 +119,7 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             for q in [0.75, 0.55, 0.35] {
                 if let d = SDImageWebPCoder.shared.encodedData(with: sdFrames, loopCount: 0,
                         format: .webP, options: [.encodeCompressionQuality: q]), d.count <= 500_000 {
-                    return d
+                    return fixAnimatedWebP(d)
                 }
             }
             // Still too big: drop every second frame, double frame duration
@@ -128,6 +128,64 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             frameDuration *= 2
         }
         return nil
+    }
+
+
+    // SDWebImageWebPCoder muxes animated WebP with dispose=BACKGROUND on
+    // every frame and transparent bgcolor: WhatsApp shows the pack preview
+    // but the tray sticker goes blank after the animation clears the
+    // canvas. Clear the ANMF disposal bit (byte 15, bit 0) so frames stay,
+    // and set ANIM background to opaque white.
+    private func fixAnimatedWebP(_ data: Data) -> Data {
+        var b = [UInt8](data)
+        guard b.count > 20 else { return data }
+        var i = 12
+        while i + 8 <= b.count {
+            let type = String(bytes: b[i..<(i+4)], encoding: .ascii) ?? ""
+            let size = Int(b[i+4]) | Int(b[i+5]) << 8 | Int(b[i+6]) << 16 | Int(b[i+7]) << 24
+            let body = i + 8
+            guard size >= 0, body + size <= b.count else { break }
+            if type == "ANMF", size >= 16 {
+                b[body+15] &= ~UInt8(0x01)  // dispose = none
+            } else if type == "ANIM", size >= 6 {
+                b[body] = 0xFF; b[body+1] = 0xFF; b[body+2] = 0xFF; b[body+3] = 0xFF
+            }
+            i = body + size + (size % 2)
+        }
+        return Data(b)
+    }
+
+    // Filler sticker (payload only, never stored): green/white S logo,
+    // matching pack type so a 1-2 sticker pack reaches WhatsApp's min 3.
+    private func fillerImage(waves: Int) -> UIImage {
+        let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1; fmt.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 512), format: fmt)
+        return renderer.image { ctx in
+            UIColor.white.setFill(); ctx.fill(CGRect(x: 0, y: 0, width: 512, height: 512))
+            let green = UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1)
+            green.setFill()
+            UIBezierPath(roundedRect: CGRect(x: 56, y: 56, width: 400, height: 400),
+                         cornerRadius: 96).fill()
+            let attrs: [NSAttributedString.Key: Any] = [
+                .font: UIFont.boldSystemFont(ofSize: 280), .foregroundColor: UIColor.white]
+            ("S" as NSString).draw(at: CGPoint(x: 150, y: 105), withAttributes: attrs)
+            // Sound-wave arcs, count varies per animation frame.
+            UIColor.white.setStroke()
+            for k in 0..<waves {
+                let r = CGFloat(52 + k * 34)
+                let arc = UIBezierPath(arcCenter: CGPoint(x: 352, y: 160), radius: r,
+                                       startAngle: -0.9, endAngle: 0.9, clockwise: true)
+                arc.lineWidth = 16; arc.lineCapStyle = .round; arc.stroke()
+            }
+        }
+    }
+    private func fillerWebP(animated: Bool) -> Data? {
+        if animated {
+            guard let d = encodeAnimatedWebP([fillerImage(waves: 1), fillerImage(waves: 3)], fps: 2)
+            else { return nil }
+            return fixAnimatedWebP(d)
+        }
+        return encodeStaticWebP(fillerImage(waves: 2))
     }
 
     private func refreshTray(_ meta: PackMeta) {
@@ -383,8 +441,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         if meta.name.isEmpty || meta.name.count > 128 { return ("name invalid", "") }
         if meta.publisher.isEmpty || meta.publisher.count > 128 { return ("publisher invalid", "") }
-        if meta.stickers.count < 3 || meta.stickers.count > 30 {
-            return ("pack count \(meta.stickers.count) not in 3-30", "")
+        if meta.stickers.count < 1 || meta.stickers.count > 30 {
+            return ("pack count \(meta.stickers.count) not in 1-30", "")
         }
         let trayDims = pngPixelSize(tray)
         if tray.count > 50 * 1024 { return ("tray \(kb(tray.count))KB > 50KB", "") }
@@ -589,8 +647,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func addToWhatsApp(_ call: CAPPluginCall) {
         guard let packId = call.getString("packId"),
               let meta = loadMeta(packId) else { return fail(call, "pack missing") }
-        guard meta.stickers.count >= 3 else {
-            return fail(call, "WhatsApp needs at least 3 stickers (\(meta.stickers.count)/3)")
+        guard meta.stickers.count >= 1 else {
+            return fail(call, "Create at least 1 sticker first")
         }
         guard let url = URL(string: "whatsapp://stickerPack"),
               UIApplication.shared.canOpenURL(url) else {
@@ -608,8 +666,10 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         var stickers: [[String: Any]] = []
         for s in meta.stickers {
             guard let img = try? Data(contentsOf: dir.appendingPathComponent(s.file)) else { continue }
+            // Fix disposal on already-stored animated stickers too.
+            let fixed = meta.animated ? fixAnimatedWebP(img) : img
             var item: [String: Any] = [
-                "image_data": img.base64EncodedString(),
+                "image_data": fixed.base64EncodedString(),
                 "emojis": ["😂"],
             ]
             if let sound = s.sound,
@@ -617,6 +677,19 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
                 item["sound_data"] = snd.base64EncodedString()
             }
             stickers.append(item)
+        }
+        // Auto-fill to WhatsApp's minimum 3 with logo fillers (payload
+        // only; user pack/history untouched, no sound on fillers).
+        var fillerCount = 0
+        while stickers.count < 3 {
+            guard let filler = fillerWebP(animated: meta.animated),
+                  let fi = webpInfo(filler), fi.w == 512, fi.h == 512,
+                  fi.animated == meta.animated else {
+                return fail(call, "filler sticker encode failed")
+            }
+            stickers.append(["image_data": filler.base64EncodedString(),
+                             "emojis": ["😂"]])
+            fillerCount += 1
         }
         var payload: [String: Any] = [
             "identifier": meta.id,
@@ -638,7 +711,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
                 options: [.localOnly: true,
                           .expirationDate: Date(timeIntervalSinceNow: 120)])
             UIApplication.shared.open(url, options: [:]) { opened in
-                if opened { self.ok(call, ["pending": true, "validation": summary]) }
+                if opened { self.ok(call, ["pending": true,
+                    "validation": summary + (fillerCount > 0 ? " · +\(fillerCount) filler" : "")]) }
                 else { self.fail(call, "could not open WhatsApp") }
             }
         }
