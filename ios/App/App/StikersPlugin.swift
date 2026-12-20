@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import Capacitor
 import AVFoundation
+import CoreImage
 import SDWebImage
 import SDWebImageWebPCoder
 
@@ -132,7 +133,34 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
                 ("S" as NSString).draw(at: CGPoint(x: 28, y: 18), withAttributes: attrs)
             }
         }
-        if let png = tray?.pngData() {
+        // WhatsApp tray limit: 51.2 KB. Photo PNGs at 96px can exceed it,
+        // so posterize colors until it fits, else fall back to the S icon.
+        var png = tray?.pngData()
+        if let img = tray, (png?.count ?? 0) > 50_000, let cg = img.cgImage {
+            for levels in [32.0, 16.0, 8.0, 4.0] {
+                let ci = CIImage(cgImage: cg)
+                guard let f = CIFilter(name: "CIColorPosterize") else { break }
+                f.setValue(ci, forKey: kCIInputImageKey)
+                f.setValue(levels, forKey: "inputLevels")
+                guard let out = f.outputImage,
+                      let cgOut = CIContext().createCGImage(out, from: out.extent) else { break }
+                let candidate = UIImage(cgImage: cgOut).pngData()
+                if let c = candidate, c.count <= 50_000 { png = c; break }
+                png = candidate
+            }
+        }
+        if (png?.count ?? 0) > 50_000 {
+            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96))
+            let icon = renderer.image { ctx in
+                UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
+                ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
+                let attrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.boldSystemFont(ofSize: 52), .foregroundColor: UIColor.white]
+                ("S" as NSString).draw(at: CGPoint(x: 28, y: 18), withAttributes: attrs)
+            }
+            png = icon.pngData()
+        }
+        if let png = png {
             try? png.write(to: dir.appendingPathComponent("tray.png"))
         }
     }
