@@ -405,8 +405,8 @@
     </div>
 
     <div class="group">
-      <label class="f" for="zoomRange"><span data-i18n="zoom_lbl"></span><span class="val" id="zoomVal">100%</span></label>
-      <input type="range" id="zoomRange" min="100" max="280" step="1" value="100">
+      <label class="f"><span data-i18n="zoom_lbl"></span><span class="val" id="zoomVal">100%</span></label>
+      <p class="trim-hint" data-i18n="pinch_hint"></p>
       <label class="f" for="topText" data-i18n="top_text"></label>
       <input type="text" id="topText" data-i18n-ph="top_ph" dir="auto" maxlength="60">
       <label class="f" for="bottomText" data-i18n="bottom_text"></label>
@@ -503,7 +503,7 @@ drop_title:"Send video or photo",drop_sub:"MP4, MOV, WebM · JPG, PNG, WebP — 
 chip1:"Hahaha 😂",chip2:"OK fine",chip3:"I don't get it",chip4:"That's it, done",chip5:"Look at this",chip6:"Enjoy your meal",
 trim_title:"2 · Trim the moment",trim_sub:"Pick start and end. Best for a sticker: <strong>2 – 6 seconds</strong>. Export max is 15s.",
 trim_start:"Start — ",trim_end:"End — ",clip_len:"Clip length: {0}",too_long:"Too long — export will cut it to 15s",preview_trim:"Preview only the trimmed part",
-zoom_title:"3 · Zoom & position",zoom_sub:"Zoom to fill the square, drag on the preview to move.",zoom_lbl:"Zoom — ",
+zoom_title:"3 · Zoom & position",zoom_sub:"Pinch with two fingers to zoom, drag with one finger to move.",pinch_hint:"🤏 Pinch the preview with two fingers to zoom · drag to move",zoom_lbl:"Zoom — ",
 text_title:"4 · Text on the sticker",text_sub:"Text at the top or bottom — small and clear, like the @stickerat.sot head format.",
 top_text:"Top text",top_ph:"e.g. Look at this…",bottom_text:"Bottom text",bottom_ph:"e.g. Hahaha",font_lbl:"Font",size_lbl:"Text size — ",color_lbl:"Text colour",
 footer_t:"Add @stickerat.sot footer",footer_s:"Black bar at the bottom with \"Follow us: @stickerat.sot · Link in bio\" — like the reels. For a normal sticker, leave it off.",
@@ -592,7 +592,7 @@ drop_title:"Envoie une vidéo ou une photo",drop_sub:"MP4, MOV, WebM · JPG, PNG
 chip1:"Hahaha 😂",chip2:"OK d'accord",chip3:"Je comprends pas",chip4:"C'est fini",chip5:"Regarde ça",chip6:"Bon appétit",
 trim_title:"2 · Coupe le moment (Trim)",trim_sub:"Choisis le début et la fin. Idéal pour un sticker : <strong>2 – 6 secondes</strong>. Max à l'export : 15s.",
 trim_start:"Début — ",trim_end:"Fin — ",clip_len:"Durée du clip : {0}",too_long:"Trop long — l'export le coupera à 15s",preview_trim:"Voir seulement la partie coupée",
-zoom_title:"3 · Zoom et position",zoom_sub:"Zoome pour remplir le carré, glisse sur l'aperçu pour déplacer.",zoom_lbl:"Zoom — ",
+zoom_title:"3 · Zoom et position",zoom_sub:"Pince avec deux doigts pour zoomer, glisse avec un doigt pour déplacer.",pinch_hint:"🤏 Pince l'aperçu avec deux doigts pour zoomer · glisse pour déplacer",zoom_lbl:"Zoom — ",
 text_title:"4 · Texte sur le sticker",text_sub:"Texte en haut ou en bas — petit et lisible, comme le format tête de @stickerat.sot.",
 top_text:"Texte du haut",top_ph:"Ex. : Regarde ça…",bottom_text:"Texte du bas",bottom_ph:"Ex. : Hahaha",font_lbl:"Police",size_lbl:"Taille du texte — ",color_lbl:"Couleur du texte",
 footer_t:"Ajouter le pied de page @stickerat.sot",footer_s:"Barre noire en bas avec « Follow us: @stickerat.sot · Link in bio » — comme les reels. Pour un sticker normal, laisse-le désactivé.",
@@ -681,7 +681,7 @@ drop_title:"أرسل فيديو أو صورة",drop_sub:"MP4, MOV, WebM · JPG, 
 chip1:"ههههه 😂",chip2:"حسناً تمام",chip3:"لم أفهم",chip4:"انتهينا",chip5:"انظر هذا",chip6:"بالصحة والعافية",
 trim_title:"2 · قصّ اللحظة",trim_sub:"اختر البداية والنهاية. الأفضل للملصق: <strong>2 – 6 ثوانٍ</strong>. الحد الأقصى للتصدير 15 ثانية.",
 trim_start:"البداية — ",trim_end:"النهاية — ",clip_len:"طول المقطع: {0}",too_long:"طويل جداً — سيقصّه التصدير إلى 15 ثانية",preview_trim:"عرض الجزء المقصوص فقط",
-zoom_title:"3 · التكبير والموضع",zoom_sub:"كبّر لملء المربع، واسحب على المعاينة للتحريك.",zoom_lbl:"التكبير — ",
+zoom_title:"3 · التكبير والموضع",zoom_sub:"قرّب بصبعين باش تكبّر، واسحب بصبع واحد باش تحرّك.",pinch_hint:"🤏 قرّب المعاينة بصبعين باش تكبّر · اسحب باش تحرّك",zoom_lbl:"التكبير — ",
 text_title:"4 · النص على الملصق",text_sub:"نص في الأعلى أو الأسفل — صغير وواضح، مثل أسلوب @stickerat.sot.",
 top_text:"النص العلوي",top_ph:"مثال: انظر هذا…",bottom_text:"النص السفلي",bottom_ph:"مثال: ههههه",font_lbl:"الخط",size_lbl:"حجم النص — ",color_lbl:"لون النص",
 footer_t:"إضافة تذييل @stickerat.sot",footer_s:"شريط أسود في الأسفل فيه «Follow us: @stickerat.sot · Link in bio» — مثل الريلز. للملصق العادي اتركه مغلقاً.",
@@ -770,7 +770,7 @@ drop_title:"Envía un vídeo o una foto",drop_sub:"MP4, MOV, WebM · JPG, PNG, W
 chip1:"Jajaja 😂",chip2:"Vale, está bien",chip3:"No entiendo",chip4:"Ya está, fin",chip5:"Mira esto",chip6:"Buen provecho",
 trim_title:"2 · Recorta el momento",trim_sub:"Elige inicio y fin. Ideal para un sticker: <strong>2 – 6 segundos</strong>. Máximo al exportar: 15s.",
 trim_start:"Inicio — ",trim_end:"Fin — ",clip_len:"Duración del clip: {0}",too_long:"Demasiado largo — la exportación lo cortará a 15s",preview_trim:"Ver solo la parte recortada",
-zoom_title:"3 · Zoom y posición",zoom_sub:"Haz zoom para llenar el cuadrado y arrastra sobre la vista previa para mover.",zoom_lbl:"Zoom — ",
+zoom_title:"3 · Zoom y posición",zoom_sub:"Pellizca con dos dedos para acercar, arrastra con un dedo para mover.",pinch_hint:"🤏 Pellizca la vista previa con dos dedos para acercar · arrastra para mover",zoom_lbl:"Zoom — ",
 text_title:"4 · Texto en el sticker",text_sub:"Texto arriba o abajo — pequeño y claro, como el formato de @stickerat.sot.",
 top_text:"Texto superior",top_ph:"Ej.: Mira esto…",bottom_text:"Texto inferior",bottom_ph:"Ej.: Jajaja",font_lbl:"Fuente",size_lbl:"Tamaño del texto — ",color_lbl:"Color del texto",
 footer_t:"Añadir pie @stickerat.sot",footer_s:"Barra negra abajo con «Follow us: @stickerat.sot · Link in bio» — como los reels. Para un sticker normal, déjalo desactivado.",
@@ -1035,7 +1035,7 @@ function loadFile(file){
   if(S.url) URL.revokeObjectURL(S.url);
   S.file=file; S.type=kind; S.url=URL.createObjectURL(file);
   S.zoom=1; S.ox=0; S.oy=0; S.duration=0; S.trimStart=0; S.trimEnd=0;
-  $("zoomRange").value=100; $("zoomVal").textContent="100%";
+  $("zoomVal").textContent="100%";
   resultBox.style.display="none";
   setStatus(t("loading_file"),"",true);
   if(kind==="video"){
@@ -1084,14 +1084,44 @@ function applyTransform(){
   el.style.transform="translateZ(0) scale("+S.zoom+") translate("+S.ox+"px,"+S.oy+"px)";
   el.style.objectFit="cover";
 }
-var dragging=false,lx=0,ly=0;
-stage.addEventListener("pointerdown",function(e){if(!S.type)return; dragging=true; lx=e.clientX; ly=e.clientY});
-window.addEventListener("pointermove",function(e){if(!dragging)return; S.ox+=(e.clientX-lx); S.oy+=(e.clientY-ly); lx=e.clientX; ly=e.clientY; applyTransform()});
-window.addEventListener("pointerup",function(){dragging=false});
-$("zoomRange").addEventListener("input",function(){S.zoom=this.value/100;$("zoomVal").textContent=this.value+"%";applyTransform()});
+/* Pinch-to-zoom (two fingers) + one-finger drag pan on the preview */
+var pointers=new Map(), pinchDist=0, pinchZoom=1, panLX=0, panLY=0;
+function setZoom(z){ S.zoom=Math.max(1,Math.min(2.8,z)); $("zoomVal").textContent=Math.round(S.zoom*100)+"%"; applyTransform(); }
+stage.addEventListener("pointerdown",function(e){
+  if(!S.type)return;
+  stage.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){
+    var pts=[...pointers.values()];
+    pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    pinchZoom=S.zoom;
+    panLX=(pts[0].x+pts[1].x)/2; panLY=(pts[0].y+pts[1].y)/2;
+  } else { panLX=e.clientX; panLY=e.clientY; }
+});
+stage.addEventListener("pointermove",function(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  var pts=[...pointers.values()];
+  if(pts.length===2){
+    var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    if(pinchDist>0) setZoom(pinchZoom*d/pinchDist);
+    var mx=(pts[0].x+pts[1].x)/2, my=(pts[0].y+pts[1].y)/2;
+    S.ox+=(mx-panLX); S.oy+=(my-panLY); panLX=mx; panLY=my; applyTransform();
+  } else if(pts.length===1){
+    S.ox+=(e.clientX-panLX); S.oy+=(e.clientY-panLY);
+    panLX=e.clientX; panLY=e.clientY; applyTransform();
+  }
+});
+function endPointer(e){
+  pointers.delete(e.pointerId);
+  if(pointers.size===1){ var pt=[...pointers.values()][0]; panLX=pt.x; panLY=pt.y; }
+  if(pointers.size<2) pinchDist=0;
+}
+stage.addEventListener("pointerup",endPointer);
+stage.addEventListener("pointercancel",endPointer);
 $("resetPosBtn").addEventListener("click",function(){
   if(!S.type){needSource();return}
-  S.zoom=1;S.ox=0;S.oy=0;$("zoomRange").value=100;$("zoomVal").textContent="100%";applyTransform();
+  S.zoom=1;S.ox=0;S.oy=0;$("zoomVal").textContent="100%";applyTransform();
 });
 $("playBtn").addEventListener("click",function(){
   if(S.type!=="video"){ setStatus(t("play_needs_video"),"err",true); return; }
