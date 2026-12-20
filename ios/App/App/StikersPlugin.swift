@@ -157,25 +157,35 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
 
     // Filler sticker (payload only, never stored): green/white S logo,
     // matching pack type so a 1-2 sticker pack reaches WhatsApp's min 3.
+    // Final Android logo redrawn: mint bg, white sticker border, green
+    // rounded square smiley, dark-green sound arcs on the right.
     private func fillerImage(waves: Int) -> UIImage {
         let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1; fmt.opaque = true
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 512), format: fmt)
         return renderer.image { ctx in
-            UIColor.white.setFill(); ctx.fill(CGRect(x: 0, y: 0, width: 512, height: 512))
-            let green = UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1)
-            green.setFill()
-            UIBezierPath(roundedRect: CGRect(x: 56, y: 56, width: 400, height: 400),
-                         cornerRadius: 96).fill()
-            let attrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.boldSystemFont(ofSize: 280), .foregroundColor: UIColor.white]
-            ("S" as NSString).draw(at: CGPoint(x: 150, y: 105), withAttributes: attrs)
-            // Sound-wave arcs, count varies per animation frame.
-            UIColor.white.setStroke()
+            UIColor(red: 0.93, green: 0.99, blue: 0.95, alpha: 1).setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 512, height: 512))
+            UIColor.white.setFill()
+            UIBezierPath(roundedRect: CGRect(x: 59, y: 59, width: 360, height: 360),
+                         cornerRadius: 95).fill()
+            UIColor(red: 0.145, green: 0.827, blue: 0.40, alpha: 1).setFill()
+            UIBezierPath(roundedRect: CGRect(x: 79, y: 79, width: 320, height: 320),
+                         cornerRadius: 82).fill()
+            UIColor(red: 0.04, green: 0.10, blue: 0.07, alpha: 1).setFill()
+            for cx in [175.0, 295.0] {
+                UIBezierPath(ovalIn: CGRect(x: cx - 21, y: 215 - 21, width: 42, height: 42)).fill()
+            }
+            let smile = UIBezierPath(arcCenter: CGPoint(x: 239, y: 265), radius: 72,
+                                     startAngle: 0.45, endAngle: 2.69, clockwise: true)
+            smile.lineWidth = 17; smile.lineCapStyle = .round
+            UIColor(red: 0.04, green: 0.10, blue: 0.07, alpha: 1).setStroke()
+            smile.stroke()
+            UIColor(red: 0.078, green: 0.553, blue: 0.294, alpha: 1).setStroke()
             for k in 0..<waves {
-                let r = CGFloat(52 + k * 34)
-                let arc = UIBezierPath(arcCenter: CGPoint(x: 352, y: 160), radius: r,
-                                       startAngle: -0.9, endAngle: 0.9, clockwise: true)
-                arc.lineWidth = 16; arc.lineCapStyle = .round; arc.stroke()
+                let r = CGFloat(150 + k * 42)
+                let arc = UIBezierPath(arcCenter: CGPoint(x: 239, y: 239), radius: r,
+                                       startAngle: -0.91, endAngle: 0.91, clockwise: true)
+                arc.lineWidth = 15; arc.lineCapStyle = .round; arc.stroke()
             }
         }
     }
@@ -197,15 +207,7 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             tray = resized(img, 96)
         }
         if tray == nil {
-            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
-            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96), format: fmt)
-            tray = renderer.image { ctx in
-                UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
-                ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
-                let attrs: [NSAttributedString.Key: Any] = [
-                    .font: UIFont.boldSystemFont(ofSize: 52), .foregroundColor: UIColor.white]
-                ("S" as NSString).draw(at: CGPoint(x: 28, y: 18), withAttributes: attrs)
-            }
+            tray = resized(fillerImage(waves: 2), 96)
         }
         // WhatsApp tray limit: 51.2 KB. Photo PNGs at 96px can exceed it,
         // so posterize colors until it fits, else fall back to the S icon.
@@ -224,34 +226,14 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             }
         }
         if (png?.count ?? 0) > 50_000 {
-            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
-            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96), format: fmt)
-            let icon = renderer.image { ctx in
-                UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
-                ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
-                let attrs: [NSAttributedString.Key: Any] = [
-                    .font: UIFont.boldSystemFont(ofSize: 52), .foregroundColor: UIColor.white]
-                ("S" as NSString).draw(at: CGPoint(x: 28, y: 18), withAttributes: attrs)
-            }
-            png = icon.pngData()
+            png = resized(fillerImage(waves: 2), 96).pngData()
         }
         // Final guard: WhatsApp requires tray exactly 96x96 px and <=51.2 KB.
         var finalPng = png
         if let png = png {
             let dims = pngPixelSize(png)
             if dims?.0 != 96 || dims?.1 != 96 || png.count > 50_000 {
-                let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
-                let renderer = UIGraphicsImageRenderer(
-                    size: CGSize(width: 96, height: 96), format: fmt)
-                let icon = renderer.image { ctx in
-                    UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
-                    ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
-                    let attrs: [NSAttributedString.Key: Any] = [
-                        .font: UIFont.boldSystemFont(ofSize: 52),
-                        .foregroundColor: UIColor.white]
-                    ("S" as NSString).draw(at: CGPoint(x: 28, y: 18), withAttributes: attrs)
-                }
-                finalPng = icon.pngData()
+                finalPng = resized(fillerImage(waves: 2), 96).pngData()
             }
         }
         if let finalPng = finalPng {
