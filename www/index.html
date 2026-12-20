@@ -434,6 +434,7 @@
     <div class="group">
       <button class="btn btn-create btn-dim" id="createBtn"></button>
       <button class="btn btn-send" id="sendWaBtn" disabled></button>
+      <button class="btn btn-create btn-dim" id="singleBtn"></button>
       <div class="dots" id="waDots" aria-hidden="true">○○○</div>
       <p class="wa-hint" id="waHint"></p>
       <div class="progress" id="progWrap"><i id="progBar"></i></div>
@@ -844,16 +845,16 @@ var LANG=(function(){
 })();
 /* v2.0 simplified-flow strings */
 var V2I18N={
-en:{simple_sub:"One sticker. Send it to WhatsApp. That's it.",pick_big:"Pick video / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Send pack to WhatsApp",create_sticker:"Create sticker",sending_wa:"Opening WhatsApp…",pack_not_ready:"Make at least 3 stickers first, then send the pack.",download_sound:"Download with SOUND",download_image:"Download image sticker (PNG)",trim_simple:"Trim the moment",more_options:"More options (font, colour…)",history_title:"My last stickers",
+en:{simple_sub:"One sticker. Send it to WhatsApp. That's it.",pick_big:"Pick video / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Send pack to WhatsApp",send_single:"Send 1 sticker (MP4 + sound)",create_sticker:"Create sticker",sending_wa:"Opening WhatsApp…",pack_not_ready:"Make at least 3 stickers first, then send the pack.",download_sound:"Download with SOUND",download_image:"Download image sticker (PNG)",trim_simple:"Trim the moment",more_options:"More options (font, colour…)",history_title:"My last stickers",
 wa_hint_none:"WhatsApp needs at least 3 stickers — make 3, then send.",wa_hint_need:"{0} more sticker(s) and WhatsApp will accept it (minimum 3).",wa_hint_ready:"Ready ✓ Tap Send pack to WhatsApp.",
 added_need:"Sticker added ✓ Add {0} more — WhatsApp needs minimum 3.",added_ready:"Sticker created ✓ Pack ready — tap Send pack to WhatsApp.",making_sticker:"Making your sticker…",flow_pick:"Pick",flow_edit:"Fix it",flow_send:"Send",del_confirm:"Delete this sticker? It will be removed from the app. If it is already in WhatsApp, delete it there too — the app cannot remove it from WhatsApp.",del_done:"Sticker deleted ✓",del_aria:"Delete sticker"},
-fr:{simple_sub:"Un seul sticker. Envoie-le à WhatsApp. C'est tout.",pick_big:"Choisis vidéo / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Envoyer le pack à WhatsApp",create_sticker:"Créer le sticker",sending_wa:"Ouverture de WhatsApp…",pack_not_ready:"Crée d'abord au moins 3 stickers, puis envoie le pack.",download_sound:"Télécharger avec SON",download_image:"Télécharger le sticker image (PNG)",trim_simple:"Coupe le moment",more_options:"Plus d'options (police, couleur…)",history_title:"Mes derniers stickers",
+fr:{simple_sub:"Un seul sticker. Envoie-le à WhatsApp. C'est tout.",pick_big:"Choisis vidéo / photo",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Envoyer le pack à WhatsApp",send_single:"Envoyer 1 sticker (MP4 + son)",create_sticker:"Créer le sticker",sending_wa:"Ouverture de WhatsApp…",pack_not_ready:"Crée d'abord au moins 3 stickers, puis envoie le pack.",download_sound:"Télécharger avec SON",download_image:"Télécharger le sticker image (PNG)",trim_simple:"Coupe le moment",more_options:"Plus d'options (police, couleur…)",history_title:"Mes derniers stickers",
 wa_hint_none:"WhatsApp demande au moins 3 stickers — fais-en 3, puis envoie.",wa_hint_need:"Encore {0} sticker(s) et WhatsApp l'acceptera (minimum 3).",wa_hint_ready:"Prêt ✓ Appuie sur Envoyer le pack à WhatsApp.",
 added_need:"Sticker ajouté ✓ Ajoute encore {0} — WhatsApp demande minimum 3.",added_ready:"Sticker créé ✓ Pack prêt — appuie sur Envoyer le pack à WhatsApp.",making_sticker:"Création de ton sticker…",flow_pick:"Choisis",flow_edit:"Arrange",flow_send:"Envoie",del_confirm:"Supprimer ce sticker ? Il sera retiré de l'app. S'il est déjà dans WhatsApp, supprime-le aussi là-bas — l'app ne peut pas le retirer de WhatsApp.",del_done:"Sticker supprimé ✓",del_aria:"Supprimer le sticker"},
-ar:{simple_sub:"ستيكر واحد. صيفطو لواتساب. صافي.",pick_big:"اختار فيديو / صورة",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"صيفط الحزمة لواتساب",create_sticker:"صاوب الستيكر",sending_wa:"كنحلّو واتساب…",pack_not_ready:"صاوب على الأقل 3 ستيكرز لول، من بعد صيفط الحزمة.",download_sound:"نزّل بالصوت",download_image:"نزّل ستيكر صورة (PNG)",trim_simple:"قصّ اللحظة",more_options:"خيارات أخرى (خط، لون…)",history_title:"آخر ستيكرز ديالي",
+ar:{simple_sub:"ستيكر واحد. صيفطو لواتساب. صافي.",pick_big:"اختار فيديو / صورة",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"صيفط الحزمة لواتساب",send_single:"صيفط ستيكر واحد (MP4 + صوت)",create_sticker:"صاوب الستيكر",sending_wa:"كنحلّو واتساب…",pack_not_ready:"صاوب على الأقل 3 ستيكرز لول، من بعد صيفط الحزمة.",download_sound:"نزّل بالصوت",download_image:"نزّل ستيكر صورة (PNG)",trim_simple:"قصّ اللحظة",more_options:"خيارات أخرى (خط، لون…)",history_title:"آخر ستيكرز ديالي",
 wa_hint_none:"واتساب كيبغي على الأقل 3 ستيكرز — صاوب 3 وصيفط.",wa_hint_need:"باقي {0} ستيكر وواتساب غادي يقبل (الحد الأدنى 3).",wa_hint_ready:"واجد ✓ اضغط صيفط لواتساب.",
 added_need:"تزاد الستيكر ✓ زيد {0} آخر — واتساب كيبغي minimum 3.",added_ready:"تصاوب الستيكر ✓ الحزمة واجدة — اضغط صيفط الحزمة لواتساب.",making_sticker:"كنصاوبو الستيكر ديالك…",flow_pick:"اختار",flow_edit:"قادّو",flow_send:"صيفط",del_confirm:"تمسح هاد الستيكر؟ غادي يتحيّد من التطبيق. إلا كان ديجا في واتساب، مسحو من تما تاني — التطبيق ما يقدرش يمسحو من واتساب.",del_done:"تمسح الستيكر ✓",del_aria:"مسح الستيكر"},
-es:{simple_sub:"Un solo sticker. Envíalo a WhatsApp. Eso es todo.",pick_big:"Elige vídeo / foto",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Enviar paquete a WhatsApp",create_sticker:"Crear sticker",sending_wa:"Abriendo WhatsApp…",pack_not_ready:"Crea primero al menos 3 stickers y luego envía el paquete.",download_sound:"Descargar con SONIDO",download_image:"Descargar sticker imagen (PNG)",trim_simple:"Recorta el momento",more_options:"Más opciones (fuente, color…)",history_title:"Mis últimos stickers",
+es:{simple_sub:"Un solo sticker. Envíalo a WhatsApp. Eso es todo.",pick_big:"Elige vídeo / foto",pick_sub:"MP4, MOV · JPG, PNG",send_wa:"Enviar paquete a WhatsApp",send_single:"Enviar 1 sticker (MP4 + sonido)",create_sticker:"Crear sticker",sending_wa:"Abriendo WhatsApp…",pack_not_ready:"Crea primero al menos 3 stickers y luego envía el paquete.",download_sound:"Descargar con SONIDO",download_image:"Descargar sticker imagen (PNG)",trim_simple:"Recorta el momento",more_options:"Más opciones (fuente, color…)",history_title:"Mis últimos stickers",
 wa_hint_none:"WhatsApp necesita al menos 3 stickers — haz 3 y envía.",wa_hint_need:"{0} sticker(s) más y WhatsApp lo aceptará (mínimo 3).",wa_hint_ready:"Listo ✓ Toca Enviar a WhatsApp.",
 added_need:"Sticker añadido ✓ Añade {0} más — WhatsApp necesita mínimo 3.",added_ready:"Sticker creado ✓ Paquete listo — toca Enviar paquete a WhatsApp.",making_sticker:"Creando tu sticker…",flow_pick:"Elige",flow_edit:"Arréglalo",flow_send:"Envía",del_confirm:"¿Eliminar este sticker? Se quitará de la app. Si ya está en WhatsApp, elimínalo también allí — la app no puede quitarlo de WhatsApp.",del_done:"Sticker eliminado ✓",del_aria:"Eliminar sticker"}
 };
@@ -888,7 +889,7 @@ var NATIVE=!!STIK;
 var nativePacks=[], selectedPackId=null, whatsappInstalled=false;
 var packSeq=2, itemSeq=1;
 var audioCtx=null, mediaSrc=null, streamDest=null, audioMode=null;
-var APP_VERSION="v2.3 iOS", diagAudio="—";
+var APP_VERSION="v2.3.1 iOS", diagAudio="—";
 
 function fmt(t){return (Math.round(t*10)/10).toFixed(1)+"s"}
 function setStatus(msg,cls,scroll){
@@ -1483,7 +1484,7 @@ async function extractSound(){
       lastSoundDiag="none (decode failed)";
       return {error:"audio decode failed: "+(e&&e.message?e.message:e)}; }
     var start=Math.max(0,S.trimStart||0);
-    var end=Math.min(audio.duration,S.trimEnd||audio.duration,start+10);
+    var end=Math.min(audio.duration,S.trimEnd||audio.duration,start+9.9);
     if(!(end-start>0.1)){ try{ctx.close()}catch(_){}
       lastSoundDiag="none (trim too short)"; return {error:"audio trim too short"}; }
     var rate=audio.sampleRate, n=Math.floor((end-start)*rate);
@@ -1732,7 +1733,9 @@ $("createBtn").addEventListener("click",async function(){
     var audioDiag=r.soundFormat
       ? r.soundFormat+" "+(r.soundKb||0)+" KB"
       : (r.soundDiag||lastSoundDiag);
-    showDiag("image/webp",audioDiag,r.sizeKb*1024,r.soundError||null);
+    var dimsDiag="image/webp "+(r.width||"?")+"x"+(r.height||"?")+
+      (r.animated?" anim "+(r.frames||0)+"f "+Math.round((r.animMs||0)/100)/10+"s":" static");
+    showDiag(dimsDiag,audioDiag,r.sizeKb*1024,r.soundError||null);
     var p2=nativePacks.filter(function(p){return p.id===pack.id})[0];
     var count=p2?p2.count:0;
     updateWaDots(); celebrate(); notifyCreation();
@@ -1742,6 +1745,15 @@ $("createBtn").addEventListener("click",async function(){
   };
   if(animated) nativeAddAnimated(pack.id,finish);
   else nativeAddStatic(pack.id,finish);
+});
+
+/* Single sticker: WhatsApp pack API needs >=3, so share ONE square
+   MP4 with sound via the iOS share sheet (WhatsApp chat, or save then
+   WhatsApp > Stickers > Create). Photo shares as PNG image. */
+$("singleBtn").addEventListener("click",function(){
+  if(!S.type){needSource();return}
+  if(S.recording){ setStatus(t("rec_busy"),"err",true); return; }
+  if(S.type==="image") downloadImage(); else downloadSound();
 });
 
 /* Button 2 — send the existing pack to WhatsApp ONLY. Creates nothing. */
@@ -1756,6 +1768,7 @@ $("sendWaBtn").addEventListener("click",async function(){
   btn.disabled=false; updateWaDots();
   if(!w.ok){ pendingAdNotify=false;
     setStatus(w.error,"err",true); showDiag("image/webp",lastSoundDiag,0,w.error); }
+  else showDiag("pack OK: "+(w.validation||""),lastSoundDiag,0,null);
 });
 
 
@@ -1779,6 +1792,7 @@ function applyLang(lang){
   $("playLbl").textContent=S.playing?t("pause"):t("play");
   $("createBtn").textContent=t("create_sticker");
   $("sendWaBtn").textContent=t("send_wa");
+  $("singleBtn").textContent=t("send_single");
   resultShare.textContent=NATIVE?t("save_downloads"):t("save_share");
   if(!S.type) $("srcBadge").textContent=t("no_source");
   else if(S.type==="image") $("srcBadge").textContent=t("photo_badge");

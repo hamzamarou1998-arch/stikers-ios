@@ -209,7 +209,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let data = Data(base64Encoded: b64), data.count > 100,
               data.count <= 256_000,
               data.prefix(4) == Data("OggS".utf8),
-              data.range(of: Data("OpusHead".utf8)) != nil else { return nil }
+              data.range(of: Data("OpusHead".utf8)) != nil,
+              opusInfo(data).error == nil else { return nil }
         let name = "\(base).opus"
         do { try data.write(to: packDir(packId).appendingPathComponent(name)) }
         catch { return nil }
@@ -301,6 +302,147 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         return rebuild(data, 0..<data.count, drop: [])
     }
 
+
+    // MARK: - Pre-send validation (mirrors WhatsApp iOS Limits:
+    // tray 96x96 PNG <=50KB, static <=100KB, animated <=500KB,
+    // frame >=8ms, total <=10s, sound <=256KB <=10s, pack 3-30,
+    // name/publisher/identifier <=128 chars, emojis <=3.)
+
+    private func webpInfo(_ data: Data) -> (w: Int, h: Int, animated: Bool,
+                                           frames: Int, minDurMs: Int, totalMs: Int)? {
+        let b = [UInt8](data)
+        guard b.count > 20, String(bytes: b[0..<4], encoding: .ascii) == "RIFF",
+              String(bytes: b[8..<12], encoding: .ascii) == "WEBP" else { return nil }
+        var w = 0, h = 0, animated = false, frames = 0
+        var minDur = Int.max, total = 0
+        var i = 12
+        while i + 8 <= b.count {
+            let type = String(bytes: b[i..<(i+4)], encoding: .ascii) ?? ""
+            let size = Int(b[i+4]) | Int(b[i+5]) << 8 | Int(b[i+6]) << 16 | Int(b[i+7]) << 24
+            let body = i + 8
+            guard size >= 0, body + size <= b.count else { break }
+            if type == "VP8X", size >= 10 {
+                animated = (b[body] & 0x02) != 0
+                w = (Int(b[body+4]) | Int(b[body+5]) << 8 | Int(b[body+6]) << 16) + 1
+                h = (Int(b[body+7]) | Int(b[body+8]) << 8 | Int(b[body+9]) << 16) + 1
+            } else if type == "ANIM" {
+                animated = true
+            } else if type == "ANMF", size >= 16 {
+                animated = true; frames += 1
+                let dur = Int(b[body+12]) | Int(b[body+13]) << 8 | Int(b[body+14]) << 16
+                minDur = min(minDur, dur); total += dur
+            }
+            i = body + size + (size % 2)
+        }
+        if w == 0, let dims = pngPixelSize(data) { w = dims.0; h = dims.1 }
+        return (w, h, animated, frames, frames > 0 ? minDur : 0, total)
+    }
+
+    // Ogg Opus: pages must be sequential, granule monotonic (no gaps),
+    // duration = (last granule - pre-skip) / 48kHz, must be 0-10s.
+    private func opusInfo(_ data: Data) -> (durationMs: Int, error: String?) {
+        let b = [UInt8](data)
+        guard b.count >= 47, String(bytes: b[0..<4], encoding: .ascii) == "OggS",
+              String(bytes: b[28..<36], encoding: .ascii) == "OpusHead" else {
+            return (0, "not Ogg Opus (OpusHead missing)")
+        }
+        let preSkip = Int(b[38]) | Int(b[39]) << 8
+        var i = 0, lastGranule: Int64 = -1, pages = 0
+        while i + 27 <= b.count {
+            guard String(bytes: b[i..<(i+4)], encoding: .ascii) == "OggS" else {
+                return (0, "ogg page \(pages) corrupt at byte \(i)")
+            }
+            var granule: Int64 = 0
+            for k in (0..<8).reversed() { granule = (granule << 8) | Int64(b[i+6+k]) }
+            let segCount = Int(b[i+26])
+            guard i + 27 + segCount <= b.count else { return (0, "ogg page truncated") }
+            var payload = 0
+            for k in 0..<segCount { payload += Int(b[i+27+k]) }
+            if granule != -1 {
+                if granule < lastGranule { return (0, "ogg granule goes backwards (gap)") }
+                lastGranule = granule
+            }
+            pages += 1
+            i += 27 + segCount + payload
+        }
+        guard lastGranule > Int64(preSkip) else { return (0, "ogg granule/pre-skip invalid") }
+        let ms = Int((lastGranule - Int64(preSkip)) * 1000 / 48000)
+        if ms > 10_000 { return (ms, "sound \(ms)ms > 10000ms") }
+        if ms <= 0 { return (ms, "sound duration 0") }
+        return (ms, nil)
+    }
+
+    // Returns (error, summary). Error names the exact culprit so one
+    // screenshot identifies it; summary is shown in diag on success.
+    private func validatePack(_ meta: PackMeta, tray: Data) -> (String?, String) {
+        let kb = { (n: Int) in n / 1024 }
+        if meta.id.isEmpty || meta.id.count > 128 { return ("identifier invalid (\(meta.id.count) chars)", "") }
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "_-. "))
+        if meta.id.unicodeScalars.contains(where: { !allowed.contains($0) }) {
+            return ("identifier has illegal chars: \(meta.id)", "")
+        }
+        if meta.name.isEmpty || meta.name.count > 128 { return ("name invalid", "") }
+        if meta.publisher.isEmpty || meta.publisher.count > 128 { return ("publisher invalid", "") }
+        if meta.stickers.count < 3 || meta.stickers.count > 30 {
+            return ("pack count \(meta.stickers.count) not in 3-30", "")
+        }
+        let trayDims = pngPixelSize(tray)
+        if tray.count > 50 * 1024 { return ("tray \(kb(tray.count))KB > 50KB", "") }
+        if trayDims?.0 != 96 || trayDims?.1 != 96 {
+            return ("tray \(trayDims?.0 ?? 0)x\(trayDims?.1 ?? 0) != 96x96", "")
+        }
+        var parts: [String] = ["tray 96x96 \(kb(tray.count))KB",
+                               meta.animated ? "animated pack" : "static pack"]
+        for (idx, st) in meta.stickers.enumerated() {
+            let n = idx + 1
+            guard let img = try? Data(contentsOf: packDir(meta.id).appendingPathComponent(st.file)) else {
+                return ("sticker \(n) file missing", "")
+            }
+            guard let info = webpInfo(img) else { return ("sticker \(n) not WebP", "") }
+            if info.w != 512 || info.h != 512 {
+                return ("sticker \(n) \(info.w)x\(info.h) != 512x512", "")
+            }
+            if info.animated != meta.animated {
+                return ("sticker \(n) animated=\(info.animated) but pack animated=\(meta.animated) (mixed pack)", "")
+            }
+            let limit = meta.animated ? 500 * 1024 : 100 * 1024
+            if img.count > limit {
+                return ("sticker \(n) \(kb(img.count))KB > \(limit/1024)KB", "")
+            }
+            var part = "#\(n) 512x512 \(kb(img.count))KB"
+            if meta.animated {
+                if info.frames < 2 { return ("sticker \(n) animated but \(info.frames) frames", "") }
+                if info.minDurMs < 8 { return ("sticker \(n) frame \(info.minDurMs)ms < 8ms", "") }
+                if info.totalMs > 10_000 { return ("sticker \(n) anim \(info.totalMs)ms > 10000ms", "") }
+                part += " \(info.frames)f \(info.totalMs)ms"
+            }
+            if let sound = st.sound {
+                guard let snd = try? Data(contentsOf: packDir(meta.id).appendingPathComponent(sound)) else {
+                    return ("sticker \(n) sound file missing", "")
+                }
+                if snd.count > 256 * 1024 {
+                    return ("sticker \(n) sound \(kb(snd.count))KB > 256KB", "")
+                }
+                if sound.hasSuffix(".opus") {
+                    let oi = opusInfo(snd)
+                    if let e = oi.error { return ("sticker \(n) opus: \(e)", "") }
+                    part += " opus \(kb(snd.count))KB \(oi.durationMs)ms"
+                } else if sound.hasSuffix(".m4a") {
+                    if snd.range(of: Data("edts".utf8)) != nil {
+                        return ("sticker \(n) m4a has edit list", "")
+                    }
+                    part += " m4a \(kb(snd.count))KB"
+                } else {
+                    return ("sticker \(n) sound format \(sound)", "")
+                }
+            } else {
+                part += " no-sound"
+            }
+            parts.append(part)
+        }
+        return (nil, parts.joined(separator: " · "))
+    }
+
     // MARK: - Plugin methods
 
     @objc func getPacks(_ call: CAPPluginCall) {
@@ -326,7 +468,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             return o
         }
         let wa = URL(string: "whatsapp://stickerPack").map { UIApplication.shared.canOpenURL($0) } ?? false
-        ok(call, ["packs": packs, "whatsappInstalled": wa])
+        let waBiz = URL(string: "whatsapp-business://").map { UIApplication.shared.canOpenURL($0) } ?? false
+        ok(call, ["packs": packs, "whatsappInstalled": wa, "whatsappBusinessInstalled": waBiz])
     }
 
     @objc func createPack(_ call: CAPPluginCall) {
@@ -386,9 +529,17 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
                 atPath: packDir(packId).appendingPathComponent(soundName).path),
                let size = attrs[.size] as? Int { soundKb = size / 1024 }
         }
-        ok(call, ["file": file, "sizeKb": webp.count / 1024,
+        let info = webpInfo(webp)
+        var out: [String: Any] = ["file": file, "sizeKb": webp.count / 1024,
                   "hasSound": soundName != nil, "count": meta.stickers.count,
-                  "soundFormat": storedFormat, "soundKb": soundKb])
+                  "soundFormat": storedFormat, "soundKb": soundKb,
+                  "width": info?.w ?? 0, "height": info?.h ?? 0,
+                  "animated": info?.animated ?? animated,
+                  "frames": info?.frames ?? 0, "animMs": info?.totalMs ?? 0]
+        if let data = soundData, !data.isEmpty, soundName == nil {
+            out["soundError"] = "sound rejected by plugin (format/duration/size)"
+        }
+        ok(call, out)
     }
 
     @objc func addStaticSticker(_ call: CAPPluginCall) {
@@ -450,6 +601,10 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let tray = try? Data(contentsOf: dir.appendingPathComponent("tray.png")) else {
             return fail(call, "tray missing")
         }
+        let (validationError, summary) = validatePack(meta, tray: tray)
+        if let validationError = validationError {
+            return fail(call, "Validation: \(validationError)")
+        }
         var stickers: [[String: Any]] = []
         for s in meta.stickers {
             guard let img = try? Data(contentsOf: dir.appendingPathComponent(s.file)) else { continue }
@@ -463,13 +618,17 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             stickers.append(item)
         }
-        let payload: [String: Any] = [
+        var payload: [String: Any] = [
             "identifier": meta.id,
             "name": meta.name,
             "publisher": meta.publisher,
             "tray_image": tray.base64EncodedString(),
             "stickers": stickers,
         ]
+        // Required for animated packs (official StickerPack.sendToWhatsApp
+        // sets it only when animated). Without it WhatsApp treats the pack
+        // as static and rejects animated stickers with a generic error.
+        if meta.animated { payload["animated_sticker_pack"] = true }
         guard let json = try? JSONSerialization.data(withJSONObject: payload) else {
             return fail(call, "pack encode failed")
         }
@@ -479,7 +638,7 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
                 options: [.localOnly: true,
                           .expirationDate: Date(timeIntervalSinceNow: 120)])
             UIApplication.shared.open(url, options: [:]) { opened in
-                if opened { self.ok(call, ["pending": true]) }
+                if opened { self.ok(call, ["pending": true, "validation": summary]) }
                 else { self.fail(call, "could not open WhatsApp") }
             }
         }

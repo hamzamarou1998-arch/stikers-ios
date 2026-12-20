@@ -23,6 +23,7 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>
+		<string>whatsapp-business</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
