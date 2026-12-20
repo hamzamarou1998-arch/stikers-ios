@@ -83,8 +83,20 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
     }
     private func resized(_ image: UIImage, _ size: CGFloat) -> UIImage {
         let target = CGSize(width: size, height: size)
-        let renderer = UIGraphicsImageRenderer(size: target)
+        // scale=1 explicitly: default renderer uses device scale (3x),
+        // which made the 96 tray 288x288 px and WhatsApp rejected it.
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: target, format: format)
         return renderer.image { _ in image.draw(in: CGRect(origin: .zero, size: target)) }
+    }
+
+    private func pngPixelSize(_ data: Data) -> (Int, Int)? {
+        guard let src = CGImageSourceCreateWithData(data as CFData, nil),
+              let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+              let w = props[kCGImagePropertyPixelWidth] as? Int,
+              let h = props[kCGImagePropertyPixelHeight] as? Int else { return nil }
+        return (w, h)
     }
 
     // Static WebP <= 100 KB, animated <= 500 KB (WhatsApp limits).
@@ -127,7 +139,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             tray = resized(img, 96)
         }
         if tray == nil {
-            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96))
+            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
+            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96), format: fmt)
             tray = renderer.image { ctx in
                 UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
                 ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
@@ -153,7 +166,8 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             }
         }
         if (png?.count ?? 0) > 50_000 {
-            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96))
+            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
+            let renderer = UIGraphicsImageRenderer(size: CGSize(width: 96, height: 96), format: fmt)
             let icon = renderer.image { ctx in
                 UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
                 ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
@@ -163,8 +177,27 @@ public class StikersPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             png = icon.pngData()
         }
+        // Final guard: WhatsApp requires tray exactly 96x96 px and <=51.2 KB.
+        var finalPng = png
         if let png = png {
-            try? png.write(to: dir.appendingPathComponent("tray.png"))
+            let dims = pngPixelSize(png)
+            if dims?.0 != 96 || dims?.1 != 96 || png.count > 50_000 {
+                let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
+                let renderer = UIGraphicsImageRenderer(
+                    size: CGSize(width: 96, height: 96), format: fmt)
+                let icon = renderer.image { ctx in
+                    UIColor(red: 0.07, green: 0.65, blue: 0.35, alpha: 1).setFill()
+                    ctx.fill(CGRect(x: 0, y: 0, width: 96, height: 96))
+                    let attrs: [NSAttributedString.Key: Any] = [
+                        .font: UIFont.boldSystemFont(ofSize: 52),
+                        .foregroundColor: UIColor.white]
+                    ("S" as NSString).draw(at: CGPoint(x: 28, y: 18), withAttributes: attrs)
+                }
+                finalPng = icon.pngData()
+            }
+        }
+        if let finalPng = finalPng {
+            try? finalPng.write(to: dir.appendingPathComponent("tray.png"))
         }
     }
 
